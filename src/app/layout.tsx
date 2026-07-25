@@ -6,6 +6,9 @@ import SkipToContent from '@/components/layout/SkipToContent';
 import CrisisLineBanner from '@/components/layout/CrisisLineBanner';
 import BackToTop from '@/components/ui/BackToTop';
 
+// Icon hrefs are emitted verbatim, so they need the project-site prefix themselves.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -55,8 +58,8 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
-    apple: [{ url: '/icon.svg' }],
+    icon: [{ url: `${BASE}/icon.svg`, type: 'image/svg+xml' }],
+    apple: [{ url: `${BASE}/icon.svg` }],
   },
 };
 

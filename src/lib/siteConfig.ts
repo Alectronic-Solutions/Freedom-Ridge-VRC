@@ -18,7 +18,9 @@ export const siteConfig = {
   description:
     'Freedom Ridge Veterans Resource Center is a nonprofit serving veterans and military families in the Sacramento region with free help on VA benefits and claims, housing, employment, and mental health. No cost, no waitlist for intake, no wrong door.',
 
-  url: 'https://www.freedomridgevrc.org',
+  // Live host. Includes the /Freedom-Ridge-VRC project path so canonicals, the
+  // sitemap, and robots.txt match where Pages actually serves the site.
+  url: 'https://alectronic-solutions.github.io/Freedom-Ridge-VRC',
 
   // Contact / NAP (fictional)
   email: 'connect@freedomridgevrc.org',
