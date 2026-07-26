@@ -18,6 +18,7 @@ export default function TermsPage() {
         title="Terms of use"
         intro="The basics of using this website. Plain language, no fine-print traps."
         breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Terms', href: '/terms/' }]}
+        image="/images/legal-hero-flag.webp"
       />
       <Prose>
         <p><strong>Last updated: July 2026.</strong> This is a demonstration website created for portfolio purposes.</p>

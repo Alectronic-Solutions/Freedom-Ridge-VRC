@@ -3,11 +3,17 @@ import { siteConfig } from '@/lib/siteConfig';
 import Logo from '@/components/ui/Logo';
 import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin } from 'lucide-react';
 
+/* inline-block + vertical padding so each footer link is a >=24px tall tap
+   target (WCAG 2.5.8) instead of a 16px text run. These are navigation lists,
+   not prose, so the standard's inline-text exemption does not apply. */
 const linkStyle: React.CSSProperties = {
   fontSize: 14,
   color: 'var(--text-muted)',
   textDecoration: 'none',
   lineHeight: 1.5,
+  display: 'inline-block',
+  paddingTop: 7,
+  paddingBottom: 7,
 };
 
 export default function Footer() {
@@ -17,7 +23,7 @@ export default function Footer() {
   return (
     <footer style={{ background: 'var(--bg-secondary)' }}>
       <div className="flag-rule" aria-hidden="true" />
-      <div style={{ maxWidth: 1152, margin: '0 auto', padding: '56px 24px 28px' }}>
+      <div className="section-inner footer-inner" style={{ padding: 'clamp(40px, 7vw, 56px) var(--gutter) 28px' }}>
         <div className="footer-grid">
           {/* Brand + crisis */}
           <div>
@@ -27,16 +33,19 @@ export default function Footer() {
                 Freedom Ridge VRC
               </span>
             </Link>
-            <p style={{ fontSize: 14, color: 'var(--text-muted)', maxWidth: 260, marginBottom: 16 }}>
+            {/* The 260/280px caps are a desktop measure. Once the grid drops to
+                one column they just make the block look starved, so globals.css
+                releases them under 520px. */}
+            <p className="footer-lede" style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 16 }}>
               {siteConfig.serviceArea}
             </p>
             <div
+              className="footer-crisis-card"
               style={{
                 background: 'var(--danger-bg)',
                 border: '1px solid var(--border-subtle)',
                 borderRadius: 10,
                 padding: '12px 14px',
-                maxWidth: 280,
               }}
             >
               <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--danger)', margin: '0 0 4px', fontFamily: 'var(--font-heading)' }}>
@@ -57,7 +66,7 @@ export default function Footer() {
             <h2 style={{ fontSize: 12, letterSpacing: '0.12em', color: 'var(--accent-500)', fontWeight: 700, marginBottom: 14 }}>
               SERVICES
             </h2>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
               {siteConfig.services.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}/`} style={linkStyle}>
@@ -73,7 +82,7 @@ export default function Footer() {
             <h2 style={{ fontSize: 12, letterSpacing: '0.12em', color: 'var(--accent-500)', fontWeight: 700, marginBottom: 14 }}>
               ORGANIZATION
             </h2>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
               {[
                 { label: 'About us', href: '/about/' },
                 { label: 'Eligibility', href: '/eligibility/' },
@@ -97,17 +106,17 @@ export default function Footer() {
               VISIT OR CALL
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <li style={{ display: 'flex', gap: 8 }}>
+              <li style={{ display: 'flex', gap: 8, minWidth: 0 }}>
                 <MapPin size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent-500)' }} />
                 <address style={{ ...linkStyle, fontStyle: 'normal' }}>{siteConfig.address.full}</address>
               </li>
-              <li style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              <li style={{ display: 'flex', gap: 8, alignItems: 'center', minWidth: 0 }}>
                 <Phone size={16} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--accent-500)' }} />
                 <a href={`tel:${siteConfig.phoneHref}`} style={linkStyle}>
                   {siteConfig.phone}
                 </a>
               </li>
-              <li style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              <li style={{ display: 'flex', gap: 8, alignItems: 'center', minWidth: 0 }}>
                 <Mail size={16} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--accent-500)' }} />
                 <a href={`mailto:${siteConfig.email}`} style={linkStyle}>
                   {siteConfig.email}
@@ -115,41 +124,40 @@ export default function Footer() {
               </li>
             </ul>
             <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
-              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="theme-toggle" style={{ width: 38, height: 38 }}>
+              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="theme-toggle">
                 <Facebook size={16} aria-hidden="true" />
               </a>
-              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="theme-toggle" style={{ width: 38, height: 38 }}>
+              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="theme-toggle">
                 <Instagram size={16} aria-hidden="true" />
               </a>
-              <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="theme-toggle" style={{ width: 38, height: 38 }}>
+              <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="theme-toggle">
                 <Linkedin size={16} aria-hidden="true" />
               </a>
             </div>
           </div>
         </div>
 
-        <div
-          style={{
-            borderTop: '1px solid var(--border-subtle)',
-            paddingTop: 20,
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 12,
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <p style={{ fontSize: 13, color: 'var(--text-faint)', margin: 0 }}>
-            &copy; {year} {siteConfig.name}. A 501(c)(3) nonprofit. All rights reserved.
+        <div className="footer-bottom">
+          <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>
+            &copy; {year} {siteConfig.name}. A 501(c)(3) nonprofit. All rights reserved.{' '}
+            {/* Own line on phones so the credit does not trail a four-line
+                legal sentence. */}
+            <span className="footer-credit">
+              Designed by{' '}
+              <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="prose-link">
+                AlectronicSolutions
+              </a>
+              .
+            </span>
           </p>
           <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap' }}>
-            <Link href="/accessibility/" style={{ fontSize: 13, color: 'var(--text-faint)', textDecoration: 'none' }}>
+            <Link href="/accessibility/" style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
               Accessibility
             </Link>
-            <Link href="/privacy/" style={{ fontSize: 13, color: 'var(--text-faint)', textDecoration: 'none' }}>
+            <Link href="/privacy/" style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
               Privacy
             </Link>
-            <Link href="/terms/" style={{ fontSize: 13, color: 'var(--text-faint)', textDecoration: 'none' }}>
+            <Link href="/terms/" style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
               Terms
             </Link>
           </div>

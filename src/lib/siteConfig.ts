@@ -291,12 +291,14 @@ export const siteConfig = {
 
   // ── Team (fictional) ──────────────────────────────────
   team: [
-    { name: 'Denise Whitfield', role: 'Executive Director, U.S. Army veteran', initials: 'DW' },
-    { name: 'Carlos Marrero', role: 'Director of Benefits, VA-Accredited Officer', initials: 'CM' },
-    { name: 'Janet Okoye', role: 'Director of Housing Services', initials: 'JO' },
-    { name: 'Sam Reyes', role: 'Director of Employment Programs', initials: 'SR' },
-    { name: 'Dr. Priya Anand', role: 'Clinical Director, Licensed Psychologist', initials: 'PA' },
-    { name: 'Wayne Foster', role: 'Lead Peer Support Specialist, U.S. Navy veteran', initials: 'WF' },
+    { name: 'Denise Whitfield', role: 'Executive Director, U.S. Army veteran', initials: 'DW', photo: '/images/team/denise-whitfield.webp' },
+    { name: 'Carlos Marrero', role: 'Director of Benefits, VA-Accredited Officer', initials: 'CM', photo: '/images/team/carlos-marrero.webp' },
+    { name: 'Janet Okoye', role: 'Director of Housing Services', initials: 'JO', photo: '/images/team/janet-okoye.webp' },
+    { name: 'Sam Reyes', role: 'Director of Employment Programs', initials: 'SR', photo: '/images/team/sam-reyes.webp' },
+    { name: 'Dr. Priya Anand', role: 'Clinical Director, Licensed Psychologist', initials: 'PA', photo: '/images/team/priya-anand.webp' },
+    { name: 'Wayne Foster', role: 'Lead Peer Support Specialist, U.S. Navy veteran', initials: 'WF', photo: '/images/team/wayne-foster.webp' },
+    { name: 'Karen Sullivan', role: 'Director of Community Partnerships', initials: 'KS', photo: '/images/team/karen-sullivan.webp' },
+    { name: 'Mei Tanaka', role: 'Grants and Development Manager', initials: 'MT', photo: '/images/team/mei-tanaka.webp' },
   ],
 
   values: [

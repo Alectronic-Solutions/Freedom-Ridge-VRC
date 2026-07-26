@@ -63,7 +63,43 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Section label: `className="section-label"` (red chevron tick + uppercase slab)
 - Card: `className="card"` (red top-accent rule on hover)
 - Section fade-in: `className="fade-section"` + `useFadeIn()` hook (mount `<FadeInit />`)
+- Scroll-activated card stack: `.svc-*` classes + `useServicesScroll()` (see `ServicesScroll.tsx`).
+  JS writes only `--svc-progress` and `data-active`; every transition lives in CSS. Cards
+  deliberately do NOT use `.card`, whose `:hover` transform would fight the resting transform.
 
 ## Dependencies
-- framer-motion, lucide-react, @tabler/icons-react are installed and in use.
+- lucide-react is the icon library, used everywhere.
+- framer-motion, @tabler/icons-react, clsx and tailwind-merge were removed (never imported
+  in `src/`). Do not reach for an animation/icon/classname package without a reason CSS and
+  lucide-react cannot cover.
+- `sharp` is a devDependency, used only by `scripts/optimize-images.mjs` at build time. It
+  never ships to the client.
+- Scroll animation is hand-rolled (rAF + CSS custom properties) to keep the client bundle
+  small on the static export. See `useServicesScroll.ts` and `HeroVideoBackground.tsx`.
 - Do NOT add packages without updating this file first.
+
+## Responsive rules
+- NEVER hardcode `padding: '72px 24px'` (or any gutter) in an inline `style` object. Inline
+  styles are unreachable by media queries, which is how the site ended up with no mobile
+  layer at all. Use `className="section"` / `"section-tight"` plus `"section-inner"` /
+  `"section-inner-narrow"`, all defined in globals.css.
+- The horizontal gutter is `var(--gutter)`: 24px, stepping to 18px at 600px and 14px at 380px.
+- Any font size above ~18px goes through `clamp()`. Fixed px display type never shrinks.
+- `repeat(auto-fit, minmax(N, 1fr))` must be `minmax(min(N, 100%), 1fr)`, or the track
+  overflows once the container is narrower than N.
+- A flex text column beside a fixed-width sibling needs `minWidth: 0`, or it cannot shrink
+  below its min-content width.
+- `body { overflow-x: hidden }` was deliberately REMOVED. It masked real overflow instead of
+  preventing it. Verify with `document.documentElement.scrollWidth <= window.innerWidth`.
+
+## Images
+- `scripts/optimize-images.mjs` runs on `prebuild`. It emits a 640/1024/1600/intrinsic WebP
+  ladder into `public/images/opt/` plus `src/lib/imageManifest.json`, and rasterizes
+  `og-image.svg` to the PNG social crawlers actually accept.
+- Photos go through `ParallaxPhoto`, fed by `responsiveImage()` from `src/lib/images.ts`.
+  Call `responsiveImage()` in a SERVER component and pass the result down, so the manifest
+  stays out of the client bundle.
+- `next/image` is unusable here: `output: 'export'` forces `images.unoptimized`.
+- Any hand-written asset path (`<img src>`, `<video src>`, favicon) MUST go through
+  `asset()` from `src/lib/asset.ts`. Next only rewrites basePath for next/link, next/image
+  and `_next/*`; everything else 404s on the project site.

@@ -11,6 +11,7 @@ const topics = ['Benefits and claims', 'Housing', 'Employment', 'Mental health',
 export default function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
+  const { crisisLine } = siteConfig;
 
   function validate(form: HTMLFormElement): Errors {
     const next: Errors = {};
@@ -35,19 +36,29 @@ export default function ContactForm() {
       (form.elements.namedItem(firstKey) as HTMLElement | null)?.focus();
       return;
     }
-    // DEMO: no backend on a static export. Swap this for a real endpoint
-    // (e.g. a Formspree action on the <form>) when connecting live.
+    // DEMO: this is a static export with no backend, so nothing is transmitted
+    // or stored. The success state says so plainly rather than promising a
+    // follow-up that cannot happen. Swap in a real endpoint (a Formspree action
+    // on the <form>, say) and this whole branch goes away.
     setSubmitted(true);
   }
 
   if (submitted) {
     return (
-      <div className="card" role="status" style={{ padding: '32px 28px', textAlign: 'center' }}>
+      <div className="card" role="status" style={{ padding: 'clamp(22px, 5vw, 32px) clamp(20px, 5vw, 28px)', textAlign: 'center' }}>
         <CheckCircle2 size={40} aria-hidden="true" style={{ color: 'var(--accent-500)', marginBottom: 12 }} />
-        <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Thank you for reaching out</h3>
+        <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>This is a demo form</h3>
+        <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '0 0 12px' }}>
+          This site is a demonstration, so your message was <strong>not</strong> sent and nothing was
+          stored. To reach a real person, call{' '}
+          <a href={`tel:${siteConfig.phoneHref}`} className="prose-link">{siteConfig.phone}</a> or email{' '}
+          <a href={`mailto:${siteConfig.email}`} className="prose-link">{siteConfig.email}</a>.
+        </p>
         <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>
-          A navigator will follow up within one business day. If this is urgent, please call us at{' '}
-          <a href={`tel:${siteConfig.phoneHref}`} className="prose-link">{siteConfig.phone}</a>.
+          In a crisis, the {crisisLine.label} is real and staffed 24/7: dial{' '}
+          <a href={`tel:${crisisLine.callHref}`} className="prose-link">{crisisLine.call}</a>{' '}
+          {crisisLine.callNote}, or text{' '}
+          <a href={`sms:${crisisLine.text}`} className="prose-link">{crisisLine.text}</a>.
         </p>
       </div>
     );
@@ -55,8 +66,11 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate aria-describedby="form-intro">
+      {/* Said before someone types out a housing-crisis message, not after. */}
       <p id="form-intro" style={{ fontSize: 14, color: 'var(--text-faint)', marginBottom: 20 }}>
-        Fields marked &ldquo;required&rdquo; must be filled in. Your information stays confidential.
+        Fields marked &ldquo;required&rdquo; must be filled in. <strong>Note:</strong> this is a
+        demonstration site, so this form does not send anywhere. To reach us for real, call{' '}
+        <a href={`tel:${siteConfig.phoneHref}`} className="prose-link">{siteConfig.phone}</a>.
       </p>
 
       <div style={{ display: 'grid', gap: 18 }}>

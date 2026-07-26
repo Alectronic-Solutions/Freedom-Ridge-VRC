@@ -1,8 +1,17 @@
+import type { Metadata } from 'next';
 import PageShell from '@/components/layout/PageShell';
 import Hero from '@/components/sections/Hero';
 import FAQ from '@/components/sections/FAQ';
-import { ServicesGrid, HowWeHelp, Testimonials, EventsPreview, CTASection } from '@/components/sections/Sections';
+import ServicesScroll from '@/components/sections/ServicesScroll';
+import { HowWeHelp, Testimonials, EventsPreview, CTASection } from '@/components/sections/Sections';
 import { siteConfig } from '@/lib/siteConfig';
+import { jsonLd } from '@/lib/jsonLd';
+
+export const metadata: Metadata = {
+  title: { absolute: `${siteConfig.name} | Free Veteran Support in Sacramento` },
+  description: siteConfig.description,
+  alternates: { canonical: '/' },
+};
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -17,9 +26,9 @@ const faqJsonLd = {
 export default function HomePage() {
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }} />
       <Hero />
-      <ServicesGrid />
+      <ServicesScroll />
       <HowWeHelp />
       <Testimonials />
       <EventsPreview />

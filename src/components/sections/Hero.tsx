@@ -33,10 +33,10 @@ export default function Hero() {
     <section
       className="field-navy on-navy"
       aria-labelledby="hero-heading"
-      style={{ position: 'relative', padding: '84px 24px 76px', overflow: 'hidden' }}
+      style={{ position: 'relative', padding: 'clamp(60px, 10vw, 84px) var(--gutter) clamp(56px, 9vw, 76px)', overflow: 'hidden' }}
     >
       <HeroVideoBackground />
-      <div style={{ position: 'relative', zIndex: 1, maxWidth: 1152, margin: '0 auto' }}>
+      <div className="section-inner" style={{ position: 'relative', zIndex: 1 }}>
         {/* Eyebrow with stars */}
         <p style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 22 }}>
           <span className="stars-row" style={{ color: RED }} aria-hidden="true">
@@ -64,19 +64,16 @@ export default function Hero() {
         >
           Every veteran deserves
         </h1>
-        <p
-          aria-hidden="true"
-          style={{
-            fontFamily: 'var(--font-heading)',
-            fontSize: 'clamp(2.6rem, 6.4vw, 4.6rem)',
-            fontWeight: 700,
-            lineHeight: 1.05,
-            color: RED,
-            margin: '0 0 20px',
-            minHeight: '1.1em',
-          }}
-        >
-          {phrases[index]}
+        {/* Every phrase is stacked in one grid cell, so the box is always as tall
+            as the LONGEST phrase and never changes height. Reserving a single
+            line was fine at desktop widths, but on a phone the longer phrases
+            wrap to two lines and the whole page below jumped every 2.6s. */}
+        <p aria-hidden="true" className="hero-rotator">
+          {phrases.map((phrase, i) => (
+            <span key={phrase} className="hero-rotator-line" data-active={i === index ? 'true' : 'false'}>
+              {phrase}
+            </span>
+          ))}
         </p>
         <span className="sr-only">
           Every veteran deserves benefits, housing, a career, care that lasts, and a community.
@@ -102,7 +99,7 @@ export default function Hero() {
         <dl className="hero-stats">
           {siteConfig.stats.map((s) => (
             <div key={s.label}>
-              <dt style={{ fontFamily: 'var(--font-heading)', fontSize: 32, fontWeight: 700, color: CREAM }}>
+              <dt style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(25px, 6vw, 32px)', fontWeight: 700, color: CREAM }}>
                 {s.value}
               </dt>
               <dd style={{ fontSize: 14, color: CREAM_MUTED, margin: 0 }}>{s.label}</dd>

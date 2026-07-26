@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -18,9 +19,14 @@ const PARALLAX = 0.3; // background travels at 30% of scroll speed
 export default function HeroVideoBackground() {
   const [reduced, setReduced] = useState(true); // assume reduced until we confirm otherwise
   const [active, setActive] = useState(0);
+  /* WCAG 2.2.2: autoplaying video that runs longer than 5s needs a way to stop
+     it. prefers-reduced-motion covers people who set it globally; this covers
+     everyone else. Paused falls back to the poster frame, same as reduced. */
+  const [paused, setPaused] = useState(false);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const layerRef = useRef<HTMLDivElement | null>(null);
   const parallaxRef = useRef<HTMLDivElement | null>(null);
+  const still = reduced || paused;
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,14 +37,14 @@ export default function HeroVideoBackground() {
   }, []);
 
   useEffect(() => {
-    if (reduced) return;
+    if (still) return;
     const id = setInterval(() => setActive((i) => (i + 1) % CLIPS.length), HOLD_MS);
     return () => clearInterval(id);
-  }, [reduced]);
+  }, [still]);
 
   // Restart the incoming clip from the top so each crossfade shows fresh motion.
   useEffect(() => {
-    if (reduced) return;
+    if (still) return;
     const el = videoRefs.current[active];
     if (el) {
       try {
@@ -48,7 +54,7 @@ export default function HeroVideoBackground() {
         /* autoplay guards can throw; the loop/autoplay attrs cover the common path */
       }
     }
-  }, [active, reduced]);
+  }, [active, still]);
 
   // Parallax: translate the clip layer slower than the page as the hero scrolls.
   useEffect(() => {
@@ -80,42 +86,62 @@ export default function HeroVideoBackground() {
   }, [reduced]);
 
   return (
-    <div ref={layerRef} className="hero-video-layer" aria-hidden="true">
-      <div ref={parallaxRef} className="hero-video-parallax">
-        {!reduced &&
-          CLIPS.map((src, i) => (
-            <video
-              key={src}
-              ref={(el) => {
-                videoRefs.current[i] = el;
-              }}
-              className="hero-video"
-              style={{ opacity: i === active ? 1 : 0 }}
-              src={src}
-              poster={POSTER}
-              muted
-              loop
-              playsInline
-              autoPlay
-              preload="auto"
-            />
-          ))}
+    <>
+      <div ref={layerRef} className="hero-video-layer" aria-hidden="true">
+        <div ref={parallaxRef} className="hero-video-parallax">
+          {!still &&
+            CLIPS.map((src, i) => {
+              const isActive = i === active;
+              const isNext = i === (active + 1) % CLIPS.length;
+              return (
+                <video
+                  key={src}
+                  ref={(el) => {
+                    videoRefs.current[i] = el;
+                  }}
+                  className="hero-video"
+                  style={{ opacity: isActive ? 1 : 0 }}
+                  src={src}
+                  poster={POSTER}
+                  muted
+                  loop
+                  playsInline
+                  autoPlay={isActive}
+                  preload={isActive || isNext ? 'auto' : 'none'}
+                />
+              );
+            })}
 
-        {reduced && (
-          <div
-            className="hero-video"
-            style={{
-              opacity: 1,
-              backgroundImage: `url(${POSTER})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-            }}
-          />
-        )}
+          {still && (
+            <div
+              className="hero-video"
+              style={{
+                opacity: 1,
+                backgroundImage: `url(${POSTER})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
+            />
+          )}
+        </div>
+
+        {/* Cinematic scrim: stays fixed to the hero so text contrast never shifts. */}
+        <div className="hero-video-scrim" />
       </div>
 
-      {/* Cinematic scrim: stays fixed to the hero so text contrast never shifts. */}
-      <div className="hero-video-scrim" />
-    </div>
+      {/* Only offered when the video is actually running: under reduced motion
+          there is nothing to pause, just a still frame. */}
+      {!reduced && (
+        <button
+          type="button"
+          className="hero-video-toggle"
+          onClick={() => setPaused((p) => !p)}
+          aria-pressed={paused}
+          aria-label={paused ? 'Play background video' : 'Pause background video'}
+        >
+          {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+        </button>
+      )}
+    </>
   );
 }

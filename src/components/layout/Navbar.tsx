@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { siteConfig } from '@/lib/siteConfig';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
@@ -10,6 +10,10 @@ import { Menu, X, Phone } from 'lucide-react';
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -25,6 +29,65 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // Move focus into the panel on open, and back to the toggle button on close.
+  useEffect(() => {
+    if (open) {
+      menuPanelRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
+    } else if (wasOpenRef.current) {
+      menuBtnRef.current?.focus();
+    }
+    wasOpenRef.current = open;
+  }, [open]);
+
+  /* The panel is ~570px of links and buttons hanging off a sticky header. On a
+     360x640 phone that runs past the fold, and because the header is pinned,
+     scrolling the page does not bring the bottom entries back. Cap the panel to
+     whatever is left under the bar and let it scroll itself.
+
+     Deliberately NO body scroll lock. `body { overflow: hidden }` used to be set
+     here and it is what broke opening the menu once the page was scrolled: html
+     is `overflow-x: clip`, so body's overflow no longer propagates to the
+     viewport and body becomes its own (never scrolled) scroll container. A
+     sticky header inside an unscrolled scrollport snaps back to its static
+     position at the top of the document, so the bar and the panel both jumped
+     off-screen. The panel's own `overscroll-behavior: contain` already keeps the
+     swipe from chaining into the page, which is all the lock ever bought us.
+
+     Measured against the visual viewport so the iOS URL bar collapsing (and an
+     open keyboard) resizes the panel instead of pushing its tail past the fold. */
+  useEffect(() => {
+    if (!open) return;
+    const setMax = () => {
+      const bar = navRef.current;
+      const panel = menuPanelRef.current;
+      if (!bar || !panel) return;
+      const vv = window.visualViewport;
+      const barBottom = bar.getBoundingClientRect().bottom - (vv?.offsetTop ?? 0);
+      const avail = (vv?.height ?? window.innerHeight) - barBottom - 8;
+      panel.style.setProperty('--nav-panel-max', `${Math.max(avail, 200)}px`);
+    };
+    setMax();
+    window.addEventListener('resize', setMax);
+    window.addEventListener('scroll', setMax, { passive: true });
+    window.visualViewport?.addEventListener('resize', setMax);
+    window.visualViewport?.addEventListener('scroll', setMax);
+    return () => {
+      window.removeEventListener('resize', setMax);
+      window.removeEventListener('scroll', setMax);
+      window.visualViewport?.removeEventListener('resize', setMax);
+      window.visualViewport?.removeEventListener('scroll', setMax);
+    };
+  }, [open]);
+
+  /* Close on the way up to desktop. The toggle is display:none at >=1024, so an
+     open panel would otherwise sit there with no button left to close it. */
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => mq.matches && setOpen(false);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   return (
     <header
       style={{
@@ -38,41 +101,33 @@ export default function Navbar() {
         boxShadow: scrolled ? '0 4px 20px rgba(0,0,0,0.18)' : 'none',
       }}
     >
-      <nav
-        aria-label="Primary"
-        className="navbar-inner"
-        style={{
-          maxWidth: 1200,
-          margin: '0 auto',
-          padding: '10px 20px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 16,
-        }}
-      >
+      {/* maxWidth/padding live in .navbar-inner so the bar shares --gutter and
+          the 1152px measure with every section below it. */}
+      <nav ref={navRef} aria-label="Primary" className="navbar-inner">
         {/* Brand */}
         <Link
           href="/"
           className="navbar-brand"
-          style={{ display: 'flex', alignItems: 'center', gap: 11, textDecoration: 'none', flexShrink: 0, color: 'var(--text-primary)', minWidth: 0 }}
+          style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', minWidth: 0, color: 'var(--text-primary)' }}
         >
           <span className="navbar-brand-mark" style={{ display: 'inline-flex', flexShrink: 0 }}>
             <Logo size={42} />
           </span>
+          {/* Type scale, gaps and the emblem size are fluid clamps in globals.css
+              rather than inline values, so the lockup shrinks continuously from
+              430px down instead of snapping at two breakpoints. */}
           <span
             className="navbar-brand-name"
             style={{
               fontFamily: 'var(--font-heading)',
               fontWeight: 700,
-              fontSize: 18,
               lineHeight: 1.05,
               color: 'var(--text-primary)',
               letterSpacing: '0.01em',
             }}
           >
             Freedom Ridge
-            <span className="navbar-brand-sub" style={{ display: 'block', fontSize: 10.5, fontWeight: 700, color: 'var(--accent-500)', letterSpacing: '0.16em' }}>
+            <span className="navbar-brand-sub" style={{ display: 'block', fontWeight: 700, color: 'var(--accent-500)' }}>
               VETERANS RESOURCE CENTER
             </span>
           </span>
@@ -85,27 +140,7 @@ export default function Navbar() {
         >
           {siteConfig.nav.map((item) => (
             <li key={item.href}>
-              <Link
-                href={item.href}
-                style={{
-                  display: 'inline-block',
-                  fontSize: 14,
-                  fontWeight: 600,
-                  color: 'var(--text-muted)',
-                  textDecoration: 'none',
-                  padding: '8px 12px',
-                  borderRadius: 8,
-                  transition: 'color 0.2s, background 0.2s',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = 'var(--accent-500)';
-                  e.currentTarget.style.background = 'rgba(178,34,52,0.09)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = 'var(--text-muted)';
-                  e.currentTarget.style.background = 'transparent';
-                }}
-              >
+              <Link href={item.href} className="navbar-link">
                 {item.label}
               </Link>
             </li>
@@ -119,6 +154,7 @@ export default function Navbar() {
             Get help
           </Link>
           <button
+            ref={menuBtnRef}
             type="button"
             className="nav-mobile-btn theme-toggle"
             aria-expanded={open}
@@ -134,14 +170,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div
-          id="mobile-menu"
-          style={{
-            borderTop: '1px solid var(--border-subtle)',
-            background: 'var(--bg-secondary)',
-            padding: '8px 20px 20px',
-          }}
-        >
+        <div ref={menuPanelRef} id="mobile-menu" className="nav-mobile-panel">
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {siteConfig.nav.map((item) => (
               <li key={item.href}>
@@ -154,7 +183,7 @@ export default function Navbar() {
                     fontWeight: 600,
                     color: 'var(--text-secondary)',
                     textDecoration: 'none',
-                    padding: '13px 8px',
+                    padding: '12px 8px',
                     borderBottom: '1px solid var(--border-subtle)',
                   }}
                 >

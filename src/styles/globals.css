@@ -10,6 +10,10 @@
    Contrast verified for WCAG 2.1 AA in BOTH themes.
    ============================================================ */
 :root {
+  /* Horizontal page gutter. Every section reads this instead of a hardcoded
+     24px, so one variable narrows the whole site on small phones. */
+  --gutter: 24px;
+
   /* Parchment (default / light) */
   --bg-primary:     #F4EFE3;
   --bg-secondary:   #EAE3D2;
@@ -32,7 +36,7 @@
   --flag-navy:      #17233F;
   --flag-cream:     #F4EFE3;
 
-  --brass-500:      #9C7C3C; /* sparing hairline trim only */
+  --brass-500:      #9C7C3C; /* sparing hairline trim only - NEVER body/link text (3.41:1 on --bg-primary, fails AA) */
 
   --link:           #9E1B2A;
   --link-hover:     #7E1421;
@@ -51,10 +55,20 @@
   --border-mid:     rgba(23,35,63,0.26);
   --border-strong:  rgba(23,35,63,0.45);
 
+  /* Tonal wash just inside a section edge, so the boundary reads as a fold
+     rather than a hard seam. Kept very low: it must never look like a glow. */
+  --edge-feather:   rgba(23,35,63,0.055);
+
   --focus:          #B22234;
 
-  --font-heading:   'Zilla Slab', Georgia, 'Times New Roman', serif;
-  --font-body:      'Public Sans', system-ui, sans-serif;
+  --font-heading:   var(--font-zilla-slab), Georgia, 'Times New Roman', serif;
+  --font-body:      var(--font-public-sans), system-ui, sans-serif;
+  --font-stencil:   var(--font-black-ops-one), var(--font-zilla-slab), Georgia, serif; /* stencilled ID numerals */
+
+  /* Elevation: soft navy-tinted drop shadows, deepen on hover/active states. */
+  --shadow-sm: 0 1px 2px rgba(23,35,63,0.06), 0 4px 12px rgba(23,35,63,0.07);
+  --shadow-md: 0 12px 28px rgba(23,35,63,0.14);
+  --shadow-lg: 0 18px 40px rgba(23,35,63,0.18);
 }
 
 .dark {
@@ -77,7 +91,7 @@
   --flag-navy:      #0E1830;
   --flag-cream:     #F4EFE3;
 
-  --brass-500:      #C6A15B;
+  --brass-500:      #C6A15B; /* sparing hairline trim only - never body/link text */
 
   --link:           #EE8A80;
   --link-hover:     #F4A9A1;
@@ -96,7 +110,13 @@
   --border-mid:     rgba(198,161,91,0.30);
   --border-strong:  rgba(198,161,91,0.52);
 
+  --edge-feather:   rgba(0,0,0,0.22);
+
   --focus:          #E4695E;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.22), 0 4px 14px rgba(0,0,0,0.24);
+  --shadow-md: 0 12px 30px rgba(0,0,0,0.38);
+  --shadow-lg: 0 18px 44px rgba(0,0,0,0.46);
 }
 
 /* ============================================================
@@ -105,6 +125,12 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* Safety net so a single over-wide child never turns the whole site into a
+   horizontally scrolling page on a phone.
+   `clip`, NOT `hidden`: overflow-x:hidden on html/body promotes them to a
+   scroll container, which silently kills `position: sticky` on the navbar. */
+html, body { overflow-x: clip; }
+
 body {
   font-family: var(--font-body);
   background-color: var(--bg-primary);
@@ -112,7 +138,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
-  overflow-x: hidden;
   font-size: 16px;
   line-height: 1.7;
 }
@@ -127,6 +152,15 @@ h1, h2, h3, h4, h5, h6 {
 p { line-height: 1.7; }
 a { color: inherit; }
 img { max-width: 100%; height: auto; }
+
+/* Long unbroken tokens (email addresses, program acronyms, URLs) must never
+   push a card wider than a 320px phone.
+   `break-word`, NOT `anywhere`: both break an over-long word, but `anywhere`
+   also drops min-content width to a single character, which lets a flex item
+   shrink arbitrarily and hyphen-less-splits ordinary words. That is what turned
+   "Saturday" into "Saturda / y" in the contact page hours list. Flex children
+   that genuinely need to shrink get an explicit `minWidth: 0` instead. */
+p, li, dd, dt, h1, h2, h3, h4, h5, h6, a, span { overflow-wrap: break-word; }
 
 /* ============================================================
    ACCESSIBILITY
@@ -211,6 +245,15 @@ summary:focus-visible,
   font-family: var(--font-heading);
   text-transform: uppercase;
 }
+/* Label sitting on a photo behind a navy scrim. The scrim is translucent, so
+   the effective backdrop depends on the photo: the red #EA6A5C we use on flat
+   navy (4.98:1) falls to ~2:1 over a bright region, and at 12.5px/700 this is
+   NOT large text, so it needs the full 4.5:1. Cream holds >=5.4:1 against the
+   worst-case bright-photo composite. The chevron tick stays red, so the motif
+   still reads as ours. */
+.section-label.on-photo { color: var(--flag-cream); }
+.section-label.on-photo::before { background: #EA6A5C; }
+
 .section-label::before {
   content: '';
   width: 22px;
@@ -229,6 +272,50 @@ summary:focus-visible,
   margin-top: 3px;
   background: var(--flag-red);
   clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%, 50% 50%);
+}
+
+/* Section edge: an engraved boundary between stacked sections.
+   A hairline that dissolves toward both page edges (so it never dead-ends at
+   the viewport) sitting on a soft tonal feather, which turns the parchment-to-
+   parchment tonal step into a fold instead of a seam. Both layers are linear
+   gradients on one pseudo-element: no radial glow, per the identity rules.
+   `.section-edge` draws both edges; `.section-edge-top` / `.section-edge-bottom`
+   draw one. Reach for a single-edge variant whenever the neighbour already draws
+   a line of its own (`.page-header` has a border-bottom, for instance) or when
+   rolling this across consecutive sections, so a shared boundary gets one
+   hairline rather than two adjacent 1px lines stacking into a 2px one. */
+.section-edge,
+.section-edge-top,
+.section-edge-bottom { position: relative; }
+
+.section-edge::before,
+.section-edge-top::before,
+.section-edge::after,
+.section-edge-bottom::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 56px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  /* layer 1 = the hairline, layer 2 = the feather */
+  background-size: 100% 1px, 100% 100%;
+}
+.section-edge::before,
+.section-edge-top::before {
+  top: 0;
+  background-image:
+    linear-gradient(to right, transparent, var(--border-mid) 20%, var(--border-mid) 80%, transparent),
+    linear-gradient(to bottom, var(--edge-feather), transparent);
+  background-position: top left, top left;
+}
+.section-edge::after,
+.section-edge-bottom::after {
+  bottom: 0;
+  background-image:
+    linear-gradient(to right, transparent, var(--border-mid) 20%, var(--border-mid) 80%, transparent),
+    linear-gradient(to top, var(--edge-feather), transparent);
+  background-position: bottom left, bottom left;
 }
 
 /* Subtle diagonal service-stripe texture for navy fields (flat, intentional). */
@@ -296,6 +383,49 @@ summary:focus-visible,
   .hero-video { transition: none; }
 }
 
+/* Process section: faded parallax photo behind the "how we help" cards.
+   Same oversized-layer trick as .hero-video-parallax so the JS-driven
+   translate never exposes an edge; background-size: cover + center keeps
+   the crop correct at every viewport width, including narrow mobile. */
+.process-section-wrap {
+  position: relative;
+  overflow: hidden;
+}
+/* ParallaxPhoto: one set of rules for every faded photo backdrop (process
+   band, closing CTA, events preview, page headers). The layer is oversized by
+   20% top and bottom so the JS-driven translate never exposes an edge, and the
+   <img> uses object-fit: cover so the crop stays correct at every width,
+   including narrow mobile. will-change is applied by JS only while the layer is
+   near the viewport, never as a standing declaration. */
+.pp-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pp-parallax {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -20%;
+  height: 140%;
+}
+.pp-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pp-scrim {
+  position: absolute;
+  inset: 0;
+}
+.process-section-content {
+  position: relative;
+  z-index: 1;
+}
+
 /* ============================================================
    BUTTONS
    ============================================================ */
@@ -341,12 +471,14 @@ summary:focus-visible,
    COMPONENTS
    ============================================================ */
 
-/* Cards: badge-like, with a red top accent rule that deepens on hover. */
+/* Cards: badge-like, with a resting shadow that lifts further and a red top
+   accent rule that deepens on hover. */
 .card {
   position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
+  box-shadow: var(--shadow-sm);
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 .card::before {
@@ -361,10 +493,228 @@ summary:focus-visible,
 .card:hover {
   border-color: var(--border-strong);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(23,35,63,0.12);
+  box-shadow: var(--shadow-md);
 }
 .card:hover::before { opacity: 1; }
-.dark .card:hover { box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+
+/* Process timeline: numbered steps connected by a chevron/arrow flow. */
+.process-row {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.process-step {
+  flex: 1 1 230px;
+}
+.process-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--flag-navy);
+  color: var(--flag-cream);
+  border: 2px solid var(--accent-500);
+  font-family: var(--font-stencil);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+.dark .process-badge {
+  background: var(--flag-red);
+  color: #FFFFFF;
+}
+.process-connector {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 28px;
+  color: var(--border-strong);
+}
+@media (min-width: 1000px) {
+  .process-connector { display: flex; }
+}
+
+/* ============================================================
+   SERVICES SCROLL — sticky brief + scroll-activated card stack.
+   JS writes --svc-progress (rail fill) and data-active (state);
+   everything visual is CSS, so the global reduced-motion kill
+   switch above applies without extra work.
+   ============================================================ */
+.svc-section {
+  padding: clamp(48px, 8vw, 72px) var(--gutter);
+  background: var(--bg-primary);
+  --svc-progress: 0;
+  /* Height reserved for the sticky brief. Capped, because the taller this panel
+     is the less sticky travel is left for the four cards to scroll past it. */
+  --svc-panel: min(calc(100vh - 180px), 560px);
+}
+
+.svc-cols {
+  max-width: 1152px; margin: 0 auto;
+  display: grid; align-items: start;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 72px);
+}
+/* The brief rides vertically centred on the viewport, not pinned under the
+   navbar. Centring the PIN POINT (top = 50vh - half the panel) rather than
+   transform: translateY(-50%) matters: a negative transform would paint the
+   panel above its layout box, so it would hang out over the hero at the start
+   of the section and past the last card at the end.
+   align-self: start is mandatory; a stretched grid item makes sticky inert.
+   The max() floor keeps it clear of the 68px navbar on short viewports. */
+.svc-sticky {
+  position: sticky;
+  top: max(96px, calc(50vh - var(--svc-panel) / 2));
+  align-self: start;
+  min-height: var(--svc-panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.svc-rail { position: relative; list-style: none; margin: 28px 0 0; padding: 4px 0 4px 30px; }
+/* Compact mode has no visible heading above the rail, so drop the gap. */
+.svc-cols[data-compact="true"] .svc-rail { margin-top: 0; }
+.svc-rail::before, .svc-rail::after {
+  content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px;
+}
+.svc-rail::before { background: var(--border-mid); }
+/* Scroll-linked fill. scaleY composites; animating height would relayout every frame. */
+.svc-rail::after {
+  background: var(--flag-red);
+  transform: scaleY(var(--svc-progress));
+  transform-origin: top center;
+}
+
+.svc-rail-link {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 44px; padding: 10px 0;
+  text-decoration: none;
+}
+/* Active tick: the same three-stripe chevron geometry as .section-label::before. */
+.svc-rail-link::before {
+  content: '';
+  position: absolute; left: -22px; top: 50%; margin-top: -5px;
+  width: 14px; height: 10px;
+  background: var(--flag-red);
+  clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
+  opacity: 0; transform: translateX(-5px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.svc-rail-num {
+  font-family: var(--font-heading); font-size: 13px; font-weight: 800;
+  letter-spacing: 0.14em; font-variant-numeric: tabular-nums;
+  color: var(--text-faint); transition: color 0.22s ease;
+}
+.svc-rail-label {
+  font-family: var(--font-heading); font-size: 15px; font-weight: 700; line-height: 1.25;
+  color: var(--text-muted); transition: color 0.22s ease;
+}
+.svc-rail-item[data-active="true"] .svc-rail-link::before { opacity: 1; transform: translateX(0); }
+.svc-rail-item[data-active="true"] .svc-rail-num   { color: var(--accent-500); }
+.svc-rail-item[data-active="true"] .svc-rail-label { color: var(--text-primary); }
+.svc-rail-link:hover .svc-rail-num,
+.svc-rail-link:focus-visible .svc-rail-num   { color: var(--accent-500); }
+.svc-rail-link:hover .svc-rail-label,
+.svc-rail-link:focus-visible .svc-rail-label { color: var(--text-primary); }
+.svc-rail-link:focus-visible::before { opacity: 1; transform: translateX(0); }
+
+.svc-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
+
+/* Deliberately NOT .card: that class hardcodes transform: translateY(-2px) on
+   hover, which would fight the resting transform below. .svc-card is the sole
+   owner of transform and of its own red top rule. */
+.svc-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+  padding: 32px 30px;
+  /* Land a rail click above the 42vh activation line while keeping the next
+     card below it, and clear the navbar. */
+  scroll-margin-top: clamp(96px, 34vh, 340px);
+  transition: opacity 0.32s cubic-bezier(0.22,0.61,0.36,1),
+              transform 0.32s cubic-bezier(0.22,0.61,0.36,1),
+              border-color 0.24s ease, box-shadow 0.24s ease;
+}
+.svc-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--flag-red);
+  border-radius: 6px 6px 0 0;
+  opacity: 0; transition: opacity 0.2s ease;
+}
+.svc-card[data-active="true"]::before,
+.svc-card:hover::before,
+.svc-card:focus-within::before,
+[data-enhanced="false"] .svc-card::before { opacity: 1; }
+
+/* The resting state exists only once JS has taken over on a wide viewport, so
+   no-JS visitors and the static export get every card fully lit. 0.82 is a
+   contrast floor, not taste: --text-muted on --bg-card crosses 4.5:1 near 0.76.
+   Further de-emphasis must come from non-text layers, never lower opacity. */
+[data-enhanced="true"] .svc-card { opacity: 0.82; transform: translate3d(0, 8px, 0) scale(0.98); }
+[data-enhanced="true"] .svc-card[data-active="true"],
+[data-enhanced="true"] .svc-card:focus-within {
+  opacity: 1; transform: translate3d(0, 0, 0) scale(1);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+/* Hover raises legibility but never touches transform. */
+[data-enhanced="true"] .svc-card:hover { opacity: 1; border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+
+/* Offerings are always laid out, so activating a card never changes its height.
+   Animating height here would reflow the stack and shift the scroll position
+   under the user. Only opacity and transform move. */
+.svc-offers { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; }
+.svc-offer  { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--text-secondary); }
+[data-enhanced="true"] .svc-offer {
+  opacity: 0; transform: translate3d(0, 6px, 0);
+  transition: opacity 0.3s cubic-bezier(0.22,0.61,0.36,1), transform 0.3s cubic-bezier(0.22,0.61,0.36,1);
+}
+[data-enhanced="true"] .svc-card[data-active="true"] .svc-offer,
+[data-enhanced="true"] .svc-card:hover .svc-offer,
+[data-enhanced="true"] .svc-card:focus-within .svc-offer { opacity: 1; transform: none; }
+[data-enhanced="true"] .svc-card[data-active="true"] .svc-offer:nth-child(1) { transition-delay: 40ms; }
+[data-enhanced="true"] .svc-card[data-active="true"] .svc-offer:nth-child(2) { transition-delay: 100ms; }
+[data-enhanced="true"] .svc-card[data-active="true"] .svc-offer:nth-child(3) { transition-delay: 160ms; }
+
+@media (max-width: 960px) {
+  .svc-cols { grid-template-columns: 1fr; gap: 32px; }
+  .svc-cols[data-compact="true"] { gap: 0; }  /* left column is sr-only text on /services */
+  /* Unpin and drop the reserved panel height, or the brief would sit in the
+     middle of a 560px void above the stack. */
+  .svc-sticky { position: static; top: auto; display: block; min-height: 0; }
+  /* Redundant once the stack is a plain sequential scroll, and a horizontal chip
+     row would fight the user's own touch panning. */
+  .svc-rail { display: none; }
+  .svc-card { padding: 26px 22px; }
+}
+@media (max-width: 480px) { .svc-card { padding: 22px 18px; } }
+/* Short landscape window: the sticky column would outgrow the viewport. */
+@media (min-width: 961px) and (max-height: 560px) {
+  .svc-sticky { position: static; display: block; min-height: 0; }
+}
+
+/* Touch and reduced motion: no dim, no offset, nothing hidden, matching the
+   .fade-section precedent below. The active card is still marked by its border,
+   shadow, and the rail chevron. */
+@media (pointer: coarse) {
+  [data-enhanced="true"] .svc-card,
+  [data-enhanced="true"] .svc-offer { opacity: 1 !important; transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-enhanced="true"] .svc-card,
+  [data-enhanced="true"] .svc-offer { opacity: 1 !important; transform: none !important; }
+}
 
 .prose-link { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 .prose-link:hover { color: var(--link-hover); }
@@ -373,6 +723,76 @@ summary:focus-visible,
 .fade-section.visible { opacity: 1; transform: translateY(0); }
 @media (pointer: coarse) { .fade-section { opacity: 1 !important; transform: none !important; } }
 @media (prefers-reduced-motion: reduce) { .fade-section { opacity: 1 !important; transform: none !important; } }
+
+/* Values timeline: a numbered rail that fills in red as you scroll past
+   each principle, with the row sliding/fading in continuously via
+   --v-progress (written per item by useValuesReveal). No icon badges: the
+   stencilled numerals carry the identity instead. */
+.values-timeline {
+  position: relative;
+  margin: 32px 0 0;
+  /* Numeral diameter and the text indent scale together, so the rail, the
+     medallion and the copy stay aligned as the viewport narrows. A fixed 66px
+     indent was eating a third of a 320px screen. */
+  --values-num-size: clamp(36px, 11vw, 44px);
+  --values-indent: clamp(50px, 15vw, 66px);
+}
+.values-list { list-style: none; margin: 0; padding: 0; }
+.values-rail-line {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: calc(var(--values-num-size) / 2 - 1px);
+  width: 2px;
+  background: var(--border-mid);
+}
+.values-rail-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--flag-red);
+  transform: scaleY(var(--values-progress, 0));
+  transform-origin: top;
+  transition: transform 0.1s linear;
+}
+.values-item {
+  position: relative;
+  --v-progress: 1;
+  padding: 0 0 clamp(28px, 5vw, 40px) var(--values-indent);
+}
+.values-item:last-child { padding-bottom: 0; }
+.values-num {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--values-num-size);
+  height: var(--values-num-size);
+  border-radius: 50%;
+  background: var(--flag-navy);
+  color: var(--flag-cream);
+  border: 2px solid var(--accent-500);
+  font-family: var(--font-stencil);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.dark .values-num { background: var(--flag-red); color: #FFFFFF; }
+.values-title { font-size: 18px; font-weight: 700; margin: 2px 0 8px; }
+.values-text { font-size: 15px; color: var(--text-muted); margin: 0; max-width: 56ch; }
+
+[data-enhanced="true"] .values-item {
+  opacity: calc(0.35 + var(--v-progress) * 0.65);
+  transform: translate3d(calc((1 - var(--v-progress)) * 28px), 0, 0);
+}
+
+/* useValuesReveal bails before it ever writes --values-progress on touch and
+   under reduced motion, which left the rail at scaleY(0) — a plain grey line —
+   for every phone visitor. Show it filled instead: the red rail is the point
+   of the component, and a static full rail carries the same meaning. */
+@media (pointer: coarse)                { .values-timeline { --values-progress: 1; } }
+@media (prefers-reduced-motion: reduce) { .values-timeline { --values-progress: 1; } }
 
 /* Form fields */
 .field {
@@ -389,6 +809,7 @@ summary:focus-visible,
 .field::placeholder { color: var(--text-faint); }
 .field:focus { border-color: var(--flag-red); outline-offset: 1px; }
 .field[aria-invalid="true"] { border-color: var(--danger); }
+textarea.field { resize: none; }
 
 .field-label {
   display: block; font-size: 14px; font-weight: 700;
@@ -421,12 +842,44 @@ summary:focus-visible,
 .theme-toggle:hover { background: var(--flag-navy); color: #F4EFE3; border-color: var(--flag-navy); }
 .dark .theme-toggle:hover { background: var(--accent-400); color: #14203A; border-color: var(--accent-400); }
 
+/* Breadcrumb: separator is a ::after on every crumb but the last, so wrapping
+   can never leave a "/" orphaned at the start of a line. */
+.breadcrumb {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+}
+.breadcrumb li:not(:last-child)::after {
+  content: '/';
+  margin-left: 8px;
+  opacity: 0.7;
+}
+/* >=24px tall tap target (WCAG 2.5.8) without changing the visual rhythm. */
+.breadcrumb a {
+  display: inline-block;
+  padding: 5px 0;
+}
+
 /* Page header for inner pages (flat parchment/navy, no glow). */
 .page-header {
-  padding: 120px 24px 52px;
+  padding: clamp(96px, 12vw, 120px) var(--gutter) clamp(40px, 5vw, 52px);
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--border-subtle);
 }
+
+/* Photo variant: faded parallax photo behind a navy scrim, same oversized-
+   layer trick as .cta-bg-parallax, so the heading stays cream/AA-contrast. */
+.page-header-photo {
+  position: relative;
+  overflow: hidden;
+  border-bottom-color: transparent;
+  padding-bottom: clamp(72px, 9vw, 110px);
+}
+.page-header-content { position: relative; z-index: 1; }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 12px; }
@@ -437,30 +890,144 @@ summary:focus-visible,
 /* ============================================================
    LAYOUT HELPERS
    ============================================================ */
-.container-tight { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+
+/* Section rhythm. Pages used to hardcode `padding: '72px 24px'` in inline
+   styles, which no media query can reach, so nothing tightened up on a phone.
+   Everything routes through these two classes now: vertical padding scales
+   with the viewport and the horizontal gutter comes from --gutter, which
+   steps down below. At 320px that reclaims 20px of content width per side. */
+.section       { padding: clamp(48px, 8vw, 72px) var(--gutter); }
+.section-tight { padding: clamp(36px, 6vw, 56px) var(--gutter); }
+.section-inner        { max-width: 1152px; margin: 0 auto; }
+.section-inner-narrow { max-width: 760px; margin: 0 auto; }
+
+@media (max-width: 600px) { :root { --gutter: 18px; } }
+@media (max-width: 380px) { :root { --gutter: 14px; } }
+
+.container-tight { max-width: 1152px; margin: 0 auto; padding: 0 var(--gutter); }
 
 .nav-desktop { display: none; }
 .nav-desktop-cta { display: none; }
 .nav-mobile-btn { display: inline-flex; }
+
+.navbar-link {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+}
+.navbar-link:hover,
+.navbar-link:focus-visible {
+  color: var(--accent-500);
+  background: rgba(178,34,52,0.09);
+}
 @media (min-width: 1024px) {
   .nav-desktop { display: flex; }
   .nav-desktop-cta { display: flex; }
   .nav-mobile-btn { display: none; }
 }
 
-/* Navbar brand: keep the emblem + wordmark + tagline from crowding the theme
-   toggle and menu button on small phones. Shrinks progressively so the whole
-   bar fits down to ~320px without wrapping or clipping. */
-@media (max-width: 430px) {
-  .navbar-inner { padding-left: 16px; padding-right: 16px; gap: 10px; }
-  .navbar-brand-sub { letter-spacing: 0.12em; }
+/* Navbar bar: same measure and same --gutter as every section below it, so the
+   emblem lines up with the page content instead of sitting a few px off.
+   The +2*gutter is not cosmetic: everything is border-box (Tailwind preflight),
+   and .section-inner centers *inside* an already-padded .section. Capping this
+   at a bare 1152px would push the brand a full gutter right of the content on
+   desktop. */
+.navbar-inner {
+  max-width: calc(1152px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 2.5vw, 16px);
 }
-@media (max-width: 380px) {
-  .navbar-inner { padding-left: 14px; padding-right: 14px; gap: 8px; }
-  .navbar-brand { gap: 9px; }
-  .navbar-brand-mark svg { width: 33px; height: 37px; }
-  .navbar-brand-name { font-size: 16px; }
-  .navbar-brand-sub { font-size: 9px; letter-spacing: 0.1em; }
+
+/* Navbar brand: the emblem + wordmark + tagline have to clear a rigid 94px of
+   toggle/hamburger on the right. This used to snap at two breakpoints, which
+   left a dead band at 381-383px where nothing shrank and the bar overflowed.
+   Fluid clamps scale it continuously instead; each one caps at its old desktop
+   value by ~430px, so nothing above phone width changes.
+   The tagline is the widest element in the header (not the wordmark), so it is
+   nowrap: a clean two-line lockup beats a ragged three-line wrap. */
+.navbar-brand { gap: clamp(8px, 2.6vw, 11px); flex-shrink: 1; min-width: 0; }
+.navbar-brand-mark svg { width: clamp(31px, 8.6vw, 37px); height: auto; }
+.navbar-brand-name { font-size: clamp(15px, 4.3vw, 18px); }
+.navbar-brand-sub {
+  font-size: clamp(8.5px, 2.5vw, 10.5px);
+  letter-spacing: clamp(0.09em, 0.35vw, 0.16em);
+  white-space: nowrap;
+}
+
+/* Mobile menu panel. It hangs off a sticky header, so without a cap its tail
+   (Contact, "Get help now", the phone button) lands below the fold on a 360x640
+   phone and no amount of page scrolling reveals it. Navbar.tsx measures the
+   exact space left under the bar into --nav-panel-max; this is the fallback for
+   the first frame. overscroll-behavior keeps the swipe inside the panel. */
+.nav-mobile-panel {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  padding: 8px var(--gutter) 24px;
+  max-height: var(--nav-panel-max, calc(100dvh - 130px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Crisis line bar. Layout lives here rather than inline so media queries can
+   reach it: at phone widths the .crisis-long spans drop out and .crisis-short
+   takes over, collapsing three wrapped lines (~90px of the fold) into one.
+   Right padding reserves room for the absolutely positioned dismiss button. */
+.crisis-bar-inner {
+  max-width: calc(1152px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 8px calc(var(--gutter) + 32px) 8px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 16px;
+  font-size: 14px;
+  position: relative;
+}
+.crisis-item { display: inline-flex; align-items: center; gap: 6px; }
+.crisis-short { display: none; }
+.crisis-dismiss {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.crisis-dismiss:hover { color: var(--text-primary); }
+/* Hidden pre-paint by the inline script in layout.tsx for visitors who already
+   dismissed it, so the bar never renders and then disappears. */
+[data-crisis-dismissed="1"] .crisis-bar { display: none; }
+
+/* Breakpoint is 700px, not a phone width: the full three-phrase copy needs
+   ~640px of run before it stops wrapping, so between 481 and 700 it would sit
+   in an ugly 3-4 line block. Compact carries the whole range instead. */
+@media (max-width: 700px) {
+  .crisis-bar-inner { font-size: 13px; gap: 4px 10px; padding: 6px 40px 6px var(--gutter); }
+  .crisis-long { display: none; }
+  .crisis-short { display: inline; }
+  /* Icons are decorative; dropping them buys ~42px, which is what keeps the
+     line intact at 360px. Wrap stays on so 320px degrades to two lines. */
+  .crisis-item svg { display: none; }
+  .crisis-item { gap: 0; }
 }
 
 .footer-grid {
@@ -470,7 +1037,36 @@ summary:focus-visible,
   margin-bottom: 44px;
 }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
-@media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+.footer-lede { max-width: 260px; }
+.footer-crisis-card { max-width: 280px; }
+
+.footer-bottom {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-credit { display: inline; }
+
+@media (max-width: 520px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  /* The 260/280px caps are a desktop measure; in a single column they just
+     starve the block. */
+  .footer-lede, .footer-crisis-card { max-width: none; }
+  /* space-between is inert once every child is its own row, so stack on
+     purpose instead of pretending to distribute. */
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .footer-bottom p { font-size: 12.5px; line-height: 1.6; }
+  .footer-credit { display: block; margin-top: 6px; }
+  /* .back-to-top is fixed bottom-right and lands on the copyright once it
+     appears; reserve a lane for it. */
+  .footer-inner { padding-bottom: 78px; }
+  .back-to-top { bottom: 16px; right: 16px; }
+}
 
 /* min(280px, 100%) so a single card never exceeds a narrow phone viewport
    (a bare minmax(280px,...) overflows once the column is < 280px wide). */
@@ -495,6 +1091,106 @@ summary:focus-visible,
   .hero-stats > div:nth-child(4n + 1) { padding-left: 0; border-left: none; } /* first of 4-up row */
 }
 
+/* Hero video pause control. Bottom-right of the hero, above the scrim, cream
+   on a translucent navy chip so it reads over any frame of the footage. */
+.hero-video-toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 16px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 239, 227, 0.45);
+  background: rgba(14, 24, 48, 0.55);
+  color: #F4EFE3;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.hero-video-toggle:hover {
+  background: rgba(14, 24, 48, 0.85);
+  border-color: #F4EFE3;
+}
+
+/* Testimonial carousel. Slides share one grid cell, so the container is sized
+   by the tallest quote and never resizes mid-fade. */
+.tc { max-width: 640px; margin: 0 auto; }
+.tc-stack { display: grid; }
+.tc-slide {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: clamp(20px, 5vw, 32px) clamp(18px, 5vw, 30px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+.tc-slide[data-active='true'] { opacity: 1; pointer-events: auto; }
+/* The stacked slides overlap, so the resting card lift would fire for whichever
+   one happens to be on top rather than the visible one. */
+.tc-slide:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--border-subtle); }
+.tc-slide:hover::before { opacity: 0; }
+
+.tc-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 8px;
+}
+/* 10px dot, 44px target: the visual stays discreet while the hit area clears
+   WCAG 2.5.8 and the practical touch minimum. */
+.tc-dot {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.tc-dot > span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-500);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.tc-dot[aria-current='true'] > span { background: var(--accent-500); transform: scale(1.2); }
+.tc-dot:hover > span { background: var(--accent-500); }
+.tc-play { width: 36px; height: 36px; margin-left: 6px; }
+
+/* Hero rotating phrase. All phrases share one grid cell so the box is sized by
+   the tallest and the height never changes as the rotation cycles. */
+.hero-rotator {
+  display: grid;
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #EA6A5C;
+  margin: 0 0 20px;
+}
+.hero-rotator-line {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.hero-rotator-line[data-active='true'] { opacity: 1; }
+
+/* Service page sidebar. Sticky only while the two-column layout is live: once
+   .service-cols collapses, the card is full width and pinning it would cover
+   the content the visitor is scrolling toward. */
+.sidebar-sticky { position: static; }
+@media (min-width: 901px) {
+  .sidebar-sticky { position: sticky; top: 90px; }
+}
+
 /* Prose (legal / statement pages) */
 .prose-body h2 { font-size: 1.5rem; font-weight: 700; margin: 32px 0 12px; }
 .prose-body h3 { font-size: 1.15rem; font-weight: 700; margin: 24px 0 8px; }
@@ -505,12 +1201,10 @@ summary:focus-visible,
 .prose-body a:hover { color: var(--link-hover); }
 .prose-body strong { color: var(--text-primary); }
 
-@media (max-width: 767px) {
-  .page-header { padding: 100px 20px 44px; }
-}
-
-/* Two-column page layouts collapse to one column on narrow screens. */
-@media (max-width: 860px) {
+/* Two-column page layouts collapse to one column on narrow screens. Collapsing
+   at 900 rather than 860 matters: between 861 and 960 the contact form and the
+   service sidebar were rendering in a genuinely too-narrow column. */
+@media (max-width: 900px) {
   .service-cols { grid-template-columns: 1fr !important; }
   .contact-cols { grid-template-columns: 1fr !important; }
   .about-cols   { grid-template-columns: 1fr !important; }

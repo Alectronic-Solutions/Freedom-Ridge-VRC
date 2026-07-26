@@ -14,7 +14,7 @@ export default function FAQ({
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section aria-labelledby="faq-heading" style={{ padding: '72px 24px', background: 'var(--bg-primary)' }}>
+    <section aria-labelledby="faq-heading" className="section" style={{ background: 'var(--bg-primary)' }}>
       <div style={{ maxWidth: 820, margin: '0 auto' }}>
         <div style={{ marginBottom: 32 }}>
           <p className="section-label">{label}</p>

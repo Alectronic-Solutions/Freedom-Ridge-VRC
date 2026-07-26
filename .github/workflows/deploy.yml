@@ -28,11 +28,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
       - name: Build static export
         env:
           # Project site lives at /<repo-name>, so every asset and link needs the prefix.
           NEXT_PUBLIC_BASE_PATH: /Freedom-Ridge-VRC
         run: npm run build
+
+      # Cheap guard against a "successful" build that exported nothing, and
+      # against assets losing the basePath prefix (they 404 silently in prod).
+      - name: Verify export
+        run: |
+          test -f out/index.html
+          test -f out/about/index.html
+          if grep -rhoE 'src="/(images|videos)[^"]*"' out --include='*.html' | grep -qv '/Freedom-Ridge-VRC/'; then
+            echo "::error::Found asset paths missing the basePath prefix"
+            exit 1
+          fi
 
       - uses: actions/configure-pages@v5
 

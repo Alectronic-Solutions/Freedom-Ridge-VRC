@@ -19,6 +19,7 @@ export default function AccessibilityPage() {
         title="Accessibility statement"
         intro="Access is part of respect. We are committed to making this website usable by every veteran, including those who use assistive technology."
         breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Accessibility', href: '/accessibility/' }]}
+        image="/images/legal-hero-flag.webp"
       />
       <Prose>
         <p><strong>Last updated: July 2026.</strong></p>

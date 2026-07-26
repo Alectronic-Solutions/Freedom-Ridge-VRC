@@ -19,6 +19,7 @@ export default function PrivacyPage() {
         title="Privacy policy"
         intro="Your story is yours. This policy explains what we collect, why, and how we protect it."
         breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Privacy', href: '/privacy/' }]}
+        image="/images/legal-hero-flag.webp"
       />
       <Prose>
         <p><strong>Last updated: July 2026.</strong> This is a demonstration website. The policy below illustrates the kind of privacy commitment a real veterans resource center would publish.</p>

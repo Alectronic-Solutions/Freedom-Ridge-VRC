@@ -7,7 +7,10 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Navbar />
-      <main id="main">{children}</main>
+      {/* tabIndex={-1} so the skip link actually moves focus here. Without it,
+          browsers differ: some move focus, some only scroll, which leaves a
+          keyboard user's focus stranded back in the navbar. */}
+      <main id="main" tabIndex={-1}>{children}</main>
       <Footer />
       <FadeInit />
     </>

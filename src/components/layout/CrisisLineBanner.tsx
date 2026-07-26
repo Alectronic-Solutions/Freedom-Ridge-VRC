@@ -1,29 +1,29 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Phone, MessageSquare, X } from 'lucide-react';
 import { siteConfig } from '@/lib/siteConfig';
 
 const { crisisLine } = siteConfig;
 
+/* Rendered on the server so the bar is present on first paint. Returning
+   visitors who already dismissed it are hidden pre-paint by the inline script
+   in layout.tsx (data-crisis-dismissed on <html>), the same trick the theme
+   uses, so nobody sees the banner pop in and shove the hero down. */
 export default function CrisisLineBanner() {
   const [dismissed, setDismissed] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-    setDismissed(sessionStorage.getItem('frvrc-crisis-dismissed') === '1');
-  }, []);
-
-  if (!mounted || dismissed) return null;
+  if (dismissed) return null;
 
   const dismiss = () => {
     sessionStorage.setItem('frvrc-crisis-dismissed', '1');
+    document.documentElement.dataset.crisisDismissed = '1';
     setDismissed(true);
   };
 
   return (
     <div
+      className="crisis-bar"
       role="region"
       aria-label="Veterans Crisis Line"
       style={{
@@ -32,34 +32,25 @@ export default function CrisisLineBanner() {
         color: 'var(--text-primary)',
       }}
     >
-      <div
-        style={{
-          maxWidth: 1152,
-          margin: '0 auto',
-          padding: '8px 44px 8px 20px',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '6px 16px',
-          fontSize: 14,
-          position: 'relative',
-        }}
-      >
+      {/* Below 480px the .crisis-long spans drop out and .crisis-short takes
+          over, collapsing this to one line. display:none also removes the
+          hidden copy from the a11y tree, so it is never announced twice. */}
+      <div className="crisis-bar-inner">
         <strong style={{ fontFamily: 'var(--font-heading)', color: 'var(--danger)' }}>
-          In crisis? You are not alone.
+          <span className="crisis-long">In crisis? You are not alone.</span>
+          <span className="crisis-short">Crisis?</span>
         </strong>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+        <span className="crisis-item">
           <Phone size={15} aria-hidden="true" />
           <span>
-            {crisisLine.label}: call{' '}
+            <span className="crisis-long">{crisisLine.label}: </span>call{' '}
             <a href={`tel:${crisisLine.callHref}`} className="prose-link" style={{ fontWeight: 700 }}>
               {crisisLine.call}
             </a>{' '}
             {crisisLine.callNote}
           </span>
         </span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+        <span className="crisis-item">
           <MessageSquare size={15} aria-hidden="true" />
           <span>
             or text{' '}
@@ -68,23 +59,7 @@ export default function CrisisLineBanner() {
             </a>
           </span>
         </span>
-        <button
-          type="button"
-          onClick={dismiss}
-          aria-label="Dismiss crisis line banner"
-          style={{
-            position: 'absolute',
-            right: 12,
-            top: '50%',
-            transform: 'translateY(-50%)',
-            background: 'transparent',
-            border: 'none',
-            color: 'var(--text-muted)',
-            cursor: 'pointer',
-            padding: 6,
-            display: 'inline-flex',
-          }}
-        >
+        <button type="button" onClick={dismiss} aria-label="Dismiss crisis line banner" className="crisis-dismiss">
           <X size={16} aria-hidden="true" />
         </button>
       </div>

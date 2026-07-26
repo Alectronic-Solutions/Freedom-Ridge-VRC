@@ -6,6 +6,7 @@ import PageHero from '@/components/sections/PageHero';
 import { CTASection } from '@/components/sections/Sections';
 import { Icon } from '@/components/ui/iconMap';
 import { siteConfig } from '@/lib/siteConfig';
+import { jsonLd } from '@/lib/jsonLd';
 import { Check, ArrowRight, Phone } from 'lucide-react';
 
 type Params = { slug: string };
@@ -44,9 +45,17 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
 
   const others = siteConfig.services.filter((s) => s.slug !== service.slug);
 
+  const heroImages: Record<string, { src: string; position?: string }> = {
+    'benefits-claims': { src: '/images/benefits-claims-hero-paperwork.webp', position: 'center 20%' },
+    housing: { src: '/images/housing-hero-tents.webp', position: 'center 55%' },
+    employment: { src: '/images/employment-hero-training.webp', position: 'center 30%' },
+    'mental-health': { src: '/images/mental-health-hero-therapy.webp', position: 'center 30%' },
+  };
+  const hero = heroImages[service.slug];
+
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(serviceJsonLd) }} />
       <PageHero
         label="Service"
         title={service.title}
@@ -56,10 +65,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
           { label: 'Services', href: '/services/' },
           { label: service.title, href: `/services/${service.slug}/` },
         ]}
+        image={hero?.src}
+        imagePosition={hero?.position}
       />
 
-      <section style={{ padding: '64px 24px', background: 'var(--bg-primary)' }}>
-        <div style={{ maxWidth: 1152, margin: '0 auto', display: 'grid', gap: 48, gridTemplateColumns: 'minmax(0, 1.6fr) minmax(0, 1fr)' }} className="service-cols">
+      <section className="section" style={{ background: 'var(--bg-primary)' }}>
+        <div style={{ display: 'grid', gap: 'clamp(32px, 5vw, 48px)', gridTemplateColumns: 'minmax(0, 1.6fr) minmax(0, 1fr)' }} className="service-cols section-inner">
           {/* Main */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20 }}>
@@ -75,8 +86,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
               <p style={{ fontSize: 18, color: 'var(--text-secondary)', margin: 0, fontWeight: 500 }}>{service.detail}</p>
             </div>
 
-            <h2 style={{ fontSize: 22, fontWeight: 700, margin: '32px 0 16px' }}>What we can do for you</h2>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+            <h2 style={{ fontSize: 'clamp(19px, 4vw, 22px)', fontWeight: 700, margin: '32px 0 16px' }}>What we can do for you</h2>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}>
               {service.offerings.map((o) => (
                 <li key={o} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                   <span
@@ -91,11 +102,11 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             </ul>
 
             {/* Outcomes */}
-            <h2 style={{ fontSize: 22, fontWeight: 700, margin: '40px 0 16px' }}>The difference it makes</h2>
-            <dl style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', margin: 0 }}>
+            <h2 style={{ fontSize: 'clamp(19px, 4vw, 22px)', fontWeight: 700, margin: '40px 0 16px' }}>The difference it makes</h2>
+            <dl style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))', margin: 0 }}>
               {service.outcomes.map((o) => (
                 <div key={o.label} className="card" style={{ padding: '20px 18px' }}>
-                  <dt style={{ fontFamily: 'var(--font-heading)', fontSize: 28, fontWeight: 800, color: 'var(--accent-500)' }}>{o.stat}</dt>
+                  <dt style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(23px, 5vw, 28px)', fontWeight: 800, color: 'var(--accent-500)' }}>{o.stat}</dt>
                   <dd style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{o.label}</dd>
                 </div>
               ))}
@@ -104,7 +115,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
 
           {/* Sidebar */}
           <aside>
-            <div className="card" style={{ padding: '26px 24px', position: 'sticky', top: 90 }}>
+            <div className="card sidebar-sticky" style={{ padding: 'clamp(20px, 5vw, 26px) clamp(18px, 5vw, 24px)' }}>
               <h2 style={{ fontSize: 19, fontWeight: 700, marginBottom: 10 }}>Ready to start?</h2>
               <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 18 }}>
                 This service is free and confidential. Reach out and a navigator will follow up within one business day.
@@ -126,9 +137,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       </section>
 
       {/* Other services */}
-      <section aria-labelledby="other-services" style={{ padding: '24px 24px 72px', background: 'var(--bg-secondary)' }}>
-        <div style={{ maxWidth: 1152, margin: '0 auto' }}>
-          <h2 id="other-services" style={{ fontSize: 20, fontWeight: 700, marginBottom: 20, paddingTop: 40 }}>
+      <section aria-labelledby="other-services" style={{ padding: 'clamp(16px, 3vw, 24px) var(--gutter) clamp(56px, 8vw, 72px)', background: 'var(--bg-secondary)' }}>
+        <div className="section-inner">
+          <h2 id="other-services" style={{ fontSize: 20, fontWeight: 700, marginBottom: 20, paddingTop: 'clamp(28px, 5vw, 40px)' }}>
             Explore our other services
           </h2>
           <div className="auto-grid">
@@ -137,7 +148,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                 key={s.slug}
                 href={`/services/${s.slug}/`}
                 className="card"
-                style={{ padding: '22px 20px', textDecoration: 'none', display: 'block' }}
+                style={{ padding: 'clamp(18px, 4vw, 22px) clamp(16px, 4vw, 20px)', textDecoration: 'none', display: 'block' }}
               >
                 <div style={{ color: 'var(--accent-500)', marginBottom: 12 }}>
                   <Icon name={s.icon} size={24} />
