@@ -45,7 +45,8 @@ jobs:
       - name: Verify export
         run: |
           test -f out/index.html
-          test -f out/about/index.html
+          test -f out/en/about/index.html
+          test -f out/es/about/index.html
           if grep -rhoE 'src="/(images|videos)[^"]*"' out --include='*.html' | grep -qv '/Freedom-Ridge-VRC/'; then
             echo "::error::Found asset paths missing the basePath prefix"
             exit 1
