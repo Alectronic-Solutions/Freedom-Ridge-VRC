@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/siteConfig';
+import { locales } from '@/lib/i18n';
 
 export const dynamic = 'force-static';
 
@@ -14,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/eligibility/', priority: 0.8, freq: 'monthly' },
     { path: '/resources/', priority: 0.8, freq: 'monthly' },
     { path: '/events/', priority: 0.7, freq: 'weekly' },
+    { path: '/notices/', priority: 0.5, freq: 'monthly' },
+    { path: '/forms/', priority: 0.5, freq: 'monthly' },
     { path: '/about/', priority: 0.7, freq: 'monthly' },
     { path: '/get-involved/', priority: 0.7, freq: 'monthly' },
     { path: '/contact/', priority: 0.8, freq: 'monthly' },
@@ -28,10 +31,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     freq: 'monthly' as const,
   }));
 
-  return [...staticRoutes, ...serviceRoutes].map((r) => ({
-    url: `${base}${r.path}`,
-    lastModified,
-    changeFrequency: r.freq,
-    priority: r.priority,
-  }));
+  const allRoutes = [...staticRoutes, ...serviceRoutes];
+
+  // Every route is served twice, once per locale, under /en/ and /es/. Each
+  // entry's `alternates.languages` cross-links the two so search engines treat
+  // them as translations of one page (hreflang) rather than duplicate content.
+  return locales.flatMap((locale) =>
+    allRoutes.map((r) => {
+      const path = r.path === '/' ? `/${locale}/` : `/${locale}${r.path}`;
+      return {
+        url: `${base}${path}`,
+        lastModified,
+        changeFrequency: r.freq,
+        priority: r.priority,
+        alternates: {
+          languages: {
+            en: `${base}${r.path === '/' ? '/en/' : `/en${r.path}`}`,
+            es: `${base}${r.path === '/' ? '/es/' : `/es${r.path}`}`,
+          },
+        },
+      };
+    })
+  );
 }

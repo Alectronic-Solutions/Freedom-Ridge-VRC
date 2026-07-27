@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
-import { siteConfig } from '@/lib/siteConfig';
+import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { eventDateParts } from '@/lib/format';
 import { ArrowRight, Star, CalendarDays, MapPin, Clock, Phone } from 'lucide-react';
 import { TestimonialCarousel } from './TestimonialCarousel';
@@ -8,8 +8,27 @@ import ParallaxPhoto from './ParallaxPhoto';
 import ValuesTimeline from './ValuesTimeline';
 import { responsiveImage } from '@/lib/images';
 
+const copy = {
+  en: {
+    process: { label: 'The process', heading: 'Getting help is simple', intro: 'No red tape to get started. Here is what to expect from your first contact.' },
+    testimonials: { label: 'Veteran voices', heading: 'Neighbors we have stood beside' },
+    events: { label: 'What is coming up', heading: 'Events and clinics', viewAll: 'View all events' },
+    values: { label: 'What guides us', heading: 'Our values' },
+    cta: { heading: 'You served. Now let us serve you.', intro: 'Reach out today. Intake is free, confidential, and there is no waitlist just to get started.', button: 'Get help now', note: 'Same-week intake · Walk-ins welcome' },
+  },
+  es: {
+    process: { label: 'El proceso', heading: 'Recibir ayuda es sencillo', intro: 'Sin trámites para comenzar. Esto es lo que puede esperar desde su primer contacto.' },
+    testimonials: { label: 'Voces de veteranos', heading: 'Vecinos a quienes hemos acompañado' },
+    events: { label: 'Próximamente', heading: 'Eventos y clínicas', viewAll: 'Ver todos los eventos' },
+    values: { label: 'Lo que nos guía', heading: 'Nuestros valores' },
+    cta: { heading: 'Usted sirvió. Ahora déjenos servirle a usted.', intro: 'Comuníquese hoy. La admisión es gratuita, confidencial, y no hay lista de espera solo para comenzar.', button: 'Obtener ayuda ahora', note: 'Admisión en la misma semana · Se aceptan visitas sin cita' },
+  },
+} as const;
+
 /* ── How we help / process ──────────────────────────────── */
-export function HowWeHelp() {
+export function HowWeHelp({ locale }: { locale: Locale }) {
+  const siteConfig = getSiteConfig(locale);
+  const t = copy[locale].process;
   return (
     <section aria-labelledby="process-heading" className="process-section-wrap section">
       <ParallaxPhoto
@@ -21,12 +40,12 @@ export function HowWeHelp() {
       />
       <div className="process-section-content section-inner">
         <div style={{ marginBottom: 40, maxWidth: 620 }}>
-          <p className="section-label">The process</p>
+          <p className="section-label">{t.label}</p>
           <h2 id="process-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, marginBottom: 12 }}>
-            Getting help is simple
+            {t.heading}
           </h2>
           <p style={{ fontSize: 17, color: 'var(--text-muted)', margin: 0 }}>
-            No red tape to get started. Here is what to expect from your first contact.
+            {t.intro}
           </p>
         </div>
         <ol style={{ listStyle: 'none', padding: 0, margin: 0 }} className="process-row">
@@ -51,24 +70,27 @@ export function HowWeHelp() {
 }
 
 /* ── Testimonials ───────────────────────────────────────── */
-export function Testimonials() {
+export function Testimonials({ locale }: { locale: Locale }) {
+  const t = copy[locale].testimonials;
   return (
     <section aria-labelledby="voices-heading" className="section" style={{ background: 'var(--bg-primary)' }}>
       <div className="section-inner">
         <div style={{ marginBottom: 40, maxWidth: 620 }}>
-          <p className="section-label">Veteran voices</p>
+          <p className="section-label">{t.label}</p>
           <h2 id="voices-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: 0 }}>
-            Neighbors we have stood beside
+            {t.heading}
           </h2>
         </div>
-        <TestimonialCarousel />
+        <TestimonialCarousel locale={locale} />
       </div>
     </section>
   );
 }
 
 /* ── Events preview (homepage) ──────────────────────────── */
-export function EventsPreview({ limit = 3 }: { limit?: number }) {
+export function EventsPreview({ locale, limit = 3 }: { locale: Locale; limit?: number }) {
+  const siteConfig = getSiteConfig(locale);
+  const t = copy[locale].events;
   const events = siteConfig.events.slice(0, limit);
   return (
     <section aria-labelledby="events-heading" className="field-navy on-navy section" style={{ position: 'relative', overflow: 'hidden' }}>
@@ -80,18 +102,18 @@ export function EventsPreview({ limit = 3 }: { limit?: number }) {
       <div className="section-inner" style={{ position: 'relative', zIndex: 1 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', alignItems: 'end', marginBottom: 32 }}>
           <div style={{ maxWidth: 560 }}>
-            <p className="section-label on-photo">What is coming up</p>
+            <p className="section-label on-photo">{t.label}</p>
             <h2 id="events-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: 0, color: '#F4EFE3' }}>
-              Events and clinics
+              {t.heading}
             </h2>
           </div>
-          <Link href="/events/" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#F4EFE3', fontWeight: 600, textDecoration: 'none' }}>
-            View all events <ArrowRight size={16} aria-hidden="true" />
+          <Link href={localizedHref(locale, '/events/')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#F4EFE3', fontWeight: 600, textDecoration: 'none' }}>
+            {t.viewAll} <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))' }}>
           {events.map((e) => {
-            const { month, day } = eventDateParts(e.date);
+            const { month, day } = eventDateParts(e.date, locale);
             return (
               <li key={e.title} className="card fade-section" style={{ padding: 'clamp(16px, 4vw, 22px)', display: 'flex', gap: 'clamp(12px, 3vw, 16px)' }}>
                 <div
@@ -121,24 +143,27 @@ export function EventsPreview({ limit = 3 }: { limit?: number }) {
 }
 
 /* ── Values timeline ────────────────────────────────────── */
-export function ValuesGrid() {
+export function ValuesGrid({ locale }: { locale: Locale }) {
+  const t = copy[locale].values;
   return (
     <section aria-labelledby="values-heading" className="section" style={{ background: 'var(--bg-primary)' }}>
       <div className="section-inner-narrow">
         <div style={{ marginBottom: 8, maxWidth: 620 }}>
-          <p className="section-label">What guides us</p>
+          <p className="section-label">{t.label}</p>
           <h2 id="values-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: 0 }}>
-            Our values
+            {t.heading}
           </h2>
         </div>
-        <ValuesTimeline />
+        <ValuesTimeline locale={locale} />
       </div>
     </section>
   );
 }
 
 /* ── Closing CTA (navy call-to-service banner) ──────────── */
-export function CTASection() {
+export function CTASection({ locale }: { locale: Locale }) {
+  const siteConfig = getSiteConfig(locale);
+  const t = copy[locale].cta;
   return (
     <section aria-labelledby="cta-heading" style={{ padding: 'clamp(16px, 3vw, 24px) var(--gutter) clamp(56px, 8vw, 80px)', background: 'var(--bg-secondary)' }}>
       <div className="field-navy on-navy" style={{ position: 'relative', maxWidth: 1000, margin: '0 auto', borderRadius: 8, overflow: 'hidden' }}>
@@ -154,14 +179,14 @@ export function CTASection() {
               <Star size={16} fill="currentColor" />
             </span>
             <h2 id="cta-heading" style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.7rem)', fontWeight: 700, margin: '10px 0 14px', color: '#F4EFE3' }}>
-              You served. Now let us serve you.
+              {t.heading}
             </h2>
             <p style={{ fontSize: 18, color: '#C3CDDF', maxWidth: 560, margin: '0 auto 28px', lineHeight: 1.65 }}>
-              Reach out today. Intake is free, confidential, and there is no waitlist just to get started.
+              {t.intro}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center' }}>
-              <Link href="/contact/" className="btn-primary">
-                Get help now <ArrowRight size={18} aria-hidden="true" />
+              <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
+                {t.button} <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <a href={`tel:${siteConfig.phoneHref}`} className="btn-secondary">
                 <Phone size={18} aria-hidden="true" /> {siteConfig.phone}
@@ -169,8 +194,8 @@ export function CTASection() {
             </div>
             {/* flex-start, not center: once this wraps to two lines on a phone
                 a centred icon floats beside the gap between them. */}
-            <p style={{ fontSize: 13, color: '#8A99B6', marginTop: 20, display: 'inline-flex', alignItems: 'flex-start', gap: 6, textAlign: 'left' }}>
-              <CalendarDays size={14} aria-hidden="true" style={{ flexShrink: 0, marginTop: 4 }} /> Same-week intake · Walk-ins welcome
+            <p style={{ fontSize: 13, color: 'var(--text-faint-on-navy)', marginTop: 20, display: 'inline-flex', alignItems: 'flex-start', gap: 6, textAlign: 'left' }}>
+              <CalendarDays size={14} aria-hidden="true" style={{ flexShrink: 0, marginTop: 4 }} /> {t.note}
             </p>
           </div>
         </div>

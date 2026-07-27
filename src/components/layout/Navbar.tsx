@@ -2,12 +2,24 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { siteConfig } from '@/lib/siteConfig';
+import { usePathname } from 'next/navigation';
+import { getSiteConfig, localizedHref, swapLocale } from '@/lib/i18n';
+import { useLocale } from '@/components/ui/LocaleProvider';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import Logo from '@/components/ui/Logo';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X, Phone, Languages } from 'lucide-react';
+
+const copy = {
+  en: { getHelp: 'Get help', getHelpNow: 'Get help now', openMenu: 'Open menu', closeMenu: 'Close menu', switchTo: 'Switch to Español' },
+  es: { getHelp: 'Obtener ayuda', getHelpNow: 'Obtener ayuda ahora', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', switchTo: 'Switch to English' },
+} as const;
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const locale = useLocale();
+  const siteConfig = getSiteConfig(locale);
+  const t = copy[locale];
+  const otherLocale = locale === 'es' ? 'en' : 'es';
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -106,7 +118,7 @@ export default function Navbar() {
       <nav ref={navRef} aria-label="Primary" className="navbar-inner">
         {/* Brand */}
         <Link
-          href="/"
+          href={localizedHref(locale, '/')}
           className="navbar-brand"
           style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', minWidth: 0, color: 'var(--text-primary)' }}
         >
@@ -138,20 +150,32 @@ export default function Navbar() {
           className="nav-desktop"
           style={{ listStyle: 'none', margin: 0, padding: 0, alignItems: 'center', gap: 2 }}
         >
-          {siteConfig.nav.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="navbar-link">
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {siteConfig.nav.map((item) => {
+            const href = localizedHref(locale, item.href);
+            return (
+              <li key={item.href}>
+                <Link href={href} className="navbar-link" aria-current={pathname === href ? 'page' : undefined}>
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         {/* Right cluster */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+        <div className="navbar-right" style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+          <Link
+            href={swapLocale(pathname, otherLocale)}
+            hrefLang={otherLocale}
+            className="theme-toggle nav-lang-toggle"
+            aria-label={t.switchTo}
+          >
+            <Languages size={16} aria-hidden="true" />
+            <span className="nav-lang-toggle-label">{otherLocale.toUpperCase()}</span>
+          </Link>
           <ThemeToggle />
-          <Link href="/contact/" className="btn-primary nav-desktop-cta" style={{ padding: '10px 18px', fontSize: 14 }}>
-            Get help
+          <Link href={localizedHref(locale, '/contact/')} className="btn-primary nav-desktop-cta" style={{ padding: '10px 18px', fontSize: 14 }}>
+            {t.getHelp}
           </Link>
           <button
             ref={menuBtnRef}
@@ -159,7 +183,7 @@ export default function Navbar() {
             className="nav-mobile-btn theme-toggle"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? t.closeMenu : t.openMenu}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
@@ -172,33 +196,46 @@ export default function Navbar() {
       {open && (
         <div ref={menuPanelRef} id="mobile-menu" className="nav-mobile-panel">
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {siteConfig.nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  style={{
-                    display: 'block',
-                    fontSize: 16,
-                    fontWeight: 600,
-                    color: 'var(--text-secondary)',
-                    textDecoration: 'none',
-                    padding: '12px 8px',
-                    borderBottom: '1px solid var(--border-subtle)',
-                  }}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {siteConfig.nav.map((item) => {
+              const href = localizedHref(locale, item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={href}
+                    onClick={() => setOpen(false)}
+                    aria-current={pathname === href ? 'page' : undefined}
+                    style={{
+                      display: 'block',
+                      fontSize: 16,
+                      fontWeight: 600,
+                      color: 'var(--text-secondary)',
+                      textDecoration: 'none',
+                      padding: '12px 8px',
+                      borderBottom: '1px solid var(--border-subtle)',
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 16 }}>
-            <Link href="/contact/" onClick={() => setOpen(false)} className="btn-primary" style={{ width: '100%' }}>
-              Get help now
+            <Link href={localizedHref(locale, '/contact/')} onClick={() => setOpen(false)} className="btn-primary" style={{ width: '100%' }}>
+              {t.getHelpNow}
             </Link>
             <a href={`tel:${siteConfig.phoneHref}`} className="btn-secondary" style={{ width: '100%' }}>
               <Phone size={16} aria-hidden="true" /> {siteConfig.phone}
             </a>
+            <Link
+              href={swapLocale(pathname, otherLocale)}
+              hrefLang={otherLocale}
+              onClick={() => setOpen(false)}
+              className="btn-secondary"
+              style={{ width: '100%' }}
+            >
+              <Languages size={16} aria-hidden="true" /> {t.switchTo}
+            </Link>
           </div>
         </div>
       )}

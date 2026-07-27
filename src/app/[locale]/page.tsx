@@ -4,36 +4,53 @@ import Hero from '@/components/sections/Hero';
 import FAQ from '@/components/sections/FAQ';
 import ServicesScroll from '@/components/sections/ServicesScroll';
 import { HowWeHelp, Testimonials, EventsPreview, CTASection } from '@/components/sections/Sections';
-import { siteConfig } from '@/lib/siteConfig';
+import { getSiteConfig, type Locale } from '@/lib/i18n';
 import { jsonLd } from '@/lib/jsonLd';
 
-export const metadata: Metadata = {
-  title: { absolute: `${siteConfig.name} | Free Veteran Support in Sacramento` },
-  description: siteConfig.description,
-  alternates: { canonical: '/' },
-};
+type Params = { locale: string };
 
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: siteConfig.faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.question,
-    acceptedAnswer: { '@type': 'Answer', text: f.answer },
-  })),
-};
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { locale } = (await params) as { locale: Locale };
+  const siteConfig = getSiteConfig(locale);
+  return {
+    title: {
+      absolute:
+        locale === 'es'
+          ? `${siteConfig.name} | Apoyo Gratuito para Veteranos en Sacramento`
+          : `${siteConfig.name} | Free Veteran Support in Sacramento`,
+    },
+    description: siteConfig.description,
+    alternates: {
+      canonical: `/${locale}/`,
+      languages: { en: '/en/', es: '/es/', 'x-default': '/en/' },
+    },
+  };
+}
 
-export default function HomePage() {
+export default async function HomePage({ params }: { params: Promise<Params> }) {
+  const { locale } = (await params) as { locale: Locale };
+  const siteConfig = getSiteConfig(locale);
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: siteConfig.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+
   return (
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }} />
-      <Hero />
-      <ServicesScroll />
-      <HowWeHelp />
-      <Testimonials />
-      <EventsPreview />
-      <FAQ />
-      <CTASection />
+      <Hero locale={locale} />
+      <ServicesScroll locale={locale} />
+      <HowWeHelp locale={locale} />
+      <Testimonials locale={locale} />
+      <EventsPreview locale={locale} />
+      <FAQ locale={locale} />
+      <CTASection locale={locale} />
     </PageShell>
   );
 }

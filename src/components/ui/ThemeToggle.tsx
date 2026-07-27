@@ -2,6 +2,12 @@
 
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '@/components/ui/ThemeProvider';
+import { useLocale } from '@/components/ui/LocaleProvider';
+
+const copy = {
+  en: { dark: 'Switch to dark mode', light: 'Switch to light mode' },
+  es: { dark: 'Cambiar a modo oscuro', light: 'Cambiar a modo claro' },
+} as const;
 
 /**
  * Reads and writes theme through ThemeProvider. It used to duplicate the
@@ -10,6 +16,7 @@ import { useTheme } from '@/components/ui/ThemeProvider';
  */
 export function ThemeToggle() {
   const { theme, toggle } = useTheme();
+  const locale = useLocale();
   const isLight = theme === 'light';
 
   return (
@@ -17,7 +24,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       className="theme-toggle"
-      aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+      aria-label={isLight ? copy[locale].dark : copy[locale].light}
     >
       {isLight ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
     </button>

@@ -61,6 +61,12 @@
 
   --focus:          #B22234;
 
+  /* Faint text color for content that always sits on a navy field (.field-navy
+     cards like the closing CTA), regardless of the site's light/dark theme.
+     Not overridden in .dark: the block itself never changes color, so neither
+     should this. */
+  --text-faint-on-navy: #8A99B6; /* on navy ~4.9:1 */
+
   --font-heading:   var(--font-zilla-slab), Georgia, 'Times New Roman', serif;
   --font-body:      var(--font-public-sans), system-ui, sans-serif;
   --font-stencil:   var(--font-black-ops-one), var(--font-zilla-slab), Georgia, serif; /* stencilled ID numerals */
@@ -906,9 +912,44 @@ textarea.field { resize: none; }
 
 .container-tight { max-width: 1152px; margin: 0 auto; padding: 0 var(--gutter); }
 
+.forms-pyramid { grid-template-columns: repeat(6, 1fr); }
+.forms-pyramid .forms-card-item:nth-child(1) { grid-column: 2 / span 2; }
+.forms-pyramid .forms-card-item:nth-child(2) { grid-column: 4 / span 2; }
+.forms-pyramid .forms-card-item:nth-child(n+3) { grid-column: span 2; }
+
+@media (max-width: 860px) {
+  .forms-pyramid { grid-template-columns: repeat(2, 1fr); }
+  .forms-pyramid .forms-card-item:nth-child(1),
+  .forms-pyramid .forms-card-item:nth-child(2),
+  .forms-pyramid .forms-card-item:nth-child(n+3) { grid-column: span 1; }
+}
+
+@media (max-width: 520px) {
+  .forms-pyramid { grid-template-columns: 1fr; }
+  .forms-pyramid .forms-card-item:nth-child(1),
+  .forms-pyramid .forms-card-item:nth-child(2),
+  .forms-pyramid .forms-card-item:nth-child(n+3) { grid-column: span 1; }
+}
+
 .nav-desktop { display: none; }
 .nav-desktop-cta { display: none; }
 .nav-mobile-btn { display: inline-flex; }
+
+/* Right cluster: lang toggle + theme toggle + hamburger. On phones the three
+   fixed-width 42px controls were packed with a flat 10px gap right up against
+   the shrinking brand name, so the gap tightens further as the viewport
+   narrows. The language toggle also drops its "EN"/"ES" text below 400px,
+   shrinking from a ~58px pill to a 42px square to match its neighbors. */
+.navbar-right { gap: clamp(4px, 1.6vw, 10px); }
+.nav-lang-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 13px; font-weight: 700; padding: 0 10px; width: auto;
+}
+.nav-lang-toggle-label { display: inline; }
+@media (max-width: 480px) {
+  .nav-lang-toggle { width: 42px; padding: 0; }
+  .nav-lang-toggle-label { display: none; }
+}
 
 .navbar-link {
   display: inline-block;
@@ -961,6 +1002,14 @@ textarea.field { resize: none; }
   font-size: clamp(8.5px, 2.5vw, 10.5px);
   letter-spacing: clamp(0.09em, 0.35vw, 0.16em);
   white-space: nowrap;
+}
+/* Below ~480px the nowrap tagline is the widest thing in the header and was
+   forcing the brand column right up against the lang/theme/hamburger cluster,
+   crushing the gap between them to nothing. Letting it wrap to two lines here
+   frees that width back up; the wordmark itself stays nowrap. Matches the
+   .nav-lang-toggle breakpoint above so both space-savers land together. */
+@media (max-width: 480px) {
+  .navbar-brand-sub { white-space: normal; line-height: 1.2; }
 }
 
 /* Mobile menu panel. It hangs off a sticky header, so without a cap its tail

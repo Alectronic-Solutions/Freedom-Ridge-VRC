@@ -1,10 +1,8 @@
 'use client';
 
 import type { Ref } from 'react';
-import { siteConfig } from '@/lib/siteConfig';
+import { getSiteConfig, type Locale } from '@/lib/i18n';
 import { useValuesReveal } from '@/lib/useValuesReveal';
-
-const values = siteConfig.values;
 
 /** 1 -> "01" to match the services rail's numeral style. */
 const pad = (i: number) => String(i + 1).padStart(2, '0');
@@ -16,7 +14,8 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
  * red-fill rail, same chevron/service-stripe language as the rest of the
  * site rather than a generic icon-card grid.
  */
-export default function ValuesTimeline() {
+export default function ValuesTimeline({ locale }: { locale: Locale }) {
+  const values = getSiteConfig(locale).values;
   const { sectionRef, itemsRef, enhanced } = useValuesReveal(values.length);
 
   return (

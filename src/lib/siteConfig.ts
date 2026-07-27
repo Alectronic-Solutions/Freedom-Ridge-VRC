@@ -91,6 +91,24 @@ export const siteConfig = {
         { stat: '92%', label: 'first-time approval rate' },
         { stat: '$0', label: 'cost to every veteran' },
       ],
+      subPrograms: [
+        {
+          name: 'Disability Compensation',
+          description: 'New claims, increases, and Higher-Level Reviews for service-connected conditions.',
+        },
+        {
+          name: 'Pension and Aid & Attendance',
+          description: 'Income-based pension for wartime veterans, plus Aid & Attendance for those needing daily help.',
+        },
+        {
+          name: 'Education and GI Bill',
+          description: 'Chapter 33/35 benefits, Vocational Rehabilitation, and school enrollment guidance.',
+        },
+        {
+          name: 'Dependency and Indemnity Compensation (DIC)',
+          description: 'Survivor and dependent benefits for families of veterans who died from a service-connected condition.',
+        },
+      ],
     },
     {
       slug: 'housing',
@@ -114,6 +132,24 @@ export const siteConfig = {
         { stat: '24 hrs', label: 'average emergency response' },
         { stat: '88%', label: 'still housed after 12 months' },
       ],
+      subPrograms: [
+        {
+          name: 'HUD-VASH',
+          description: 'HUD-Veterans Affairs Supportive Housing: a rental voucher paired with ongoing case management.',
+        },
+        {
+          name: 'SSVF Rapid Re-Housing',
+          description: 'Supportive Services for Veteran Families: fast move-in assistance for veterans exiting or at risk of homelessness.',
+        },
+        {
+          name: 'Emergency Shelter',
+          description: 'Same-week placement into emergency shelter beds while a longer-term housing plan is built.',
+        },
+        {
+          name: 'Transitional Housing',
+          description: 'Structured, time-limited housing with case management on the path to a permanent lease.',
+        },
+      ],
     },
     {
       slug: 'employment',
@@ -136,6 +172,24 @@ export const siteConfig = {
         { stat: '1,200+', label: 'veterans placed in jobs' },
         { stat: '80+', label: 'veteran-ready employer partners' },
         { stat: '$54k', label: 'average starting salary' },
+      ],
+      subPrograms: [
+        {
+          name: 'Career Coaching',
+          description: 'One-on-one coaching to translate military experience into a civilian resume and career plan.',
+        },
+        {
+          name: 'Skills Training and Certifications',
+          description: 'Funded training toward industry-recognized credentials in high-demand trades and fields.',
+        },
+        {
+          name: 'Apprenticeships',
+          description: 'Paid, on-the-job training placements with veteran-ready employer partners.',
+        },
+        {
+          name: 'Hiring Events',
+          description: 'Monthly hiring events and career fairs connecting veterans directly with local employers.',
+        },
       ],
     },
     {
@@ -354,6 +408,79 @@ export const siteConfig = {
     { icon: 'HeartHandshake', title: 'Donate', text: 'Your gift funds free benefits help, emergency housing, and counseling. Every dollar stays local.' },
     { icon: 'Clock', title: 'Volunteer', text: 'Mentor a veteran, staff an event, or lend a professional skill. We have a role that fits your time.' },
     { icon: 'Building2', title: 'Partner or hire', text: 'Employers, landlords, and businesses: join our network and open doors for those who served.' },
+  ],
+
+  // ── Public notices and meeting agendas (fictional demo content) ─
+  notices: [
+    {
+      title: 'Q3 2026 Board of Directors Meeting Agenda',
+      date: '2026-08-12',
+      category: 'agenda' as const,
+      summary: 'Quarterly public board meeting covering the FY2026 budget review, new housing partnership, and community comment period.',
+      fileUrl: '/documents/notices/2026-08-board-meeting-agenda.pdf',
+    },
+    {
+      title: 'Community Advisory Board Meeting Minutes, June 2026',
+      date: '2026-06-18',
+      category: 'agenda' as const,
+      summary: 'Approved minutes from the June Community Advisory Board meeting, including updates on the employment partnership pilot.',
+      fileUrl: '/documents/notices/2026-06-advisory-board-minutes.pdf',
+    },
+    {
+      title: 'Annual Public Notice of Nondiscrimination',
+      date: '2026-01-05',
+      category: 'notice' as const,
+      summary: 'Freedom Ridge VRC does not discriminate on the basis of race, color, national origin, sex, age, or disability in its programs and services.',
+      fileUrl: '/documents/notices/2026-nondiscrimination-notice.pdf',
+    },
+    {
+      title: 'Public Notice: Extended Saturday Intake Hours',
+      date: '2026-05-01',
+      category: 'notice' as const,
+      summary: 'Effective May 2026, walk-in intake is available Saturdays 9:00 AM to 1:00 PM by appointment.',
+      fileUrl: '/documents/notices/2026-05-extended-hours-notice.pdf',
+    },
+    {
+      title: 'Q4 2026 Board of Directors Meeting Agenda',
+      date: '2026-11-10',
+      category: 'agenda' as const,
+      summary: 'Upcoming quarterly board meeting; agenda includes the annual audit report and 2027 program budget.',
+      fileUrl: '/documents/notices/2026-11-board-meeting-agenda.pdf',
+    },
+  ],
+
+  // ── Downloadable forms library (fictional demo content) ─
+  forms: [
+    {
+      name: 'New Client Intake Form',
+      description: 'Start here for any service: benefits, housing, employment, or mental health support.',
+      fileUrl: '/documents/forms/new-client-intake-form.pdf',
+      fileType: 'PDF',
+    },
+    {
+      name: 'Release of Information Authorization',
+      description: 'Authorizes our team to request or share records on your behalf with the VA or other providers.',
+      fileUrl: '/documents/forms/release-of-information-form.pdf',
+      fileType: 'PDF',
+    },
+    {
+      name: 'Volunteer Application',
+      description: 'Apply to mentor a veteran, staff an event, or support our programs as a volunteer.',
+      fileUrl: '/documents/forms/volunteer-application-form.pdf',
+      fileType: 'PDF',
+    },
+    {
+      name: 'Donation Pledge Form',
+      description: 'Make a one-time or recurring pledge to support free veteran services.',
+      fileUrl: '/documents/forms/donation-pledge-form.pdf',
+      fileType: 'PDF',
+    },
+    {
+      name: 'Landlord and Employer Partnership Interest Form',
+      description: 'For landlords and employers who want to open doors for veterans in housing or hiring.',
+      fileUrl: '/documents/forms/partnership-interest-form.pdf',
+      fileType: 'PDF',
+    },
   ],
 
   social: {

@@ -2,61 +2,113 @@ import type { Metadata } from 'next';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import Prose from '@/components/sections/Prose';
-import { siteConfig } from '@/lib/siteConfig';
+import { getSiteConfig, type Locale } from '@/lib/i18n';
 
-export const metadata: Metadata = {
-  title: 'Terms of Use',
-  description: 'The terms that govern use of the Freedom Ridge Veterans Resource Center website.',
-  alternates: { canonical: '/terms/' },
-};
+type Params = { locale: string };
 
-export default function TermsPage() {
+const copy = {
+  en: {
+    title: 'Terms of Use',
+    description: 'The terms that govern use of the Freedom Ridge Veterans Resource Center website.',
+    heroLabel: 'Terms',
+    heroTitle: 'Terms of use',
+    heroIntro: 'The basics of using this website. Plain language, no fine-print traps.',
+    home: 'Home',
+    terms: 'Terms',
+    lastUpdated: 'Last updated: July 2026.',
+    demoNote: ' This is a demonstration website created for portfolio purposes.',
+    acceptanceHeading: 'Acceptance of terms',
+    acceptanceBody: 'By using this website, you agree to these terms. If you do not agree, please do not use the site.',
+    infoHeading: 'Informational purpose',
+    infoBody:
+      'Content on this site is provided for general informational purposes and does not constitute legal, medical, financial, or benefits advice. For advice about your specific situation, please contact our team directly or a qualified professional.',
+    emergencyHeading: 'No emergency service',
+    emergencyBody:
+      'This website is not monitored around the clock and is not a substitute for emergency services. If you are in crisis, call the Veterans Crisis Line at 988 and press 1, text 838255, or dial 911.',
+    linksHeading: 'External links',
+    linksBody:
+      'We link to third-party resources we believe are trustworthy, but we do not control and are not responsible for their content or availability.',
+    changesHeading: 'Changes',
+    changesBody: 'We may update these terms from time to time. Continued use of the site after changes means you accept the updated terms.',
+    contactHeading: 'Contact',
+    phone: 'Phone:',
+    email: 'Email:',
+  },
+  es: {
+    title: 'Términos de Uso',
+    description: 'Los términos que rigen el uso del sitio web de Freedom Ridge Veterans Resource Center.',
+    heroLabel: 'Términos',
+    heroTitle: 'Términos de uso',
+    heroIntro: 'Lo esencial para usar este sitio web. Lenguaje claro, sin trampas en la letra pequeña.',
+    home: 'Inicio',
+    terms: 'Términos',
+    lastUpdated: 'Última actualización: julio de 2026.',
+    demoNote: ' Este es un sitio web de demostración creado con fines de portafolio.',
+    acceptanceHeading: 'Aceptación de los términos',
+    acceptanceBody: 'Al usar este sitio web, usted acepta estos términos. Si no está de acuerdo, por favor no use el sitio.',
+    infoHeading: 'Propósito informativo',
+    infoBody:
+      'El contenido de este sitio se proporciona con fines informativos generales y no constituye asesoría legal, médica, financiera, o de beneficios. Para asesoría sobre su situación específica, comuníquese directamente con nuestro equipo o con un profesional calificado.',
+    emergencyHeading: 'No es un servicio de emergencia',
+    emergencyBody:
+      'Este sitio web no se monitorea las 24 horas y no sustituye a los servicios de emergencia. Si está en crisis, llame a la Línea de Crisis para Veteranos al 988 y oprima 1, envíe un mensaje de texto al 838255, o marque al 911.',
+    linksHeading: 'Enlaces externos',
+    linksBody:
+      'Enlazamos recursos de terceros que consideramos confiables, pero no controlamos ni somos responsables de su contenido o disponibilidad.',
+    changesHeading: 'Cambios',
+    changesBody: 'Podemos actualizar estos términos de vez en cuando. El uso continuo del sitio después de los cambios significa que acepta los términos actualizados.',
+    contactHeading: 'Contacto',
+    phone: 'Teléfono:',
+    email: 'Correo electrónico:',
+  },
+} as const;
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { locale } = (await params) as { locale: Locale };
+  const t = copy[locale];
+  return {
+    title: t.title,
+    description: t.description,
+    alternates: { canonical: `/${locale}/terms/`, languages: { en: '/en/terms/', es: '/es/terms/', 'x-default': '/en/terms/' } },
+  };
+}
+
+export default async function TermsPage({ params }: { params: Promise<Params> }) {
+  const { locale } = (await params) as { locale: Locale };
+  const siteConfig = getSiteConfig(locale);
+  const t = copy[locale];
+
   return (
     <PageShell>
       <PageHero
-        label="Terms"
-        title="Terms of use"
-        intro="The basics of using this website. Plain language, no fine-print traps."
-        breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Terms', href: '/terms/' }]}
+        label={t.heroLabel}
+        title={t.heroTitle}
+        intro={t.heroIntro}
+        breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.terms, href: `/${locale}/terms/` }]}
         image="/images/legal-hero-flag.webp"
       />
       <Prose>
-        <p><strong>Last updated: July 2026.</strong> This is a demonstration website created for portfolio purposes.</p>
+        <p><strong>{t.lastUpdated}</strong>{t.demoNote}</p>
 
-        <h2>Acceptance of terms</h2>
-        <p>
-          By using this website, you agree to these terms. If you do not agree, please do not use the site.
-        </p>
+        <h2>{t.acceptanceHeading}</h2>
+        <p>{t.acceptanceBody}</p>
 
-        <h2>Informational purpose</h2>
-        <p>
-          Content on this site is provided for general informational purposes and does not constitute legal, medical,
-          financial, or benefits advice. For advice about your specific situation, please contact our team directly or a
-          qualified professional.
-        </p>
+        <h2>{t.infoHeading}</h2>
+        <p>{t.infoBody}</p>
 
-        <h2>No emergency service</h2>
-        <p>
-          This website is not monitored around the clock and is not a substitute for emergency services. If you are in
-          crisis, call the Veterans Crisis Line at 988 and press 1, text 838255, or dial 911.
-        </p>
+        <h2>{t.emergencyHeading}</h2>
+        <p>{t.emergencyBody}</p>
 
-        <h2>External links</h2>
-        <p>
-          We link to third-party resources we believe are trustworthy, but we do not control and are not responsible for
-          their content or availability.
-        </p>
+        <h2>{t.linksHeading}</h2>
+        <p>{t.linksBody}</p>
 
-        <h2>Changes</h2>
-        <p>
-          We may update these terms from time to time. Continued use of the site after changes means you accept the updated
-          terms.
-        </p>
+        <h2>{t.changesHeading}</h2>
+        <p>{t.changesBody}</p>
 
-        <h2>Contact</h2>
+        <h2>{t.contactHeading}</h2>
         <ul>
-          <li>Phone: <a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a></li>
-          <li>Email: <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
+          <li>{t.phone} <a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a></li>
+          <li>{t.email} <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
         </ul>
       </Prose>
     </PageShell>

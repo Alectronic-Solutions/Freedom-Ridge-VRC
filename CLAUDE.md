@@ -11,7 +11,10 @@ This folder IS the project root. Do not create subdirectories named after the pr
 ## Folder Rules
 - NEVER create a folder called `freedom-ridge-vrc` inside this project
 - NEVER nest the project inside itself
-- New pages: `src/app/[page-name]/page.tsx`
+- New pages: `src/app/[locale]/[page-name]/page.tsx`. Every route lives under the `[locale]` segment
+  (`en` / `es`); see "Bilingual (English/Spanish)" below. `src/app/layout.tsx`, `not-found.tsx`,
+  `sitemap.ts`, and `robots.ts` stay at the true root (outside `[locale]`) since Next requires
+  the root layout and treats the metadata route files as fixed paths.
 - New components: `src/components/sections/` or `src/components/ui/` or `src/components/layout/`
 
 ## Visual identity — Heritage American
@@ -22,6 +25,11 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Heading font: Zilla Slab (slab serif). Body font: Public Sans. Loaded via Google Fonts in layout.tsx.
 - Use `fontFamily: 'var(--font-heading)'` / `'var(--font-body)'` — never hardcode font names inline.
 - No em dashes anywhere in copy. Use "and", commas, or periods instead.
+- The homepage hero is `.field-navy on-navy` with the full-bleed crossfading video
+  (`HeroVideoBackground.tsx`) behind the copy; the video's own navy scrim keeps cream text readable
+  over any frame of the footage. The closing CTA banner is the other deliberately-heavy full navy
+  block on a page. Do not add a THIRD full-bleed navy/video section on the same page without a
+  specific reason.
 
 ## Theme
 - Light (parchment) is the DEFAULT. `:root` = light; the `.dark` class repaints to a navy field.
@@ -31,7 +39,8 @@ This folder IS the project root. Do not create subdirectories named after the pr
 ## Motifs (defined in globals.css, keep them intentional, never AI-generic)
 - `.flag-rule` — red-over-navy service ribbon; used under the navbar and atop the footer/CTA.
 - `.field-navy` + `.on-navy` — navy block with faint diagonal service-stripe texture; cream text and
-  cream-outline secondary buttons. Used for the hero and the closing CTA banner.
+  cream-outline secondary buttons. Used for the hero (behind the crossfading video) and the closing
+  CTA banner.
 - `.section-label` — uppercase slab label with a red service-chevron tick (no gold pill).
 - `.chevron-bullet` / `.stars-row` — rank-chevron list markers and star accents.
 - Emblem: `Logo.tsx` shield + three service stripes + star. Do not swap for a generic mark.
@@ -39,9 +48,31 @@ This folder IS the project root. Do not create subdirectories named after the pr
 
 ## Content
 - This is a FICTIONAL demo org. All content (name, address, phone, hours, staff, stats) is invented
-  and lives in `src/lib/siteConfig.ts`. Swapping to a real client is a one-file change.
+  and lives in `src/lib/siteConfig.ts`. Swapping to a real client is a one-file change (English) plus
+  `src/lib/siteConfig.es.ts` (Spanish) if bilingual content also needs to change.
 - The Veterans Crisis Line (dial 988, then press 1, or text 838255) is a REAL public resource and
-  must stay accurate.
+  must stay accurate in both languages.
+
+## Bilingual (English / Spanish)
+- Static export (`output: 'export'`) has no built-in i18n routing, so this is hand-rolled: every
+  route lives under `src/app/[locale]/...`, with `generateStaticParams` in
+  `src/app/[locale]/layout.tsx` building both `en` and `es` at build time.
+- `src/lib/siteConfig.ts` (English) and `src/lib/siteConfig.es.ts` (Spanish) must stay in sync —
+  `siteConfigEs` is typed as `SiteConfig`, so a missing/renamed field fails `tsc`, but content
+  *values* (a new service, notice, or FAQ) must be added to both files by hand.
+- `src/lib/i18n.ts` exports `Locale`, `locales`, `getSiteConfig(locale)`, `localizedHref(locale, path)`,
+  and `swapLocale(pathname, targetLocale)`. Server components (pages) get `locale` from route
+  `params`; client components (Navbar, Footer, Hero, CrisisLineBanner, ThemeToggle, BackToTop) read
+  it from `useLocale()` (`src/components/ui/LocaleProvider.tsx`), set once per page in the locale layout.
+- Every internal `<Link href="/...">` must go through `localizedHref(locale, path)` (or already carry
+  a `/${locale}` prefix) — an unprefixed href silently 404s under static export, since there's no
+  server fallback to catch it at request time.
+- Page-level hardcoded prose (About's story, the Accessibility statement, Eligibility copy, legal
+  pages) is translated inline via a small `copy = { en: {...}, es: {...} }` object at the top of each
+  page file, not a separate translation-key system.
+- `<html lang>` lives in the true root `layout.tsx` (outside `[locale]`, so it has no route params)
+  and defaults to `en`; `LocaleProvider` syncs `document.documentElement.lang` to the active locale
+  on mount, the same spirit as the existing pre-paint theme script's `suppressHydrationWarning` use.
 
 ## Accessibility (ADA / WCAG 2.1 AA) — non-negotiable
 - Every page has one `<h1>` and correct heading order.
@@ -53,9 +84,12 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Decorative icons `aria-hidden`; meaningful images have `alt`.
 
 ## SEO
-- Unique `<title>` + description per page via the Metadata API.
-- JSON-LD organization schema in layout.tsx; Service schema on program pages; FAQPage where relevant.
-- `sitemap.ts` and `robots.ts` generated. Static export (`output: 'export'`).
+- Unique `<title>` + description per page via the Metadata API, in both languages.
+- JSON-LD organization schema in `src/app/[locale]/layout.tsx` (locale-aware, sets `inLanguage`);
+  Service schema on program pages; FAQPage where relevant.
+- Every page's `metadata.alternates` sets `canonical` plus `languages: { en, es, 'x-default': en }`
+  for hreflang. `sitemap.ts` emits both locale-prefixed paths per route with matching
+  `alternates.languages`. Static export (`output: 'export'`).
 
 ## Design System (see src/styles/globals.css)
 - Primary button: `className="btn-primary"` (solid Old Glory red, white text, ~5.9:1 AA)

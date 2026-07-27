@@ -22,7 +22,7 @@ export default function NotFound() {
             The link may be old or mistyped. Let us get you back on track, or reach out and a navigator will help directly.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center' }}>
-            <Link href="/" className="btn-primary">
+            <Link href="/en/" className="btn-primary">
               <Home size={18} aria-hidden="true" /> Back to home
             </Link>
             <a href={`tel:${siteConfig.phoneHref}`} className="btn-secondary">

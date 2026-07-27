@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
-import { siteConfig } from '@/lib/siteConfig';
+import { getSiteConfig, localizedHref } from '@/lib/i18n';
+import { useLocale } from '@/components/ui/LocaleProvider';
 import Logo from '@/components/ui/Logo';
 import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin } from 'lucide-react';
 
@@ -16,7 +19,57 @@ const linkStyle: React.CSSProperties = {
   paddingBottom: 7,
 };
 
+const copy = {
+  en: {
+    services: 'SERVICES',
+    organization: 'ORGANIZATION',
+    visitOrCall: 'VISIT OR CALL',
+    call: 'Call',
+    orText: 'or text',
+    nonprofit: 'A 501(c)(3) nonprofit. All rights reserved.',
+    designedBy: 'Designed by',
+    accessibility: 'Accessibility',
+    privacy: 'Privacy',
+    terms: 'Terms',
+    org: [
+      { label: 'About us', href: '/about/' },
+      { label: 'Eligibility', href: '/eligibility/' },
+      { label: 'Resources', href: '/resources/' },
+      { label: 'Forms', href: '/forms/' },
+      { label: 'Events', href: '/events/' },
+      { label: 'Notices', href: '/notices/' },
+      { label: 'Get involved', href: '/get-involved/' },
+      { label: 'Contact', href: '/contact/' },
+    ],
+  },
+  es: {
+    services: 'SERVICIOS',
+    organization: 'ORGANIZACIÓN',
+    visitOrCall: 'VISÍTENOS O LLAME',
+    call: 'Llame al',
+    orText: 'o envíe un mensaje de texto al',
+    nonprofit: 'Una organización sin fines de lucro 501(c)(3). Todos los derechos reservados.',
+    designedBy: 'Diseñado por',
+    accessibility: 'Accesibilidad',
+    privacy: 'Privacidad',
+    terms: 'Términos',
+    org: [
+      { label: 'Nosotros', href: '/about/' },
+      { label: 'Elegibilidad', href: '/eligibility/' },
+      { label: 'Recursos', href: '/resources/' },
+      { label: 'Formularios', href: '/forms/' },
+      { label: 'Eventos', href: '/events/' },
+      { label: 'Avisos', href: '/notices/' },
+      { label: 'Participa', href: '/get-involved/' },
+      { label: 'Contacto', href: '/contact/' },
+    ],
+  },
+} as const;
+
 export default function Footer() {
+  const locale = useLocale();
+  const siteConfig = getSiteConfig(locale);
+  const t = copy[locale];
   const year = new Date().getFullYear();
   const { crisisLine } = siteConfig;
 
@@ -27,7 +80,7 @@ export default function Footer() {
         <div className="footer-grid">
           {/* Brand + crisis */}
           <div>
-            <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', marginBottom: 14, color: 'var(--text-primary)' }}>
+            <Link href={localizedHref(locale, '/')} style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', marginBottom: 14, color: 'var(--text-primary)' }}>
               <Logo size={40} />
               <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: 15, color: 'var(--text-primary)' }}>
                 Freedom Ridge VRC
@@ -52,24 +105,28 @@ export default function Footer() {
                 {crisisLine.label}
               </p>
               <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: 0 }}>
-                Call{' '}
+                {t.call}{' '}
                 <a href={`tel:${crisisLine.callHref}`} className="prose-link" style={{ fontWeight: 700 }}>
                   {crisisLine.call}
                 </a>{' '}
-                {crisisLine.callNote}, or text {crisisLine.text}
+                {crisisLine.callNote}, {t.orText} {crisisLine.text}
               </p>
             </div>
           </div>
 
           {/* Services */}
+          {/* h2 here regardless of the preceding page's last heading depth is
+              intentional: these are footer-landmark navigation headings, read
+              as their own section by assistive tech, not a continuation of the
+              page outline above. */}
           <nav aria-label="Services">
             <h2 style={{ fontSize: 12, letterSpacing: '0.12em', color: 'var(--accent-500)', fontWeight: 700, marginBottom: 14 }}>
-              SERVICES
+              {t.services}
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
               {siteConfig.services.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/services/${s.slug}/`} style={linkStyle}>
+                  <Link href={localizedHref(locale, `/services/${s.slug}/`)} style={linkStyle}>
                     {s.title}
                   </Link>
                 </li>
@@ -80,19 +137,12 @@ export default function Footer() {
           {/* Organization */}
           <nav aria-label="Organization">
             <h2 style={{ fontSize: 12, letterSpacing: '0.12em', color: 'var(--accent-500)', fontWeight: 700, marginBottom: 14 }}>
-              ORGANIZATION
+              {t.organization}
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
-              {[
-                { label: 'About us', href: '/about/' },
-                { label: 'Eligibility', href: '/eligibility/' },
-                { label: 'Resources', href: '/resources/' },
-                { label: 'Events', href: '/events/' },
-                { label: 'Get involved', href: '/get-involved/' },
-                { label: 'Contact', href: '/contact/' },
-              ].map((l) => (
+              {t.org.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} style={linkStyle}>
+                  <Link href={localizedHref(locale, l.href)} style={linkStyle}>
                     {l.label}
                   </Link>
                 </li>
@@ -103,7 +153,7 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h2 style={{ fontSize: 12, letterSpacing: '0.12em', color: 'var(--accent-500)', fontWeight: 700, marginBottom: 14 }}>
-              VISIT OR CALL
+              {t.visitOrCall}
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
               <li style={{ display: 'flex', gap: 8, minWidth: 0 }}>
@@ -124,13 +174,13 @@ export default function Footer() {
               </li>
             </ul>
             <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
-              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="theme-toggle">
+              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)" className="theme-toggle">
                 <Facebook size={16} aria-hidden="true" />
               </a>
-              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="theme-toggle">
+              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" className="theme-toggle">
                 <Instagram size={16} aria-hidden="true" />
               </a>
-              <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="theme-toggle">
+              <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" className="theme-toggle">
                 <Linkedin size={16} aria-hidden="true" />
               </a>
             </div>
@@ -139,26 +189,26 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>
-            &copy; {year} {siteConfig.name}. A 501(c)(3) nonprofit. All rights reserved.{' '}
+            &copy; {year} {siteConfig.name}. {t.nonprofit}{' '}
             {/* Own line on phones so the credit does not trail a four-line
                 legal sentence. */}
             <span className="footer-credit">
-              Designed by{' '}
-              <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="prose-link">
+              {t.designedBy}{' '}
+              <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="prose-link" aria-label="AlectronicSolutions (opens in a new tab)">
                 AlectronicSolutions
               </a>
               .
             </span>
           </p>
           <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap' }}>
-            <Link href="/accessibility/" style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
-              Accessibility
+            <Link href={localizedHref(locale, '/accessibility/')} style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
+              {t.accessibility}
             </Link>
-            <Link href="/privacy/" style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
-              Privacy
+            <Link href={localizedHref(locale, '/privacy/')} style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
+              {t.privacy}
             </Link>
-            <Link href="/terms/" style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
-              Terms
+            <Link href={localizedHref(locale, '/terms/')} style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
+              {t.terms}
             </Link>
           </div>
         </div>

@@ -2,13 +2,18 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { siteConfig } from '@/lib/siteConfig';
+import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { Phone, ArrowRight } from 'lucide-react';
 import HeroVideoBackground from './HeroVideoBackground';
 
 const CREAM = '#F4EFE3';
 const CREAM_MUTED = '#C3CDDF';
 const RED = '#EA6A5C'; // lighter heritage red, readable on the navy field
+
+const copy = {
+  en: { eyebrow: (year: number) => `Free, confidential, veteran-led since ${year}`, h1: 'Every veteran deserves', cta: 'Get help today', call: 'Call' },
+  es: { eyebrow: (year: number) => `Gratuito, confidencial, dirigido por veteranos desde ${year}`, h1: 'Todo veterano merece', cta: 'Obtener ayuda hoy', call: 'Llame al' },
+} as const;
 
 function Star({ size = 16 }: { size?: number }) {
   return (
@@ -18,7 +23,16 @@ function Star({ size = 16 }: { size?: number }) {
   );
 }
 
-export default function Hero() {
+/**
+ * Full-bleed video hero: HeroVideoBackground fills the whole section behind
+ * the copy, with its own navy scrim keeping cream text readable over any
+ * frame of the footage. This is the one full-bleed navy/video moment above
+ * the fold; the closing CTASection is the other deliberately-heavy navy
+ * block further down the page.
+ */
+export default function Hero({ locale }: { locale: Locale }) {
+  const siteConfig = getSiteConfig(locale);
+  const t = copy[locale];
   const phrases = siteConfig.heroPhrases;
   const [index, setIndex] = useState(0);
 
@@ -54,7 +68,7 @@ export default function Hero() {
               color: CREAM_MUTED,
             }}
           >
-            Free, confidential, veteran-led since {siteConfig.founded}
+            {t.eyebrow(siteConfig.founded)}
           </span>
         </p>
 
@@ -62,7 +76,7 @@ export default function Hero() {
           id="hero-heading"
           style={{ fontSize: 'clamp(2.6rem, 6.4vw, 4.6rem)', fontWeight: 700, lineHeight: 1.02, maxWidth: 900, color: CREAM, marginBottom: 6 }}
         >
-          Every veteran deserves
+          {t.h1}
         </h1>
         {/* Every phrase is stacked in one grid cell, so the box is always as tall
             as the LONGEST phrase and never changes height. Reserving a single
@@ -76,7 +90,7 @@ export default function Hero() {
           ))}
         </p>
         <span className="sr-only">
-          Every veteran deserves benefits, housing, a career, care that lasts, and a community.
+          {t.h1} {phrases.join(' ')}
         </span>
 
         {/* Red rule */}
@@ -87,11 +101,11 @@ export default function Hero() {
         </p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginBottom: 44 }}>
-          <Link href="/contact/" className="btn-primary">
-            Get help today <ArrowRight size={18} aria-hidden="true" />
+          <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
+            {t.cta} <ArrowRight size={18} aria-hidden="true" />
           </Link>
           <a href={`tel:${siteConfig.phoneHref}`} className="btn-secondary">
-            <Phone size={18} aria-hidden="true" /> Call {siteConfig.phone}
+            <Phone size={18} aria-hidden="true" /> {t.call} {siteConfig.phone}
           </a>
         </div>
 

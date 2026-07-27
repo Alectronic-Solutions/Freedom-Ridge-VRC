@@ -2,10 +2,27 @@
 
 import { useEffect, useState } from 'react';
 import { Pause, Play, Star } from 'lucide-react';
-import { siteConfig } from '@/lib/siteConfig';
+import { getSiteConfig, type Locale } from '@/lib/i18n';
 import { BranchBadge } from '@/components/ui/BranchBadge';
 
 const INTERVAL_MS = 6000;
+
+const copy = {
+  en: {
+    groupLabel: 'Veteran testimonials',
+    slideLabel: (i: number, n: number) => `${i} of ${n}`,
+    show: (i: number, n: number, name: string) => `Show testimonial ${i} of ${n}, from ${name}`,
+    resume: 'Resume testimonial rotation',
+    pause: 'Pause testimonial rotation',
+  },
+  es: {
+    groupLabel: 'Testimonios de veteranos',
+    slideLabel: (i: number, n: number) => `${i} de ${n}`,
+    show: (i: number, n: number, name: string) => `Mostrar testimonio ${i} de ${n}, de ${name}`,
+    resume: 'Reanudar la rotación de testimonios',
+    pause: 'Pausar la rotación de testimonios',
+  },
+} as const;
 
 /**
  * Veteran testimonials as a cross-fading stack.
@@ -22,8 +39,9 @@ const INTERVAL_MS = 6000;
  * pause button. The button is what satisfies WCAG 2.2.2: hover and focus do not
  * exist for someone reading this on a touch screen.
  */
-export function TestimonialCarousel() {
-  const testimonials = siteConfig.testimonials;
+export function TestimonialCarousel({ locale }: { locale: Locale }) {
+  const testimonials = getSiteConfig(locale).testimonials;
+  const t = copy[locale];
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [manuallyPaused, setManuallyPaused] = useState(false);
@@ -48,7 +66,7 @@ export function TestimonialCarousel() {
       className="tc"
       role="group"
       aria-roledescription="carousel"
-      aria-label="Veteran testimonials"
+      aria-label={t.groupLabel}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -61,7 +79,7 @@ export function TestimonialCarousel() {
             className="card tc-slide"
             role="group"
             aria-roledescription="slide"
-            aria-label={`${i + 1} of ${testimonials.length}`}
+            aria-label={t.slideLabel(i + 1, testimonials.length)}
             aria-hidden={i !== index}
             data-active={i === index ? 'true' : 'false'}
           >
@@ -104,7 +122,7 @@ export function TestimonialCarousel() {
                 setAnnounce(true);
                 setIndex(i);
               }}
-              aria-label={`Show testimonial ${i + 1} of ${testimonials.length}, from ${item.name}`}
+              aria-label={t.show(i + 1, testimonials.length, item.name)}
               aria-current={i === index}
             >
               <span aria-hidden="true" />
@@ -114,7 +132,7 @@ export function TestimonialCarousel() {
             type="button"
             onClick={() => setManuallyPaused((v) => !v)}
             aria-pressed={manuallyPaused}
-            aria-label={manuallyPaused ? 'Resume testimonial rotation' : 'Pause testimonial rotation'}
+            aria-label={manuallyPaused ? t.resume : t.pause}
             className="theme-toggle tc-play"
           >
             {manuallyPaused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
