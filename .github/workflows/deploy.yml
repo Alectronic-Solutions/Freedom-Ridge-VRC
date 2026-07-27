@@ -44,7 +44,8 @@ jobs:
       # against assets losing the basePath prefix (they 404 silently in prod).
       - name: Verify export
         run: |
-          test -f out/index.html
+          test -f out/en/index.html
+          test -f out/es/index.html
           test -f out/en/about/index.html
           test -f out/es/about/index.html
           if grep -rhoE 'src="/(images|videos)[^"]*"' out --include='*.html' | grep -qv '/Freedom-Ridge-VRC/'; then
