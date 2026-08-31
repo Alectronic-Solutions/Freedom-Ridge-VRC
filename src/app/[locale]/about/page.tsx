@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import { ValuesGrid, CTASection } from '@/components/sections/Sections';
-import { getSiteConfig, type Locale } from '@/lib/i18n';
+import Link from 'next/link';
+import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { asset } from '@/lib/asset';
 
 type Params = { locale: string };
@@ -25,6 +26,8 @@ const copy = {
     story2:
       'We are an independent nonprofit, funded by grants and neighbors who believe those who served deserve a community that shows up for them in return.',
     byTheNumbers: 'By the numbers',
+    transparencyNote: 'We publish our board roster, spending breakdown, and audit practice in full.',
+    transparencyLink: 'See financials and governance',
     teamLabel: 'Our team',
     teamHeading: 'People who have walked the path',
   },
@@ -45,6 +48,8 @@ const copy = {
     story2:
       'Somos una organización independiente sin fines de lucro, financiada por subvenciones y vecinos que creen que quienes sirvieron merecen una comunidad que también los respalde.',
     byTheNumbers: 'En números',
+    transparencyNote: 'Publicamos completa la lista de nuestra junta, el desglose de gastos y nuestra práctica de auditoría.',
+    transparencyLink: 'Vea las finanzas y la gobernanza',
     teamLabel: 'Nuestro equipo',
     teamHeading: 'Personas que han recorrido el mismo camino',
   },
@@ -106,6 +111,10 @@ export default async function AboutPage({ params }: { params: Promise<Params> })
                   </div>
                 ))}
               </dl>
+              <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: '20px 0 0', paddingTop: 16, borderTop: '1px solid var(--border-subtle)' }}>
+                {t.transparencyNote}{' '}
+                <Link href={localizedHref(locale, '/transparency/')} className="prose-link">{t.transparencyLink}</Link>.
+              </p>
             </div>
           </aside>
         </div>
@@ -122,7 +131,7 @@ export default async function AboutPage({ params }: { params: Promise<Params> })
               {t.teamHeading}
             </h2>
           </div>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 22, gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))' }}>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 22, gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))' }}>
             {siteConfig.team.map((m) => (
               <li key={m.name} className="card fade-section" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ position: 'relative', aspectRatio: '1 / 1', overflow: 'hidden', background: 'var(--flag-navy)' }}>
@@ -148,7 +157,8 @@ export default async function AboutPage({ params }: { params: Promise<Params> })
                 </div>
                 <div style={{ padding: '18px 20px 22px' }}>
                   <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 2px', fontFamily: 'var(--font-heading)' }}>{m.name}</p>
-                  <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{m.role}</p>
+                  <p style={{ fontSize: 14, color: 'var(--accent-500)', margin: '0 0 10px', fontWeight: 600 }}>{m.role}</p>
+                  <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0, lineHeight: 1.6 }}>{m.bio}</p>
                 </div>
               </li>
             ))}

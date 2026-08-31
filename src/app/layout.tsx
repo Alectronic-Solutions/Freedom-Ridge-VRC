@@ -43,8 +43,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   icons: {
-    icon: [{ url: `${BASE}/icon.svg`, type: 'image/svg+xml' }],
-    apple: [{ url: `${BASE}/icon.svg` }],
+    icon: [
+      { url: `${BASE}/icon.svg`, type: 'image/svg+xml' },
+      { url: `${BASE}/icon-192.png`, sizes: '192x192', type: 'image/png' },
+    ],
+    // iOS ignores an SVG apple-touch-icon entirely and falls back to a
+    // screenshot of the page, so this one has to be a raster.
+    apple: [{ url: `${BASE}/apple-touch-icon.png`, sizes: '180x180', type: 'image/png' }],
   },
 };
 

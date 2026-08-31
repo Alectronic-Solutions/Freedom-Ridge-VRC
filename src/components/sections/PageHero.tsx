@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import ParallaxPhoto from '@/components/sections/ParallaxPhoto';
 import { responsiveImage } from '@/lib/images';
+import { siteConfig } from '@/lib/siteConfig';
+import { jsonLd } from '@/lib/jsonLd';
 
 /** Standard inner-page header. Renders the page's single <h1>. */
 export default function PageHero({
@@ -20,8 +22,32 @@ export default function PageHero({
   /** Optional CSS background-position override for the photo (e.g. "center 70%"). */
   imagePosition?: string;
 }) {
+  /* Every inner page already renders a visible breadcrumb; this publishes the
+     same trail as BreadcrumbList so search results can show the hierarchy
+     instead of a bare URL. Emitted here rather than per page so the markup can
+     never drift from the trail actually on screen.
+
+     Crumb hrefs are locale-prefixed but carry no basePath, and siteConfig.url
+     already ends in the project path, so concatenating gives the canonical
+     absolute URL. */
+  const breadcrumbJsonLd = breadcrumb && breadcrumb.length > 1
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumb.map((b, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: b.label,
+          item: `${siteConfig.url}${b.href}`,
+        })),
+      }
+    : null;
+
   return (
     <section className={image ? 'page-header page-header-photo' : 'page-header'}>
+      {breadcrumbJsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd) }} />
+      )}
       {image && (
         /* Above the fold on every inner page, so this is the LCP element:
            eager + high priority rather than lazy. */

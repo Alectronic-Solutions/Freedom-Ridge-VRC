@@ -4,6 +4,7 @@ import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { ArrowRight } from 'lucide-react';
+import { Icon } from '@/components/ui/iconMap';
 import ParallaxPhoto from '@/components/sections/ParallaxPhoto';
 import { responsiveImage } from '@/lib/images';
 
@@ -20,6 +21,7 @@ const copy = {
     home: 'Home',
     getInvolved: 'Get Involved',
     waysHeading: 'Ways to get involved',
+    learnMore: 'Learn more',
     impactLabel: 'Your impact',
     impactHeading: 'Where your gift goes',
     donationTiers: [
@@ -44,6 +46,7 @@ const copy = {
     home: 'Inicio',
     getInvolved: 'Participa',
     waysHeading: 'Formas de participar',
+    learnMore: 'Conozca más',
     impactLabel: 'Su impacto',
     impactHeading: 'A dónde va su donación',
     donationTiers: [
@@ -91,11 +94,24 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
         <div className="section-inner">
           <h2 id="ways-heading" className="sr-only">{t.waysHeading}</h2>
           <div className="auto-grid">
+            {/* Each card is now the entry point to a real page rather than a
+                dead-end blurb that funnelled everything to the contact form. */}
             {siteConfig.ways.map((w) => (
-              <article key={w.title} className="card fade-section" style={{ padding: 'clamp(22px, 5vw, 28px) clamp(18px, 5vw, 26px)', textAlign: 'center' }}>
-                <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 10 }}>{w.title}</h3>
-                <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>{w.text}</p>
-              </article>
+              <Link
+                key={w.title}
+                href={localizedHref(locale, w.href)}
+                className="card fade-section"
+                style={{ padding: 'clamp(22px, 5vw, 28px) clamp(18px, 5vw, 26px)', textAlign: 'center', textDecoration: 'none', display: 'block' }}
+              >
+                <div style={{ color: 'var(--accent-500)', marginBottom: 12, display: 'flex', justifyContent: 'center' }}>
+                  <Icon name={w.icon} size={26} />
+                </div>
+                <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 10, color: 'var(--text-primary)' }}>{w.title}</h3>
+                <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '0 0 14px' }}>{w.text}</p>
+                <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-500)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  {t.learnMore} <ArrowRight size={15} aria-hidden="true" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>

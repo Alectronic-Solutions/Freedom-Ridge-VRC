@@ -16,6 +16,12 @@ This folder IS the project root. Do not create subdirectories named after the pr
   `sitemap.ts`, and `robots.ts` stay at the true root (outside `[locale]`) since Next requires
   the root layout and treats the metadata route files as fixed paths.
 - New components: `src/components/sections/` or `src/components/ui/` or `src/components/layout/`
+- Page routes: `/`, `/services/` (+ `[slug]`), `/eligibility/`, `/resources/`, `/events/`,
+  `/news/` (+ `[slug]`), `/notices/`, `/forms/`, `/about/`, `/get-involved/`, `/donate/`,
+  `/volunteer/`, `/partners/`, `/transparency/`, `/contact/`, `/accessibility/`, `/privacy/`,
+  `/terms/`. `src/app/page.tsx` (outside `[locale]`) is the root locale chooser: static export
+  has no server to negotiate Accept-Language, so it redirects with an inline script and renders
+  a visible EN/ES chooser for crawlers and no-JS visitors. Without it the bare URL 404s.
 
 ## Visual identity — Heritage American
 - Palette: parchment/cream + deep navy + muted Old Glory red, with brass as a sparing trim.
@@ -45,6 +51,22 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - `.chevron-bullet` / `.stars-row` — rank-chevron list markers and star accents.
 - Emblem: `Logo.tsx` shield + three service stripes + star. Do not swap for a generic mark.
 - Avoid radial "glow" gradients; prefer flat fields with stripe/star motifs.
+
+## Dates: nothing is hardcoded
+- `src/lib/schedule.ts` defines the recurrence vocabulary (`monthly` nth-weekday with an
+  optional `interval`/`anchorMonth`, `annual`, `relative`) and resolves rules to ISO dates.
+- `src/lib/content.ts` turns siteConfig's `events`, `news`, and `notices` into dated content:
+  `upcomingEvents`, `pastEvents`, `resolvedNews`, `newsBySlug`, `resolvedNotices`.
+- Everything resolves against `BUILD_DATE` (`src/lib/buildDate.ts`), evaluated ONCE per build.
+  Never call these from a client component: the dates must be baked into the exported HTML,
+  not recomputed in a browser whose clock may differ from the build machine's.
+  `SITE_NOW=2026-12-01 npm run build` pins the date to preview a future state.
+- A weekly cron in `.github/workflows/deploy.yml` rebuilds the site so the dates keep rolling
+  without a push. Removing that cron silently re-freezes every date on the site.
+- Notice titles carry `{q}`, `{y}`, and `{month}` placeholders filled from the resolved date,
+  so a quarterly agenda names its own quarter and Spanish can order the words its own way.
+- Do NOT add a literal `date: '2026-08-12'` back to siteConfig. That is exactly the bug this
+  replaced: the homepage kept advertising a job fair that had already happened.
 
 ## Content
 - This is a FICTIONAL demo org. All content (name, address, phone, hours, staff, stats) is invented
@@ -100,6 +122,26 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Scroll-activated card stack: `.svc-*` classes + `useServicesScroll()` (see `ServicesScroll.tsx`).
   JS writes only `--svc-progress` and `data-active`; every transition lives in CSS. Cards
   deliberately do NOT use `.card`, whose `:hover` transform would fight the resting transform.
+- Event category filter: `.event-filter` + `.event-chip`. Selected state keys off
+  `[aria-pressed='true']` so the visual can never drift from what a screen reader is told.
+- News: `.news-lead` / `.news-lead-media` / `.news-lead-body`, `.news-meta`, `.news-cat`.
+- Proportion bars (transparency): `.share-row` and friends. The percentage is printed as text
+  beside every bar, so the figure never depends on reading a length or a colour.
+- `--branch-ink` is the BranchBadge medallion ink. NOT `--flag-navy`: on dark that is #0E1830
+  on a #1B2A48 card, about 1.3:1, and the emblems disappeared.
+- `@media print` at the end of globals.css repaints to white, drops chrome and parallax layers,
+  un-hides the fade/scroll-reveal sections (they sit at opacity 0 without JS), expands every
+  slide of the carousel, and prints absolute link targets. People print the eligibility
+  checklist and our hours to take to an appointment.
+
+## Build scripts
+- `prebuild` -> `scripts/optimize-images.mjs`: WebP ladder (capped at `MAX_WIDTH` 1920, never
+  the source's intrinsic width), prunes variants the manifest no longer references, rasterizes
+  `og-image.svg` and the PNG app icons. iOS ignores an SVG apple-touch-icon, hence the raster.
+- `postbuild` -> `scripts/localize-html-lang.mjs`: stamps `lang="es"` on `out/es/**`. The root
+  layout sits above `[locale]` and has no route params, so it renders `lang="en"` for every
+  page; `LocaleProvider` fixes the DOM on mount but crawlers read the served HTML. Dropping
+  this script silently reverts the Spanish pages to declaring themselves English.
 
 ## Dependencies
 - lucide-react is the icon library, used everywhere.
@@ -127,9 +169,18 @@ This folder IS the project root. Do not create subdirectories named after the pr
   preventing it. Verify with `document.documentElement.scrollWidth <= window.innerWidth`.
 
 ## Images
-- `scripts/optimize-images.mjs` runs on `prebuild`. It emits a 640/1024/1600/intrinsic WebP
-  ladder into `public/images/opt/` plus `src/lib/imageManifest.json`, and rasterizes
-  `og-image.svg` to the PNG social crawlers actually accept.
+- Source photos live in `assets/images/`, NOT `public/`. Next copies `public/` into the export
+  wholesale, so originals kept there shipped on every deploy (7.2 MB, including one 3.5 MB
+  JPEG) while no page ever referenced them. `public/images/team/` is the exception: those are
+  loaded directly through `asset()` and are small enough not to need a ladder.
+- `scripts/optimize-images.mjs` runs on `prebuild`. It reads `assets/images/`, emits a
+  640/1024/1600 WebP ladder capped at `MAX_WIDTH` (1920) into `public/images/opt/` plus
+  `src/lib/imageManifest.json`, prunes variants the manifest no longer lists, and rasterizes
+  `og-image.svg` and the PNG app icons that crawlers and iOS actually accept.
+- Never add the source's intrinsic width back to the ladder. A 6000px stock photo emitted a
+  6000w / 2.3 MB rung, and `sizes="100vw"` meant a 2x desktop picked it as the LCP image.
+- `responsiveImage()` THROWS on a path missing from the manifest. With sources outside
+  `public/`, the old silent fallback to the original file was a guaranteed 404.
 - Photos go through `ParallaxPhoto`, fed by `responsiveImage()` from `src/lib/images.ts`.
   Call `responsiveImage()` in a SERVER component and pass the result down, so the manifest
   stays out of the client bundle.

@@ -19,14 +19,19 @@ export type ResponsiveImage = {
  * the manifest import server-side means the whole lookup table is tree-shaken
  * out of the client bundle, and the client component just receives two strings.
  *
- * If a path is missing from the manifest (a new image added without rerunning
- * the script) this degrades to the original file rather than throwing, so a
- * forgotten prebuild costs bandwidth, not a broken page.
+ * A path missing from the manifest throws. It used to fall back to the
+ * original file, which was safe only while sources lived in public/. They now
+ * live in assets/ (so the export does not ship 7 MB of unreferenced
+ * originals), and that fallback would emit a guaranteed 404. Failing the build
+ * is the honest outcome: the fix is always to rerun the prebuild.
  */
 export function responsiveImage(src: string): ResponsiveImage {
   const entry = entries[src];
   if (!entry) {
-    return { src: asset(src), srcSet: '', width: 0, height: 0 };
+    throw new Error(
+      `responsiveImage: "${src}" is not in the image manifest. ` +
+        'Add the file to assets/images/ and run `node scripts/optimize-images.mjs`.',
+    );
   }
 
   const base = src.replace(/^\/images\//, '').replace(/\.[^.]+$/, '');

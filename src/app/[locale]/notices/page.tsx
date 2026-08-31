@@ -6,6 +6,8 @@ import PageHero from '@/components/sections/PageHero';
 import { CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { asset } from '@/lib/asset';
+import { resolvedNotices, type ResolvedNotice } from '@/lib/content';
+import { formatLongDate } from '@/lib/format';
 
 type Params = { locale: string };
 
@@ -53,14 +55,16 @@ export default async function NoticesPage({ params }: { params: Promise<Params> 
   const siteConfig = getSiteConfig(locale);
   const t = copy[locale];
 
-  const formatDate = (iso: string) =>
-    new Date(`${iso}T00:00:00`).toLocaleDateString(t.intlLocale, { year: 'numeric', month: 'long', day: 'numeric' });
+  // Dates and {q}/{y}/{month} title placeholders are resolved against the
+  // build date, so the upcoming board agenda always names a real future
+  // meeting and the minutes always name the last one held.
+  const notices = resolvedNotices(locale);
 
-  const groups: { category: 'notice' | 'agenda'; items: typeof siteConfig.notices }[] = (
+  const groups: { category: 'notice' | 'agenda'; items: ResolvedNotice[] }[] = (
     ['agenda', 'notice'] as const
   ).map((category) => ({
     category,
-    items: siteConfig.notices.filter((n) => n.category === category),
+    items: notices.filter((n) => n.category === category),
   }));
 
   return (
@@ -116,7 +120,7 @@ export default async function NoticesPage({ params }: { params: Promise<Params> 
                       >
                         <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontSize: 13, color: 'var(--text-faint)' }}>
                           <CalendarDays size={14} aria-hidden="true" />
-                          {formatDate(item.date)}
+                          {formatLongDate(item.date, locale)}
                         </span>
                         <span style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
                           <FileText size={15} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0 }} />

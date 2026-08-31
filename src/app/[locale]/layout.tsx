@@ -109,6 +109,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       postalCode: siteConfig.address.postalCode,
       addressCountry: 'US',
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: siteConfig.geo.latitude,
+      longitude: siteConfig.geo.longitude,
+    },
     areaServed: [
       'Sacramento', 'Elk Grove', 'Roseville', 'Folsom',
       'Rancho Cordova', 'Citrus Heights', 'Greater Sacramento',
@@ -122,6 +127,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       'Veteran mental health',
     ],
     sameAs: [siteConfig.social.facebook, siteConfig.social.instagram, siteConfig.social.linkedin],
+    // Free to the veteran at the point of service, which is the single most
+    // common question we get and worth stating in the structured data too.
+    isAcceptingHealthInsurance: false,
+    publicAccess: true,
   };
 
   return (

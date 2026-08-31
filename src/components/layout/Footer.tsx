@@ -23,6 +23,7 @@ const copy = {
   en: {
     services: 'SERVICES',
     organization: 'ORGANIZATION',
+    involved: 'GET INVOLVED',
     visitOrCall: 'VISIT OR CALL',
     call: 'Call',
     orText: 'or text',
@@ -37,14 +38,22 @@ const copy = {
       { label: 'Resources', href: '/resources/' },
       { label: 'Forms', href: '/forms/' },
       { label: 'Events', href: '/events/' },
+      { label: 'News and stories', href: '/news/' },
       { label: 'Notices', href: '/notices/' },
-      { label: 'Get involved', href: '/get-involved/' },
       { label: 'Contact', href: '/contact/' },
+    ],
+    involvedLinks: [
+      { label: 'Ways to help', href: '/get-involved/' },
+      { label: 'Donate', href: '/donate/' },
+      { label: 'Volunteer', href: '/volunteer/' },
+      { label: 'Partner with us', href: '/partners/' },
+      { label: 'Financials and governance', href: '/transparency/' },
     ],
   },
   es: {
     services: 'SERVICIOS',
     organization: 'ORGANIZACIÓN',
+    involved: 'PARTICIPA',
     visitOrCall: 'VISÍTENOS O LLAME',
     call: 'Llame al',
     orText: 'o envíe un mensaje de texto al',
@@ -59,9 +68,16 @@ const copy = {
       { label: 'Recursos', href: '/resources/' },
       { label: 'Formularios', href: '/forms/' },
       { label: 'Eventos', href: '/events/' },
+      { label: 'Noticias e historias', href: '/news/' },
       { label: 'Avisos', href: '/notices/' },
-      { label: 'Participa', href: '/get-involved/' },
       { label: 'Contacto', href: '/contact/' },
+    ],
+    involvedLinks: [
+      { label: 'Formas de ayudar', href: '/get-involved/' },
+      { label: 'Donar', href: '/donate/' },
+      { label: 'Voluntariado', href: '/volunteer/' },
+      { label: 'Sea nuestro aliado', href: '/partners/' },
+      { label: 'Finanzas y gobernanza', href: '/transparency/' },
     ],
   },
 } as const;
@@ -141,6 +157,22 @@ export default function Footer() {
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
               {t.org.map((l) => (
+                <li key={l.href}>
+                  <Link href={localizedHref(locale, l.href)} style={linkStyle}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Get involved */}
+          <nav aria-label={t.involved}>
+            <h2 style={{ fontSize: 12, letterSpacing: '0.12em', color: 'var(--accent-500)', fontWeight: 700, marginBottom: 14 }}>
+              {t.involved}
+            </h2>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
+              {t.involvedLinks.map((l) => (
                 <li key={l.href}>
                   <Link href={localizedHref(locale, l.href)} style={linkStyle}>
                     {l.label}

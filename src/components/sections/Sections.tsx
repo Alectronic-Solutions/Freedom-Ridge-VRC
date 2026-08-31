@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
+import { upcomingEvents } from '@/lib/content';
 import { eventDateParts } from '@/lib/format';
 import { ArrowRight, Star, CalendarDays, MapPin, Clock, Phone } from 'lucide-react';
 import { TestimonialCarousel } from './TestimonialCarousel';
@@ -89,9 +90,10 @@ export function Testimonials({ locale }: { locale: Locale }) {
 
 /* ── Events preview (homepage) ──────────────────────────── */
 export function EventsPreview({ locale, limit = 3 }: { locale: Locale; limit?: number }) {
-  const siteConfig = getSiteConfig(locale);
   const t = copy[locale].events;
-  const events = siteConfig.events.slice(0, limit);
+  // Resolved against the build date, so this can never show a job fair that
+  // already happened. See src/lib/schedule.ts.
+  const events = upcomingEvents(locale, limit);
   return (
     <section aria-labelledby="events-heading" className="field-navy on-navy section" style={{ position: 'relative', overflow: 'hidden' }}>
       <ParallaxPhoto
@@ -115,7 +117,7 @@ export function EventsPreview({ locale, limit = 3 }: { locale: Locale; limit?: n
           {events.map((e) => {
             const { month, day } = eventDateParts(e.date, locale);
             return (
-              <li key={e.title} className="card fade-section" style={{ padding: 'clamp(16px, 4vw, 22px)', display: 'flex', gap: 'clamp(12px, 3vw, 16px)' }}>
+              <li key={`${e.id}-${e.date}`} className="card fade-section" style={{ padding: 'clamp(16px, 4vw, 22px)', display: 'flex', gap: 'clamp(12px, 3vw, 16px)' }}>
                 <div
                   aria-hidden="true"
                   style={{ flexShrink: 0, width: 56, textAlign: 'center', border: '1px solid var(--border-mid)', borderRadius: 10, padding: '8px 4px', height: 'fit-content' }}

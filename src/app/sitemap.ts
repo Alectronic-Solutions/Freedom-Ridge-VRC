@@ -15,10 +15,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/eligibility/', priority: 0.8, freq: 'monthly' },
     { path: '/resources/', priority: 0.8, freq: 'monthly' },
     { path: '/events/', priority: 0.7, freq: 'weekly' },
+    { path: '/news/', priority: 0.7, freq: 'weekly' },
     { path: '/notices/', priority: 0.5, freq: 'monthly' },
     { path: '/forms/', priority: 0.5, freq: 'monthly' },
     { path: '/about/', priority: 0.7, freq: 'monthly' },
     { path: '/get-involved/', priority: 0.7, freq: 'monthly' },
+    { path: '/donate/', priority: 0.7, freq: 'monthly' },
+    { path: '/volunteer/', priority: 0.6, freq: 'monthly' },
+    { path: '/partners/', priority: 0.6, freq: 'monthly' },
+    { path: '/transparency/', priority: 0.5, freq: 'yearly' },
     { path: '/contact/', priority: 0.8, freq: 'monthly' },
     { path: '/accessibility/', priority: 0.4, freq: 'yearly' },
     { path: '/privacy/', priority: 0.3, freq: 'yearly' },
@@ -31,7 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     freq: 'monthly' as const,
   }));
 
-  const allRoutes = [...staticRoutes, ...serviceRoutes];
+  const newsRoutes = siteConfig.news.map((n) => ({
+    path: `/news/${n.slug}/`,
+    priority: 0.6,
+    freq: 'yearly' as const,
+  }));
+
+  const allRoutes = [...staticRoutes, ...serviceRoutes, ...newsRoutes];
 
   // Every route is served twice, once per locale, under /en/ and /es/. Each
   // entry's `alternates.languages` cross-links the two so search engines treat

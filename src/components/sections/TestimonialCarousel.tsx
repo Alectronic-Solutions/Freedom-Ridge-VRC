@@ -4,8 +4,33 @@ import { useEffect, useState } from 'react';
 import { Pause, Play, Star } from 'lucide-react';
 import { getSiteConfig, type Locale } from '@/lib/i18n';
 import { BranchBadge } from '@/components/ui/BranchBadge';
+import type { BranchKey } from '@/lib/siteConfig';
 
 const INTERVAL_MS = 6000;
+
+/** Accessible names for the branch medallions, per locale. */
+const branchLabels: Record<'en' | 'es', Record<BranchKey, string>> = {
+  en: {
+    army: 'U.S. Army emblem',
+    usmc: 'U.S. Marine Corps emblem',
+    navy: 'U.S. Navy emblem',
+    usaf: 'U.S. Air Force emblem',
+    ussf: 'U.S. Space Force emblem',
+    uscg: 'U.S. Coast Guard emblem',
+    guard: 'National Guard emblem',
+    default: 'Veteran emblem',
+  },
+  es: {
+    army: 'Emblema del Ejército de EE. UU.',
+    usmc: 'Emblema del Cuerpo de Marines de EE. UU.',
+    navy: 'Emblema de la Marina de EE. UU.',
+    usaf: 'Emblema de la Fuerza Aérea de EE. UU.',
+    ussf: 'Emblema de la Fuerza Espacial de EE. UU.',
+    uscg: 'Emblema de la Guardia Costera de EE. UU.',
+    guard: 'Emblema de la Guardia Nacional',
+    default: 'Emblema de veterano',
+  },
+};
 
 const copy = {
   en: {
@@ -84,7 +109,7 @@ export function TestimonialCarousel({ locale }: { locale: Locale }) {
             data-active={i === index ? 'true' : 'false'}
           >
             <div style={{ marginBottom: 14 }}>
-              <BranchBadge role={item.role} />
+              <BranchBadge branch={item.branch} label={branchLabels[locale][item.branch]} />
             </div>
             <blockquote style={{ margin: 0 }}>
               <p style={{ fontSize: 'clamp(16px, 4vw, 18px)', color: 'var(--text-secondary)', marginBottom: 20 }}>

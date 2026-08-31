@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Events, notices, and news carry recurrence rules resolved against the BUILD
+  # date (see src/lib/schedule.ts), not stored calendar dates. Without a
+  # scheduled rebuild those dates would freeze at the last push and the site
+  # would slowly start advertising clinics that already happened. Monday 09:00
+  # UTC, so the week's listings are current before anyone looks.
+  schedule:
+    - cron: '0 9 * * 1'
 
 permissions:
   contents: read
@@ -40,16 +47,50 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: /Freedom-Ridge-VRC
         run: npm run build
 
-      # Cheap guard against a "successful" build that exported nothing, and
-      # against assets losing the basePath prefix (they 404 silently in prod).
+      # Cheap guards against a "successful" build that exported nothing, lost
+      # the basePath prefix (assets 404 silently in prod), or regressed one of
+      # the fixes below.
       - name: Verify export
         run: |
+          set -euo pipefail
+
+          # Root landing page. Every route lives under /[locale]/, so without
+          # src/app/page.tsx the bare URL served 404.html.
+          test -f out/index.html
+
           test -f out/en/index.html
           test -f out/es/index.html
           test -f out/en/about/index.html
           test -f out/es/about/index.html
+
+          # New sections build in both locales.
+          test -f out/en/news/index.html
+          test -f out/es/news/index.html
+          test -f out/en/donate/index.html
+          test -f out/es/transparency/index.html
+          test -f out/en/volunteer/index.html
+          test -f out/en/partners/index.html
+
+          # Icons and manifest the metadata block references by hand.
+          test -f out/apple-touch-icon.png
+          test -f out/manifest.webmanifest
+
           if grep -rhoE 'src="/(images|videos)[^"]*"' out --include='*.html' | grep -qv '/Freedom-Ridge-VRC/'; then
             echo "::error::Found asset paths missing the basePath prefix"
+            exit 1
+          fi
+
+          # postbuild must stamp lang="es" on the Spanish pages. Without it the
+          # translated pages are served declaring themselves as English.
+          if ! grep -q '<html lang="es"' out/es/index.html; then
+            echo "::error::Spanish pages are not stamped with lang=\"es\" (postbuild did not run?)"
+            exit 1
+          fi
+
+          # No image variant should exceed the MAX_WIDTH ladder ceiling. A
+          # 6000w rung once shipped a 2.3 MB LCP image on /notices/.
+          if ls out/images/opt/*-[2-9][0-9][0-9][0-9].webp >/dev/null 2>&1; then
+            echo "::error::Found an image variant wider than 1920 in the export"
             exit 1
           fi
 

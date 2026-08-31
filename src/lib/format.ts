@@ -2,11 +2,15 @@ import type { Locale } from './i18n';
 
 const intlLocale: Record<Locale, string> = { en: 'en-US', es: 'es-MX' };
 
+/** Split an ISO date (YYYY-MM-DD) into a local-time Date, timezone-safe. */
+function parseISO(iso: string): Date {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
 /** Format an ISO date (YYYY-MM-DD) as a readable date, timezone-safe. */
 export function formatEventDate(iso: string, locale: Locale = 'en'): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  const date = new Date(y, m - 1, d);
-  return date.toLocaleDateString(intlLocale[locale], {
+  return parseISO(iso).toLocaleDateString(intlLocale[locale], {
     weekday: 'short',
     month: 'long',
     day: 'numeric',
@@ -14,11 +18,24 @@ export function formatEventDate(iso: string, locale: Locale = 'en'): string {
   });
 }
 
+/** Longer form without the weekday, for article bylines and notices. */
+export function formatLongDate(iso: string, locale: Locale = 'en'): string {
+  return parseISO(iso).toLocaleDateString(intlLocale[locale], {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+
+/** The localized month name alone, used to fill {month} in notice titles. */
+export function monthName(iso: string, locale: Locale = 'en'): string {
+  return parseISO(iso).toLocaleDateString(intlLocale[locale], { month: 'long' });
+}
+
 export function eventDateParts(iso: string, locale: Locale = 'en'): { month: string; day: string } {
-  const [y, m, d] = iso.split('-').map(Number);
-  const date = new Date(y, m - 1, d);
+  const date = parseISO(iso);
   return {
     month: date.toLocaleDateString(intlLocale[locale], { month: 'short' }).toUpperCase(),
-    day: String(d),
+    day: String(date.getDate()),
   };
 }
