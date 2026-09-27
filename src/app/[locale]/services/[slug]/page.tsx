@@ -8,6 +8,8 @@ import { Icon } from '@/components/ui/iconMap';
 import { getSiteConfig, localizedHref, locales, type Locale } from '@/lib/i18n';
 import { siteConfig as siteConfigEn } from '@/lib/siteConfig';
 import { jsonLd } from '@/lib/jsonLd';
+import OnThisPage from '@/components/ui/OnThisPage';
+import StepList from '@/components/ui/StepList';
 import { Check, ArrowRight, Phone } from 'lucide-react';
 
 type Params = { locale: string; slug: string };
@@ -21,6 +23,7 @@ const copy = {
     whatWeCanDo: 'What we can do for you',
     programsUnder: 'Programs under this service',
     difference: 'The difference it makes',
+    howToStart: 'How to get started',
     readyToStart: 'Ready to start?',
     readyBody: 'This service is free and confidential. Reach out and a navigator will follow up within one business day.',
     requestHelp: 'Request help',
@@ -37,6 +40,7 @@ const copy = {
     whatWeCanDo: 'Lo que podemos hacer por usted',
     programsUnder: 'Programas bajo este servicio',
     difference: 'La diferencia que esto hace',
+    howToStart: 'Cómo comenzar',
     readyToStart: '¿Listo para comenzar?',
     readyBody: 'Este servicio es gratuito y confidencial. Comuníquese y un navegador le dará seguimiento dentro de un día hábil.',
     requestHelp: 'Solicitar ayuda',
@@ -98,9 +102,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
   const hero = heroImages[service.slug];
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/services/[slug]/page.tsx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(serviceJsonLd) }} />
       <PageHero
+        locale={locale}
         label={t.label}
         title={service.title}
         intro={service.description}
@@ -117,6 +122,15 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         <div style={{ display: 'grid', gap: 'clamp(32px, 5vw, 48px)', gridTemplateColumns: 'minmax(0, 1.6fr) minmax(0, 1fr)' }} className="service-cols section-inner">
           {/* Main */}
           <div>
+            <OnThisPage
+              locale={locale}
+              items={[
+                { id: 'offer-heading', label: t.whatWeCanDo },
+                ...(service.subPrograms?.length ? [{ id: 'programs-heading', label: t.programsUnder }] : []),
+                { id: 'difference-heading', label: t.difference },
+                { id: 'start-heading', label: t.howToStart },
+              ]}
+            />
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20 }}>
               <div
                 style={{
@@ -130,7 +144,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
               <p style={{ fontSize: 18, color: 'var(--text-secondary)', margin: 0, fontWeight: 500 }}>{service.detail}</p>
             </div>
 
-            <h2 style={{ fontSize: 'clamp(19px, 4vw, 22px)', fontWeight: 700, margin: '32px 0 16px' }}>{t.whatWeCanDo}</h2>
+            <h2 id="offer-heading" style={{ fontSize: 'clamp(20px, 4vw, 24px)', fontWeight: 700, margin: '32px 0 16px' }}>{t.whatWeCanDo}</h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}>
               {service.offerings.map((o) => (
                 <li key={o} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
@@ -140,7 +154,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                   >
                     <Check size={15} />
                   </span>
-                  <span style={{ fontSize: 15, color: 'var(--text-secondary)' }}>{o}</span>
+                  <span style={{ fontSize: 16, color: 'var(--text-secondary)' }}>{o}</span>
                 </li>
               ))}
             </ul>
@@ -148,7 +162,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             {/* Sub-programs (directory depth within this service) */}
             {service.subPrograms && service.subPrograms.length > 0 && (
               <>
-                <h2 style={{ fontSize: 'clamp(19px, 4vw, 22px)', fontWeight: 700, margin: '40px 0 16px' }}>{t.programsUnder}</h2>
+                <h2 id="programs-heading" style={{ fontSize: 'clamp(20px, 4vw, 24px)', fontWeight: 700, margin: '40px 0 16px' }}>{t.programsUnder}</h2>
                 <div className="auto-grid">
                   {service.subPrograms.map((p) => (
                     <div key={p.name} className="card" style={{ padding: 'clamp(18px, 4vw, 22px) clamp(16px, 4vw, 20px)' }}>
@@ -161,7 +175,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             )}
 
             {/* Outcomes */}
-            <h2 style={{ fontSize: 'clamp(19px, 4vw, 22px)', fontWeight: 700, margin: '40px 0 16px' }}>{t.difference}</h2>
+            <h2 id="difference-heading" style={{ fontSize: 'clamp(20px, 4vw, 24px)', fontWeight: 700, margin: '40px 0 16px' }}>{t.difference}</h2>
             <dl style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))', margin: 0 }}>
               {service.outcomes.map((o) => (
                 <div key={o.label} className="card" style={{ padding: '20px 18px' }}>
@@ -170,6 +184,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                 </div>
               ))}
             </dl>
+
+            <h2 id="start-heading" style={{ fontSize: 'clamp(20px, 4vw, 24px)', fontWeight: 700, margin: '40px 0 20px' }}>{t.howToStart}</h2>
+            <StepList steps={siteConfig.process.map((p) => ({ title: p.title, body: p.description }))} />
           </div>
 
           {/* Sidebar */}
@@ -187,7 +204,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                   <Phone size={16} aria-hidden="true" /> {siteConfig.phone}
                 </a>
               </div>
-              <p style={{ fontSize: 13, color: 'var(--text-faint)', marginTop: 16 }}>
+              <p style={{ fontSize: 15, color: 'var(--text-muted)', marginTop: 16 }}>
                 {t.notSure} <Link href={localizedHref(locale, '/eligibility/')} className="prose-link">{t.checkEligibility}</Link>.
               </p>
             </div>

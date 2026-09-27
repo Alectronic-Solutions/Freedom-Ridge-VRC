@@ -71,8 +71,9 @@ export default async function AboutPage({ params }: { params: Promise<Params> })
   const t = copy[locale];
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/about/page.tsx">
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro(siteConfig.founded)}

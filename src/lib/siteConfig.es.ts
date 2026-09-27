@@ -23,7 +23,7 @@ export const siteConfigEs: SiteConfig = {
   shortName: 'Freedom Ridge VRC',
   tagline: 'Todo veterano merece un camino hacia adelante',
   mission:
-    'Freedom Ridge Veterans Resource Center ayuda a veteranos, militares en servicio y familias militares a navegar los beneficios, conseguir vivienda estable, construir carreras y acceder a atención de salud mental. Un solo equipo, en cada paso, sin puerta equivocada.',
+    'Ayudamos a veteranos, militares en servicio y familias militares a obtener sus beneficios del VA, encontrar un lugar estable donde vivir, conseguir trabajo y recibir atención de salud mental. Todo es gratis, y un solo equipo le ayuda con cada parte.',
   description:
     'Freedom Ridge Veterans Resource Center es una organización sin fines de lucro que atiende a veteranos y familias militares en la región de Sacramento con ayuda gratuita en beneficios y reclamos del VA, vivienda, empleo y salud mental. Sin costo, sin lista de espera para la admisión, sin puerta equivocada.',
 
@@ -58,22 +58,73 @@ export const siteConfigEs: SiteConfig = {
     callHref: '988',
     text: '838255',
     chatUrl: 'https://www.veteranscrisisline.net/get-help-now/chat/',
+    tty: '800-799-4889',
+    ttyHref: '+18007994889',
+    siteUrl: 'https://www.veteranscrisisline.net/',
   },
 
-  // Contacto se omite a propósito: el botón "Obtener ayuda" del encabezado ya
-  // apunta ahí, y dos enlaces al mismo destino en la misma barra desperdician
-  // un espacio que la navegación necesita para caber en una sola línea.
-  nav: [
-    { label: 'Servicios', href: '/services/' },
-    { label: 'Elegibilidad', href: '/eligibility/' },
-    { label: 'Recursos', href: '/resources/' },
-    { label: 'Eventos', href: '/events/' },
-    { label: 'Noticias', href: '/news/' },
-    { label: 'Nosotros', href: '/about/' },
-    { label: 'Participa', href: '/get-involved/' },
+  navGroups: [
+    {
+      label: 'Servicios',
+      items: [
+        { label: 'Todos los servicios', href: '/services/' },
+        { label: 'Beneficios y reclamos', href: '/services/benefits-claims/' },
+        { label: 'Vivienda', href: '/services/housing/' },
+        { label: 'Empleo', href: '/services/employment/' },
+        { label: 'Salud mental', href: '/services/mental-health/' },
+      ],
+    },
+    {
+      label: 'Obtener ayuda',
+      items: [
+        { label: 'A quién atendemos', href: '/eligibility/' },
+        { label: 'Directorio de recursos', href: '/resources/' },
+        { label: 'Formularios', href: '/forms/' },
+        { label: 'Ayuda con el idioma', href: '/language-assistance/' },
+        { label: 'Contáctenos', href: '/contact/' },
+      ],
+    },
+    {
+      label: 'Noticias y eventos',
+      items: [
+        { label: 'Eventos', href: '/events/' },
+        { label: 'Noticias e historias', href: '/news/' },
+        { label: 'Avisos públicos', href: '/notices/' },
+      ],
+    },
+    {
+      label: 'Nosotros',
+      items: [
+        { label: 'Quiénes somos', href: '/about/' },
+        { label: 'Nuestros aliados', href: '/partners/' },
+        { label: 'Finanzas', href: '/transparency/' },
+        { label: 'Accesibilidad', href: '/accessibility/' },
+      ],
+    },
+    {
+      label: 'Participe',
+      items: [
+        { label: 'Formas de ayudar', href: '/get-involved/' },
+        { label: 'Donar', href: '/donate/' },
+        { label: 'Voluntariado', href: '/volunteer/' },
+        { label: 'Sea nuestro aliado', href: '/partners/' },
+      ],
+    },
   ],
 
-  heroPhrases: ['beneficios.', 'una vivienda.', 'una carrera.', 'atención duradera.', 'una comunidad.'],
+  // Las reglas deben coincidir con las de siteConfig.ts.
+  closures: [
+    { id: 'new-year', name: 'Año Nuevo', schedule: { kind: 'annual', month: 1, day: 1 }, observed: true },
+    { id: 'mlk', name: 'Día de Martin Luther King Jr.', schedule: { kind: 'monthly', nth: 3, weekday: 1, interval: 12, anchorMonth: 0 } },
+    { id: 'presidents', name: 'Día de los Presidentes', schedule: { kind: 'monthly', nth: 3, weekday: 1, interval: 12, anchorMonth: 1 } },
+    { id: 'memorial', name: 'Día de los Caídos (Memorial Day)', schedule: { kind: 'monthly', nth: -1, weekday: 1, interval: 12, anchorMonth: 4 } },
+    { id: 'juneteenth', name: 'Juneteenth', schedule: { kind: 'annual', month: 6, day: 19 }, observed: true },
+    { id: 'independence', name: 'Día de la Independencia', schedule: { kind: 'annual', month: 7, day: 4 }, observed: true },
+    { id: 'labor', name: 'Día del Trabajo', schedule: { kind: 'monthly', nth: 1, weekday: 1, interval: 12, anchorMonth: 8 } },
+    { id: 'veterans', name: 'Día de los Veteranos', schedule: { kind: 'annual', month: 11, day: 11 }, observed: true },
+    { id: 'thanksgiving', name: 'Día de Acción de Gracias', schedule: { kind: 'monthly', nth: 4, weekday: 4, interval: 12, anchorMonth: 10 } },
+    { id: 'christmas', name: 'Navidad', schedule: { kind: 'annual', month: 12, day: 25 }, observed: true },
+  ],
 
   services: [
     {
@@ -82,9 +133,9 @@ export const siteConfigEs: SiteConfig = {
       title: 'Ayuda con Beneficios y Reclamos',
       short: 'Ayuda gratuita y acreditada para presentar y apelar reclamos del VA.',
       description:
-        'Nuestros oficiales de servicio acreditados le ayudan a entender lo que ha ganado y a presentarlo correctamente desde la primera vez, desde compensación por discapacidad hasta pensión, educación y beneficios para sobrevivientes.',
+        'Nuestros oficiales de servicio acreditados le ayudan a saber qué beneficios del VA puede recibir y a presentar su reclamo correctamente desde la primera vez. Eso incluye pagos por discapacidad, pensión, educación y beneficios para sobrevivientes.',
       detail:
-        'Presentar un reclamo del VA puede sentirse como un laberinto. Nuestro equipo lo acompaña en cada formulario, plazo y apelación para que nada se quede en el camino.',
+        'Los reclamos del VA tienen muchos formularios y plazos. Los revisamos uno por uno con usted, para que reciba todo lo que se ha ganado.',
       offerings: [
         'Reclamos y aumentos de compensación por discapacidad del VA',
         'Apelaciones y Revisiones de Nivel Superior',
@@ -123,9 +174,9 @@ export const siteConfigEs: SiteConfig = {
       title: 'Vivienda y Falta de Vivienda',
       short: 'Reubicación rápida, ayuda con la renta y alcance a personas sin hogar.',
       description:
-        'Ningún veterano debería dormir a la intemperie. Ofrecemos colocación de emergencia, reubicación rápida, asistencia con renta y depósito, y manejo de casos para ayudarle a mantenerse en su hogar de forma permanente.',
+        'Si está por perder su vivienda o no tiene dónde dormir esta noche, llámenos. Buscamos camas de emergencia, ayudamos con la renta y el depósito, y lo acompañamos hasta que tenga un lugar estable donde vivir.',
       detail:
-        'Ya sea que enfrente un desalojo o ya esté sin refugio, nuestros navegadores de vivienda actúan rápido y lo acompañan hasta que esté estable.',
+        '¿Enfrenta un desalojo o ya vive en la calle? Nuestros navegadores de vivienda actúan rápido y siguen trabajando con usted hasta que esté establecido.',
       offerings: [
         'Colocación en vivienda de emergencia y de transición',
         'Reubicación rápida y asistencia para la mudanza',
@@ -164,9 +215,9 @@ export const siteConfigEs: SiteConfig = {
       title: 'Empleo y Capacitación',
       short: 'Asesoría de carrera, capacitación en habilidades y ferias de empleo.',
       description:
-        'Su servicio construyó habilidades que los empleadores necesitan. Le ayudamos a traducirlas en una carrera civil mediante asesoría, credenciales y conexiones directas con empleadores listos para contratar veteranos.',
+        'Los empleadores necesitan las habilidades que aprendió en el servicio militar. Le ayudamos a ponerlas en su currículum, a obtener capacitación y certificados, y a conocer empleadores que quieren contratar veteranos.',
       detail:
-        'Desde el currículum hasta la carta de oferta, nuestro equipo de carreras y nuestros empleadores aliados le ayudan a conseguir un trabajo que le quede bien, no cualquier trabajo.',
+        'Desde su primer currículum hasta la oferta de trabajo, nuestro equipo de carreras le ayuda a encontrar un trabajo que le quede bien, no cualquier trabajo.',
       offerings: [
         'Asesoría de carrera individual y elaboración de currículum',
         'Preparación para entrevistas y entrevistas de práctica',
@@ -205,9 +256,9 @@ export const siteConfigEs: SiteConfig = {
       title: 'Salud Mental y Bienestar',
       short: 'Consejería, apoyo entre pares y conexión con servicios de crisis.',
       description:
-        'Sanar es una fortaleza. Ofrecemos consejería confidencial, grupos de apoyo dirigidos por otros veteranos y conexiones cálidas con atención de crisis cuando la necesite.',
+        'Pedir ayuda requiere fortaleza. Ofrecemos consejería privada, grupos de apoyo dirigidos por otros veteranos y una conexión directa con atención de crisis cuando la necesite.',
       detail:
-        'No tiene que cargar con esto solo. Nuestros clínicos licenciados y especialistas veteranos de apoyo entre pares lo reciben donde usted esté.',
+        'No tiene que cargar con esto solo. Nuestros consejeros licenciados y especialistas veteranos de apoyo entre pares lo reciben donde usted esté.',
       offerings: [
         'Consejería individual y familiar confidencial',
         'Apoyo para TEPT, lesión cerebral traumática y daño moral',
@@ -263,12 +314,12 @@ export const siteConfigEs: SiteConfig = {
     {
       step: '03',
       title: 'Conéctese',
-      description: 'Coordinamos beneficios, vivienda, carrera y atención bajo un mismo techo, sin puerta equivocada.',
+      description: 'Le conectamos con beneficios, vivienda, empleo y atención, todo en un mismo lugar.',
     },
     {
       step: '04',
       title: 'Avance',
-      description: 'Lo acompañamos con seguimiento y controles hasta que esté estable y prosperando.',
+      description: 'Le damos seguimiento y seguimos ayudando hasta que su situación sea estable.',
     },
   ],
 
@@ -820,30 +871,35 @@ export const siteConfigEs: SiteConfig = {
     {
       name: 'Formulario de Admisión de Nuevo Cliente',
       description: 'Comience aquí para cualquier servicio: beneficios, vivienda, empleo o apoyo de salud mental.',
+      slug: 'new-client-intake',
       fileUrl: '/documents/forms/new-client-intake-form.pdf',
       fileType: 'PDF',
     },
     {
       name: 'Autorización de Divulgación de Información',
       description: 'Autoriza a nuestro equipo a solicitar o compartir expedientes en su nombre con el VA u otros proveedores.',
+      slug: 'release-of-information',
       fileUrl: '/documents/forms/release-of-information-form.pdf',
       fileType: 'PDF',
     },
     {
       name: 'Solicitud de Voluntariado',
       description: 'Postúlese para ser mentor de un veterano, apoyar en un evento o respaldar nuestros programas como voluntario.',
+      slug: 'volunteer-application',
       fileUrl: '/documents/forms/volunteer-application-form.pdf',
       fileType: 'PDF',
     },
     {
       name: 'Formulario de Compromiso de Donación',
       description: 'Haga un compromiso único o recurrente para apoyar los servicios gratuitos para veteranos.',
+      slug: 'donation-pledge',
       fileUrl: '/documents/forms/donation-pledge-form.pdf',
       fileType: 'PDF',
     },
     {
       name: 'Formulario de Interés en Alianza para Propietarios y Empleadores',
       description: 'Para propietarios y empleadores que deseen abrir puertas a veteranos en vivienda o contratación.',
+      slug: 'partnership-interest',
       fileUrl: '/documents/forms/partnership-interest-form.pdf',
       fileType: 'PDF',
     },

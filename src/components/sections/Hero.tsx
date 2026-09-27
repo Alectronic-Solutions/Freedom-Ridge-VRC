@@ -1,7 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { Phone, ArrowRight } from 'lucide-react';
 import HeroVideoBackground from './HeroVideoBackground';
@@ -11,8 +8,20 @@ const CREAM_MUTED = '#C3CDDF';
 const RED = '#EA6A5C'; // lighter heritage red, readable on the navy field
 
 const copy = {
-  en: { eyebrow: (year: number) => `Free, confidential, veteran-led since ${year}`, h1: 'Every veteran deserves', cta: 'Get help today', call: 'Call' },
-  es: { eyebrow: (year: number) => `Gratuito, confidencial, dirigido por veteranos desde ${year}`, h1: 'Todo veterano merece', cta: 'Obtener ayuda hoy', call: 'Llame al' },
+  en: {
+    eyebrow: (year: number) => `Free, confidential, veteran-led since ${year}`,
+    h1: 'Free help for veterans and military families',
+    cta: 'Get help today',
+    call: 'Call',
+    statsLabel: 'Our results',
+  },
+  es: {
+    eyebrow: (year: number) => `Gratuito, confidencial, dirigido por veteranos desde ${year}`,
+    h1: 'Ayuda gratuita para veteranos y familias militares',
+    cta: 'Obtener ayuda hoy',
+    call: 'Llame al',
+    statsLabel: 'Nuestros resultados',
+  },
 } as const;
 
 function Star({ size = 16 }: { size?: number }) {
@@ -29,19 +38,15 @@ function Star({ size = 16 }: { size?: number }) {
  * frame of the footage. This is the one full-bleed navy/video moment above
  * the fold; the closing CTASection is the other deliberately-heavy navy
  * block further down the page.
+ *
+ * The headline is a plain statement of what we do. It used to end in a
+ * rotating phrase ("benefits.", "housing." ...) that changed every 2.6s with
+ * no way to stop it, which fails WCAG 2.2.2, and reads as marketing rather
+ * than a public service.
  */
 export default function Hero({ locale }: { locale: Locale }) {
   const siteConfig = getSiteConfig(locale);
   const t = copy[locale];
-  const phrases = siteConfig.heroPhrases;
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    const id = setInterval(() => setIndex((i) => (i + 1) % phrases.length), 2600);
-    return () => clearInterval(id);
-  }, [phrases.length]);
 
   return (
     <section
@@ -61,9 +66,9 @@ export default function Hero({ locale }: { locale: Locale }) {
           <span
             style={{
               fontFamily: 'var(--font-heading)',
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: 700,
-              letterSpacing: '0.16em',
+              letterSpacing: '0.14em',
               textTransform: 'uppercase',
               color: CREAM_MUTED,
             }}
@@ -74,29 +79,15 @@ export default function Hero({ locale }: { locale: Locale }) {
 
         <h1
           id="hero-heading"
-          style={{ fontSize: 'clamp(2.6rem, 6.4vw, 4.6rem)', fontWeight: 700, lineHeight: 1.02, maxWidth: 900, color: CREAM, marginBottom: 6 }}
+          style={{ fontSize: 'clamp(2.4rem, 5.6vw, 4.2rem)', fontWeight: 700, lineHeight: 1.05, maxWidth: 900, color: CREAM, marginBottom: 22 }}
         >
           {t.h1}
         </h1>
-        {/* Every phrase is stacked in one grid cell, so the box is always as tall
-            as the LONGEST phrase and never changes height. Reserving a single
-            line was fine at desktop widths, but on a phone the longer phrases
-            wrap to two lines and the whole page below jumped every 2.6s. */}
-        <p aria-hidden="true" className="hero-rotator">
-          {phrases.map((phrase, i) => (
-            <span key={phrase} className="hero-rotator-line" data-active={i === index ? 'true' : 'false'}>
-              {phrase}
-            </span>
-          ))}
-        </p>
-        <span className="sr-only">
-          {t.h1} {phrases.join(' ')}
-        </span>
 
         {/* Red rule */}
         <div aria-hidden="true" style={{ width: 88, height: 4, background: RED, marginBottom: 26 }} />
 
-        <p style={{ fontSize: 19, color: CREAM_MUTED, maxWidth: 640, marginBottom: 34, lineHeight: 1.65 }}>
+        <p style={{ fontSize: 'clamp(17px, 2.4vw, 19px)', color: CREAM_MUTED, maxWidth: 640, marginBottom: 34, lineHeight: 1.65 }}>
           {siteConfig.mission}
         </p>
 
@@ -110,7 +101,7 @@ export default function Hero({ locale }: { locale: Locale }) {
         </div>
 
         {/* Stat row split by red ticks (reflows 4-up -> 2-up on mobile) */}
-        <dl className="hero-stats">
+        <dl className="hero-stats" aria-label={t.statsLabel}>
           {siteConfig.stats.map((s) => (
             <div key={s.label}>
               <dt style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(25px, 6vw, 32px)', fontWeight: 700, color: CREAM }}>

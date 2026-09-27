@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "prebuild": "node scripts/optimize-images.mjs",
     "typecheck": "tsc --noEmit",
-    "postbuild": "node scripts/localize-html-lang.mjs"
+    "postbuild": "node scripts/localize-html-lang.mjs && node scripts/flatten-rsc-segments.mjs && pagefind --site out",
+    "test:a11y": "playwright test"
   },
   "dependencies": {
     "lucide-react": "^0.383.0",
@@ -18,12 +19,15 @@
     "react-dom": "^18"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "autoprefixer": "^10.0.1",
     "eslint": "^8",
     "eslint-config-next": "14.2.0",
+    "pagefind": "^1.5.2",
     "postcss": "^8",
     "sharp": "^0.34.5",
     "tailwindcss": "^3.4.0",

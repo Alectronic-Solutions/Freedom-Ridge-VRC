@@ -21,17 +21,29 @@ const linkStyle: React.CSSProperties = {
 
 const copy = {
   en: {
-    services: 'SERVICES',
-    organization: 'ORGANIZATION',
-    involved: 'GET INVOLVED',
-    visitOrCall: 'VISIT OR CALL',
+    services: 'Services',
+    organization: 'Organization',
+    involved: 'Get involved',
+    visitOrCall: 'Visit or call',
     call: 'Call',
     orText: 'or text',
     nonprofit: 'A 501(c)(3) nonprofit. All rights reserved.',
     designedBy: 'Designed by',
-    accessibility: 'Accessibility',
-    privacy: 'Privacy',
-    terms: 'Terms',
+    newTab: '(opens in a new tab)',
+    servicesNav: 'Services',
+    orgNav: 'Organization',
+    legalNav: 'Policies and required notices',
+    demo: 'Sample website. Freedom Ridge VRC is a fictional organization created to demonstrate an accessible, bilingual public service website. It is not affiliated with the U.S. Department of Veterans Affairs or any government agency. The Veterans Crisis Line numbers shown are real.',
+    legal: [
+      { label: 'Accessibility', href: '/accessibility/' },
+      { label: 'Accessibility conformance report', href: '/accessibility/conformance-report/' },
+      { label: 'Privacy', href: '/privacy/' },
+      { label: 'Terms of use', href: '/terms/' },
+      { label: 'Nondiscrimination notice', href: '/nondiscrimination/' },
+      { label: 'Language help', href: '/language-assistance/' },
+      { label: 'Financials', href: '/transparency/' },
+      { label: 'Search', href: '/search/' },
+    ],
     org: [
       { label: 'About us', href: '/about/' },
       { label: 'Eligibility', href: '/eligibility/' },
@@ -51,17 +63,29 @@ const copy = {
     ],
   },
   es: {
-    services: 'SERVICIOS',
-    organization: 'ORGANIZACIÓN',
-    involved: 'PARTICIPA',
-    visitOrCall: 'VISÍTENOS O LLAME',
+    services: 'Servicios',
+    organization: 'Organización',
+    involved: 'Participe',
+    visitOrCall: 'Visítenos o llame',
     call: 'Llame al',
     orText: 'o envíe un mensaje de texto al',
     nonprofit: 'Una organización sin fines de lucro 501(c)(3). Todos los derechos reservados.',
     designedBy: 'Diseñado por',
-    accessibility: 'Accesibilidad',
-    privacy: 'Privacidad',
-    terms: 'Términos',
+    newTab: '(se abre en una pestaña nueva)',
+    servicesNav: 'Servicios',
+    orgNav: 'Organización',
+    legalNav: 'Políticas y avisos obligatorios',
+    demo: 'Sitio web de muestra. Freedom Ridge VRC es una organización ficticia creada para mostrar un sitio web de servicio público accesible y bilingüe. No está afiliada al Departamento de Asuntos de Veteranos de los EE. UU. ni a ninguna agencia del gobierno. Los números de la Línea de Crisis para Veteranos que se muestran son reales.',
+    legal: [
+      { label: 'Accesibilidad', href: '/accessibility/' },
+      { label: 'Informe de conformidad de accesibilidad', href: '/accessibility/conformance-report/' },
+      { label: 'Privacidad', href: '/privacy/' },
+      { label: 'Términos de uso', href: '/terms/' },
+      { label: 'Aviso de no discriminación', href: '/nondiscrimination/' },
+      { label: 'Ayuda con el idioma', href: '/language-assistance/' },
+      { label: 'Finanzas', href: '/transparency/' },
+      { label: 'Buscar', href: '/search/' },
+    ],
     org: [
       { label: 'Nosotros', href: '/about/' },
       { label: 'Elegibilidad', href: '/eligibility/' },
@@ -117,10 +141,10 @@ export default function Footer() {
                 padding: '12px 14px',
               }}
             >
-              <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--danger)', margin: '0 0 4px', fontFamily: 'var(--font-heading)' }}>
+              <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--danger)', margin: '0 0 4px', fontFamily: 'var(--font-heading)' }}>
                 {crisisLine.label}
               </p>
-              <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: 0 }}>
+              <p style={{ fontSize: 14, color: 'var(--text-secondary)', margin: 0 }}>
                 {t.call}{' '}
                 <a href={`tel:${crisisLine.callHref}`} className="prose-link" style={{ fontWeight: 700 }}>
                   {crisisLine.call}
@@ -135,8 +159,8 @@ export default function Footer() {
               intentional: these are footer-landmark navigation headings, read
               as their own section by assistive tech, not a continuation of the
               page outline above. */}
-          <nav aria-label="Services">
-            <h2 style={{ fontSize: 12, letterSpacing: '0.12em', color: 'var(--accent-500)', fontWeight: 700, marginBottom: 14 }}>
+          <nav aria-label={t.servicesNav}>
+            <h2 className="footer-heading">
               {t.services}
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -151,8 +175,8 @@ export default function Footer() {
           </nav>
 
           {/* Organization */}
-          <nav aria-label="Organization">
-            <h2 style={{ fontSize: 12, letterSpacing: '0.12em', color: 'var(--accent-500)', fontWeight: 700, marginBottom: 14 }}>
+          <nav aria-label={t.orgNav}>
+            <h2 className="footer-heading">
               {t.organization}
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -168,7 +192,7 @@ export default function Footer() {
 
           {/* Get involved */}
           <nav aria-label={t.involved}>
-            <h2 style={{ fontSize: 12, letterSpacing: '0.12em', color: 'var(--accent-500)', fontWeight: 700, marginBottom: 14 }}>
+            <h2 className="footer-heading">
               {t.involved}
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -184,7 +208,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h2 style={{ fontSize: 12, letterSpacing: '0.12em', color: 'var(--accent-500)', fontWeight: 700, marginBottom: 14 }}>
+            <h2 className="footer-heading">
               {t.visitOrCall}
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -206,43 +230,44 @@ export default function Footer() {
               </li>
             </ul>
             <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
-              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)" className="theme-toggle">
+              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label={`Facebook ${t.newTab}`} className="theme-toggle">
                 <Facebook size={16} aria-hidden="true" />
               </a>
-              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" className="theme-toggle">
+              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${t.newTab}`} className="theme-toggle">
                 <Instagram size={16} aria-hidden="true" />
               </a>
-              <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" className="theme-toggle">
+              <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn ${t.newTab}`} className="theme-toggle">
                 <Linkedin size={16} aria-hidden="true" />
               </a>
             </div>
           </div>
         </div>
 
+        <nav aria-label={t.legalNav} className="footer-legal">
+          <ul>
+            {t.legal.map((l) => (
+              <li key={l.href}>
+                <Link href={localizedHref(locale, l.href)}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <p className="footer-demo">{t.demo}</p>
+
         <div className="footer-bottom">
-          <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>
+          <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>
             &copy; {year} {siteConfig.name}. {t.nonprofit}{' '}
             {/* Own line on phones so the credit does not trail a four-line
                 legal sentence. */}
             <span className="footer-credit">
               {t.designedBy}{' '}
-              <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="prose-link" aria-label="AlectronicSolutions (opens in a new tab)">
+              <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="prose-link" aria-label={`AlectronicSolutions ${t.newTab}`}>
                 AlectronicSolutions
               </a>
               .
             </span>
           </p>
-          <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap' }}>
-            <Link href={localizedHref(locale, '/accessibility/')} style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
-              {t.accessibility}
-            </Link>
-            <Link href={localizedHref(locale, '/privacy/')} style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
-              {t.privacy}
-            </Link>
-            <Link href={localizedHref(locale, '/terms/')} style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'none', display: 'inline-block', padding: '5px 0' }}>
-              {t.terms}
-            </Link>
-          </div>
         </div>
       </div>
     </footer>

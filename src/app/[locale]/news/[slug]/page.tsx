@@ -91,9 +91,10 @@ export default async function NewsArticlePage({ params }: { params: Promise<Para
   };
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/news/[slug]/page.tsx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd) }} />
       <PageHero
+        locale={locale}
         label={story.category}
         title={story.title}
         breadcrumb={[
@@ -128,7 +129,7 @@ export default async function NewsArticlePage({ params }: { params: Promise<Para
             </p>
           ))}
 
-          <p style={{ fontSize: 13, color: 'var(--text-faint)', marginTop: 28, paddingTop: 18, borderTop: '1px solid var(--border-subtle)' }}>
+          <p style={{ fontSize: 14, color: 'var(--text-faint)', marginTop: 28, paddingTop: 18, borderTop: '1px solid var(--border-subtle)' }}>
             {t.disclaimer}
           </p>
 
@@ -158,7 +159,7 @@ export default async function NewsArticlePage({ params }: { params: Promise<Para
                   <h3 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 8px', color: 'var(--text-primary)', lineHeight: 1.3 }}>
                     {n.title}
                   </h3>
-                  <span style={{ fontSize: 13, color: 'var(--accent-500)', display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600 }}>
+                  <span style={{ fontSize: 14, color: 'var(--accent-500)', display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600 }}>
                     {copy[locale].minRead(n.readMinutes)} <ArrowRight size={13} aria-hidden="true" />
                   </span>
                 </Link>

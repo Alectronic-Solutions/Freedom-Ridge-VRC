@@ -83,9 +83,10 @@ export default async function NewsPage({ params }: { params: Promise<Params> }) 
   };
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/news/page.tsx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listJsonLd) }} />
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -142,7 +143,7 @@ export default async function NewsPage({ params }: { params: Promise<Params> }) 
                     {n.title}
                   </h3>
                   <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: '0 0 12px' }}>{n.excerpt}</p>
-                  <span style={{ fontSize: 13, color: 'var(--text-faint)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  <span style={{ fontSize: 14, color: 'var(--text-faint)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                     <Clock size={13} aria-hidden="true" /> {t.minRead(n.readMinutes)}
                   </span>
                 </Link>

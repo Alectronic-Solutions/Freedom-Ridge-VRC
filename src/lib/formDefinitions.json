@@ -1,0 +1,338 @@
+{
+  "new-client-intake": {
+    "en": {
+      "title": "New Client Intake Form",
+      "subtitle": "Please complete all sections. This form takes about ten minutes.",
+      "footNote": "Submit completed forms in person, by mail, or by email. See our Contact page for details.",
+      "sections": [
+        {
+          "title": "Contact Information",
+          "rows": [
+            [{ "label": "First Name", "autocomplete": "given-name" }, { "label": "Last Name", "autocomplete": "family-name" }],
+            [{ "label": "Street Address", "autocomplete": "address-line1" }, { "label": "Apt / Unit", "autocomplete": "address-line2" }],
+            [{ "label": "City", "autocomplete": "address-level2" }, { "label": "State", "autocomplete": "address-level1" }, { "label": "ZIP Code", "autocomplete": "postal-code" }],
+            [{ "label": "Phone Number", "type": "tel", "autocomplete": "tel" }, { "label": "Email Address", "type": "email", "autocomplete": "email" }],
+            [{ "label": "Preferred Contact Method" }, { "label": "Best Time to Reach You" }]
+          ]
+        },
+        {
+          "title": "Military Service Information",
+          "rows": [
+            [{ "label": "Branch of Service" }, { "label": "Dates of Service (From - To)" }],
+            [{ "label": "Discharge Status" }, { "label": "DD-214 on File?" }],
+            [{ "type": "choice", "label": "Have you filed a VA claim before?", "options": ["Yes", "No", "Not sure"] }]
+          ]
+        },
+        {
+          "title": "Household Information",
+          "rows": [
+            [{ "label": "Number in Household" }, { "label": "Dependents (Ages)" }],
+            [{ "label": "Current Housing Status" }, { "label": "Monthly Household Income" }]
+          ]
+        },
+        {
+          "title": "Services Requested",
+          "rows": [
+            [{ "type": "choice", "multiple": true, "label": "Which services do you need? Select all that apply.", "options": ["Benefits & Claims", "Housing", "Employment", "Mental Health"] }],
+            [{ "type": "textarea", "label": "Briefly describe your current needs" }],
+            [{ "type": "line" }]
+          ]
+        }
+      ]
+    },
+    "es": {
+      "title": "Formulario de Admisión de Nuevo Cliente",
+      "subtitle": "Complete todas las secciones. Este formulario toma unos diez minutos.",
+      "footNote": "Entregue el formulario en persona, por correo postal o por correo electrónico. Vea nuestra página de contacto para más detalles.",
+      "sections": [
+        {
+          "title": "Información de contacto",
+          "rows": [
+            [{ "label": "Nombre", "autocomplete": "given-name" }, { "label": "Apellido", "autocomplete": "family-name" }],
+            [{ "label": "Dirección", "autocomplete": "address-line1" }, { "label": "Apartamento / Unidad", "autocomplete": "address-line2" }],
+            [{ "label": "Ciudad", "autocomplete": "address-level2" }, { "label": "Estado", "autocomplete": "address-level1" }, { "label": "Código postal", "autocomplete": "postal-code" }],
+            [{ "label": "Teléfono", "type": "tel", "autocomplete": "tel" }, { "label": "Correo electrónico", "type": "email", "autocomplete": "email" }],
+            [{ "label": "Forma preferida de contacto" }, { "label": "Mejor hora para comunicarnos" }]
+          ]
+        },
+        {
+          "title": "Información del servicio militar",
+          "rows": [
+            [{ "label": "Rama del servicio" }, { "label": "Fechas de servicio (desde y hasta)" }],
+            [{ "label": "Tipo de baja" }, { "label": "¿Tiene el DD-214?" }],
+            [{ "type": "choice", "label": "¿Ha presentado un reclamo al VA antes?", "options": ["Sí", "No", "No estoy seguro"] }]
+          ]
+        },
+        {
+          "title": "Información del hogar",
+          "rows": [
+            [{ "label": "Personas en el hogar" }, { "label": "Dependientes (edades)" }],
+            [{ "label": "Situación de vivienda actual" }, { "label": "Ingreso mensual del hogar" }]
+          ]
+        },
+        {
+          "title": "Servicios que solicita",
+          "rows": [
+            [{ "type": "choice", "multiple": true, "label": "¿Qué servicios necesita? Marque todos los que correspondan.", "options": ["Beneficios y reclamos", "Vivienda", "Empleo", "Salud mental"] }],
+            [{ "type": "textarea", "label": "Describa brevemente lo que necesita" }],
+            [{ "type": "line" }]
+          ]
+        }
+      ]
+    }
+  },
+  "release-of-information": {
+    "en": {
+      "title": "Release of Information Authorization",
+      "subtitle": "Authorizes Freedom Ridge VRC to request or share records on your behalf",
+      "footNote": "You may revoke this authorization in writing at any time by contacting our office.",
+      "sections": [
+        {
+          "title": "Veteran Information",
+          "rows": [
+            [{ "label": "Full Name", "autocomplete": "name" }, { "label": "Date of Birth", "autocomplete": "bday" }],
+            [{ "label": "Social Security Number (last 4 digits)" }, { "label": "VA File Number, if known" }]
+          ]
+        },
+        {
+          "title": "Authorization",
+          "rows": [
+            [{ "type": "statement", "label": "I authorize Freedom Ridge Veterans Resource Center to request, receive, and release my records to and from the U.S. Department of Veterans Affairs and other providers listed below, for the purpose of coordinating my care and benefits." }],
+            [{ "label": "Provider or Agency Name" }, { "label": "Type of Records Requested" }],
+            [{ "label": "Provider or Agency Name (Additional)" }, { "label": "Type of Records Requested (Additional)" }]
+          ]
+        },
+        {
+          "title": "Duration and Revocation",
+          "rows": [
+            [{ "type": "choice", "label": "This authorization remains in effect for", "options": ["One year", "Duration of services", "Other, see below"] }],
+            [{ "label": "If Other, specify duration" }]
+          ]
+        }
+      ]
+    },
+    "es": {
+      "title": "Autorización de Divulgación de Información",
+      "subtitle": "Autoriza a Freedom Ridge VRC a solicitar o compartir expedientes en su nombre",
+      "footNote": "Puede cancelar esta autorización por escrito en cualquier momento comunicándose con nuestra oficina.",
+      "sections": [
+        {
+          "title": "Información del veterano",
+          "rows": [
+            [{ "label": "Nombre completo", "autocomplete": "name" }, { "label": "Fecha de nacimiento", "autocomplete": "bday" }],
+            [{ "label": "Número de Seguro Social (últimos 4 dígitos)" }, { "label": "Número de expediente del VA, si lo sabe" }]
+          ]
+        },
+        {
+          "title": "Autorización",
+          "rows": [
+            [{ "type": "statement", "label": "Autorizo a Freedom Ridge Veterans Resource Center a solicitar, recibir y divulgar mis expedientes hacia y desde el Departamento de Asuntos de Veteranos de los EE. UU. y los demás proveedores que se indican abajo, con el fin de coordinar mi atención y mis beneficios." }],
+            [{ "label": "Nombre del proveedor o agencia" }, { "label": "Tipo de expedientes que se solicitan" }],
+            [{ "label": "Nombre del proveedor o agencia (adicional)" }, { "label": "Tipo de expedientes que se solicitan (adicional)" }]
+          ]
+        },
+        {
+          "title": "Duración y cancelación",
+          "rows": [
+            [{ "type": "choice", "label": "Esta autorización estará vigente por", "options": ["Un año", "Mientras reciba servicios", "Otro, vea abajo"] }],
+            [{ "label": "Si eligió Otro, indique la duración" }]
+          ]
+        }
+      ]
+    }
+  },
+  "volunteer-application": {
+    "en": {
+      "title": "Volunteer Application",
+      "subtitle": "Thank you for your interest in supporting veterans in our community",
+      "footNote": "A brief background check is required for roles involving direct client contact.",
+      "sections": [
+        {
+          "title": "Applicant Information",
+          "rows": [
+            [{ "label": "First Name", "autocomplete": "given-name" }, { "label": "Last Name", "autocomplete": "family-name" }],
+            [{ "label": "Phone Number", "type": "tel", "autocomplete": "tel" }, { "label": "Email Address", "type": "email", "autocomplete": "email" }],
+            [{ "label": "City", "autocomplete": "address-level2" }, { "label": "State", "autocomplete": "address-level1" }, { "label": "ZIP Code", "autocomplete": "postal-code" }]
+          ]
+        },
+        {
+          "title": "Availability",
+          "rows": [
+            [{ "type": "choice", "multiple": true, "label": "Days available", "options": ["Weekdays", "Weekends", "Evenings"] }],
+            [{ "label": "Hours per Month Available" }, { "label": "Preferred Start Date" }]
+          ]
+        },
+        {
+          "title": "Areas of Interest",
+          "rows": [
+            [{ "type": "choice", "multiple": true, "label": "Which kinds of work interest you? Select all that apply.", "options": ["Mentoring", "Event Support", "Administrative", "Fundraising"] }]
+          ]
+        },
+        {
+          "title": "Experience and References",
+          "rows": [
+            [{ "type": "textarea", "label": "Relevant experience (military service, mentoring, nonprofit work, etc.)" }],
+            [{ "label": "Reference Name" }, { "label": "Reference Phone Number", "type": "tel" }]
+          ]
+        }
+      ]
+    },
+    "es": {
+      "title": "Solicitud de Voluntariado",
+      "subtitle": "Gracias por su interés en apoyar a los veteranos de nuestra comunidad",
+      "footNote": "Se requiere una breve verificación de antecedentes para los puestos con contacto directo con clientes.",
+      "sections": [
+        {
+          "title": "Información del solicitante",
+          "rows": [
+            [{ "label": "Nombre", "autocomplete": "given-name" }, { "label": "Apellido", "autocomplete": "family-name" }],
+            [{ "label": "Teléfono", "type": "tel", "autocomplete": "tel" }, { "label": "Correo electrónico", "type": "email", "autocomplete": "email" }],
+            [{ "label": "Ciudad", "autocomplete": "address-level2" }, { "label": "Estado", "autocomplete": "address-level1" }, { "label": "Código postal", "autocomplete": "postal-code" }]
+          ]
+        },
+        {
+          "title": "Disponibilidad",
+          "rows": [
+            [{ "type": "choice", "multiple": true, "label": "Días disponibles", "options": ["Entre semana", "Fines de semana", "Por las tardes"] }],
+            [{ "label": "Horas disponibles al mes" }, { "label": "Fecha en que le gustaría empezar" }]
+          ]
+        },
+        {
+          "title": "Áreas de interés",
+          "rows": [
+            [{ "type": "choice", "multiple": true, "label": "¿Qué tipo de trabajo le interesa? Marque todos los que correspondan.", "options": ["Mentoría", "Apoyo en eventos", "Administración", "Recaudación de fondos"] }]
+          ]
+        },
+        {
+          "title": "Experiencia y referencias",
+          "rows": [
+            [{ "type": "textarea", "label": "Experiencia relevante (servicio militar, mentoría, trabajo en organizaciones sin fines de lucro, etc.)" }],
+            [{ "label": "Nombre de la referencia" }, { "label": "Teléfono de la referencia", "type": "tel" }]
+          ]
+        }
+      ]
+    }
+  },
+  "donation-pledge": {
+    "en": {
+      "title": "Donation Pledge Form",
+      "subtitle": "Support free services for veterans and military families",
+      "footNote": "Freedom Ridge Veterans Resource Center is a fictional 501(c)(3) nonprofit created for demonstration purposes. EIN 87-0000000.",
+      "sections": [
+        {
+          "title": "Donor Information",
+          "rows": [
+            [{ "label": "First Name", "autocomplete": "given-name" }, { "label": "Last Name", "autocomplete": "family-name" }],
+            [{ "label": "Street Address", "autocomplete": "street-address" }, { "label": "City, State, ZIP" }],
+            [{ "label": "Phone Number", "type": "tel", "autocomplete": "tel" }, { "label": "Email Address", "type": "email", "autocomplete": "email" }]
+          ]
+        },
+        {
+          "title": "Pledge Details",
+          "rows": [
+            [{ "type": "choice", "label": "Pledge type", "options": ["One-time gift", "Monthly", "Quarterly", "Annual"] }],
+            [{ "label": "Pledge Amount" }, { "label": "Start Date" }],
+            [{ "type": "choice", "label": "Payment method", "options": ["Check", "Credit / Debit Card", "Bank Transfer"] }]
+          ]
+        },
+        {
+          "title": "Recognition Preferences",
+          "rows": [
+            [{ "type": "choice", "label": "Acknowledgment", "options": ["List my name publicly", "Keep my gift anonymous"] }]
+          ]
+        }
+      ]
+    },
+    "es": {
+      "title": "Formulario de Compromiso de Donación",
+      "subtitle": "Apoye los servicios gratuitos para veteranos y familias militares",
+      "footNote": "Freedom Ridge Veterans Resource Center es una organización 501(c)(3) ficticia creada con fines de demostración. EIN 87-0000000.",
+      "sections": [
+        {
+          "title": "Información del donante",
+          "rows": [
+            [{ "label": "Nombre", "autocomplete": "given-name" }, { "label": "Apellido", "autocomplete": "family-name" }],
+            [{ "label": "Dirección", "autocomplete": "street-address" }, { "label": "Ciudad, estado y código postal" }],
+            [{ "label": "Teléfono", "type": "tel", "autocomplete": "tel" }, { "label": "Correo electrónico", "type": "email", "autocomplete": "email" }]
+          ]
+        },
+        {
+          "title": "Detalles del compromiso",
+          "rows": [
+            [{ "type": "choice", "label": "Tipo de compromiso", "options": ["Donación única", "Mensual", "Trimestral", "Anual"] }],
+            [{ "label": "Monto del compromiso" }, { "label": "Fecha de inicio" }],
+            [{ "type": "choice", "label": "Forma de pago", "options": ["Cheque", "Tarjeta de crédito o débito", "Transferencia bancaria"] }]
+          ]
+        },
+        {
+          "title": "Reconocimiento",
+          "rows": [
+            [{ "type": "choice", "label": "Agradecimiento", "options": ["Publicar mi nombre", "Mantener mi donación anónima"] }]
+          ]
+        }
+      ]
+    }
+  },
+  "partnership-interest": {
+    "en": {
+      "title": "Landlord and Employer Partnership Interest Form",
+      "subtitle": "Open doors for veterans in housing or hiring",
+      "footNote": "A Freedom Ridge VRC partnerships coordinator will follow up within five business days.",
+      "sections": [
+        {
+          "title": "Organization Information",
+          "rows": [
+            [{ "label": "Organization Name", "autocomplete": "organization" }, { "label": "Contact Name", "autocomplete": "name" }],
+            [{ "label": "Phone Number", "type": "tel", "autocomplete": "tel" }, { "label": "Email Address", "type": "email", "autocomplete": "email" }],
+            [{ "label": "Street Address", "autocomplete": "street-address" }, { "label": "City, State, ZIP" }]
+          ]
+        },
+        {
+          "title": "Opportunity Type",
+          "rows": [
+            [{ "type": "choice", "label": "We are interested in", "options": ["Housing / Rental Units", "Employment / Hiring", "Both"] }],
+            [{ "label": "Number of Units or Openings" }, { "label": "Estimated Availability Date" }]
+          ]
+        },
+        {
+          "title": "Additional Details",
+          "rows": [
+            [{ "type": "textarea", "label": "Describe the opportunity, requirements, or accommodations offered to veterans" }],
+            [{ "type": "line" }],
+            [{ "label": "Point of Contact for Follow-Up" }, { "label": "Best Time to Contact" }]
+          ]
+        }
+      ]
+    },
+    "es": {
+      "title": "Formulario de Interés en Alianza para Propietarios y Empleadores",
+      "subtitle": "Abra puertas a veteranos en vivienda o empleo",
+      "footNote": "Un coordinador de alianzas de Freedom Ridge VRC le responderá dentro de cinco días hábiles.",
+      "sections": [
+        {
+          "title": "Información de la organización",
+          "rows": [
+            [{ "label": "Nombre de la organización", "autocomplete": "organization" }, { "label": "Nombre de contacto", "autocomplete": "name" }],
+            [{ "label": "Teléfono", "type": "tel", "autocomplete": "tel" }, { "label": "Correo electrónico", "type": "email", "autocomplete": "email" }],
+            [{ "label": "Dirección", "autocomplete": "street-address" }, { "label": "Ciudad, estado y código postal" }]
+          ]
+        },
+        {
+          "title": "Tipo de oportunidad",
+          "rows": [
+            [{ "type": "choice", "label": "Nos interesa ofrecer", "options": ["Vivienda / unidades de renta", "Empleo / contratación", "Ambos"] }],
+            [{ "label": "Número de unidades o vacantes" }, { "label": "Fecha estimada de disponibilidad" }]
+          ]
+        },
+        {
+          "title": "Detalles adicionales",
+          "rows": [
+            [{ "type": "textarea", "label": "Describa la oportunidad, los requisitos o las adaptaciones que ofrece a los veteranos" }],
+            [{ "type": "line" }],
+            [{ "label": "Persona de contacto para seguimiento" }, { "label": "Mejor hora para comunicarnos" }]
+          ]
+        }
+      ]
+    }
+  }
+}

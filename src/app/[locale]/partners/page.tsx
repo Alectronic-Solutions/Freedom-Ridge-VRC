@@ -5,9 +5,8 @@ import PageHero from '@/components/sections/PageHero';
 import { CTASection } from '@/components/sections/Sections';
 import { Icon } from '@/components/ui/iconMap';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
-import { asset } from '@/lib/asset';
 import type { PartnerKind } from '@/lib/siteConfig';
-import { ArrowRight, FileDown, Check } from 'lucide-react';
+import { ArrowRight, FileText, Check } from 'lucide-react';
 
 type Params = { locale: string };
 
@@ -31,7 +30,7 @@ const copy = {
     fictionNote: 'These partner organizations are fictional, part of this demonstration site.',
     startHeading: 'Start a partnership',
     startBody: 'Send the interest form or talk to our Director of Community Partnerships. There is no fee, and no minimum commitment beyond the one you choose.',
-    form: 'Download the partnership form',
+    form: 'Get the partnership form',
     talk: 'Talk to our team',
   },
   es: {
@@ -53,7 +52,7 @@ const copy = {
     fictionNote: 'Estas organizaciones aliadas son ficticias, parte de este sitio de demostración.',
     startHeading: 'Inicie una alianza',
     startBody: 'Envíe el formulario de interés o hable con nuestra Directora de Alianzas Comunitarias. No hay cuota ni compromiso mínimo más allá del que usted elija.',
-    form: 'Descargar el formulario de alianza',
+    form: 'Obtener el formulario de alianza',
     talk: 'Hable con nuestro equipo',
   },
 } as const;
@@ -76,8 +75,9 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
   const kinds: PartnerKind[] = ['employer', 'housing', 'community'];
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/partners/page.tsx">
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -107,7 +107,7 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
                 </div>
                 <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>{p.title}</h3>
                 <p style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 16 }}>{p.text}</p>
-                <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-500)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 8px' }}>
+                <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 8px' }}>
                   {t.whatWeAsk}
                 </p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
@@ -152,7 +152,7 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 13, color: 'var(--text-faint)', marginTop: 24, marginBottom: 0 }}>{t.fictionNote}</p>
+          <p style={{ fontSize: 14, color: 'var(--text-faint)', marginTop: 24, marginBottom: 0 }}>{t.fictionNote}</p>
         </div>
       </section>
 
@@ -166,9 +166,9 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
             <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 20 }}>{t.startBody}</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
               {interestForm && (
-                <a href={asset(interestForm.fileUrl)} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  <FileDown size={17} aria-hidden="true" /> {t.form}
-                </a>
+                <Link href={localizedHref(locale, `/forms/${interestForm.slug}/`)} className="btn-primary">
+                  <FileText size={17} aria-hidden="true" /> {t.form}
+                </Link>
               )}
               <Link href={localizedHref(locale, '/contact/')} className="btn-secondary">
                 {t.talk} <ArrowRight size={17} aria-hidden="true" />

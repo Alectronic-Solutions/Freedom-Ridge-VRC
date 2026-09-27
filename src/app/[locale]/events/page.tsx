@@ -96,9 +96,10 @@ export default async function EventsPage({ params }: { params: Promise<Params> }
   };
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/events/page.tsx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(eventsJsonLd) }} />
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -127,9 +128,9 @@ export default async function EventsPage({ params }: { params: Promise<Params> }
                 <li
                   key={`${e.id}-${e.date}`}
                   className="card"
-                  style={{ padding: '16px 18px', opacity: 0.85 }}
+                  style={{ padding: '16px 18px' }}
                 >
-                  <p style={{ fontSize: 13, color: 'var(--text-faint)', margin: '0 0 4px' }}>
+                  <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: '0 0 4px' }}>
                     {formatEventDate(e.date, locale)}
                   </p>
                   <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-secondary)', margin: 0, fontFamily: 'var(--font-heading)' }}>

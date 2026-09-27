@@ -97,7 +97,7 @@ export default function RootLocalePage() {
           >
             <p
               style={{
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: 700,
                 color: 'var(--danger)',
                 margin: '0 0 6px',

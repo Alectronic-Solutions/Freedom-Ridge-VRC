@@ -15,14 +15,14 @@ const copy = {
     testimonials: { label: 'Veteran voices', heading: 'Neighbors we have stood beside' },
     events: { label: 'What is coming up', heading: 'Events and clinics', viewAll: 'View all events' },
     values: { label: 'What guides us', heading: 'Our values' },
-    cta: { heading: 'You served. Now let us serve you.', intro: 'Reach out today. Intake is free, confidential, and there is no waitlist just to get started.', button: 'Get help now', note: 'Same-week intake · Walk-ins welcome' },
+    cta: { heading: 'You served. Now let us serve you.', intro: 'Call or send a message today. Getting started is free and private, and there is no waitlist.', button: 'Get help now', note: 'Same-week intake · Walk-ins welcome' },
   },
   es: {
     process: { label: 'El proceso', heading: 'Recibir ayuda es sencillo', intro: 'Sin trámites para comenzar. Esto es lo que puede esperar desde su primer contacto.' },
     testimonials: { label: 'Voces de veteranos', heading: 'Vecinos a quienes hemos acompañado' },
     events: { label: 'Próximamente', heading: 'Eventos y clínicas', viewAll: 'Ver todos los eventos' },
     values: { label: 'Lo que nos guía', heading: 'Nuestros valores' },
-    cta: { heading: 'Usted sirvió. Ahora déjenos servirle a usted.', intro: 'Comuníquese hoy. La admisión es gratuita, confidencial, y no hay lista de espera solo para comenzar.', button: 'Obtener ayuda ahora', note: 'Admisión en la misma semana · Se aceptan visitas sin cita' },
+    cta: { heading: 'Usted sirvió. Ahora déjenos servirle a usted.', intro: 'Llame o envíe un mensaje hoy. Comenzar es gratis y privado, y no hay lista de espera.', button: 'Obtener ayuda ahora', note: 'Admisión en la misma semana · Se aceptan visitas sin cita' },
   },
 } as const;
 
@@ -122,16 +122,16 @@ export function EventsPreview({ locale, limit = 3 }: { locale: Locale; limit?: n
                   aria-hidden="true"
                   style={{ flexShrink: 0, width: 56, textAlign: 'center', border: '1px solid var(--border-mid)', borderRadius: 10, padding: '8px 4px', height: 'fit-content' }}
                 >
-                  <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-500)', letterSpacing: '0.08em' }}>{month}</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-500)', letterSpacing: '0.08em' }}>{month}</div>
                   <div style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 800, color: 'var(--text-primary)' }}>{day}</div>
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-500)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{e.category}</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{e.category}</span>
                   <h3 style={{ fontSize: 17, fontWeight: 700, margin: '4px 0 8px' }}>{e.title}</h3>
-                  <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0, display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+                  <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0, display: 'flex', alignItems: 'flex-start', gap: 6 }}>
                     <Clock size={13} aria-hidden="true" style={{ flexShrink: 0, marginTop: 5 }} /> {e.time}
                   </p>
-                  <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: '4px 0 0', display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+                  <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: '4px 0 0', display: 'flex', alignItems: 'flex-start', gap: 6 }}>
                     <MapPin size={13} aria-hidden="true" style={{ flexShrink: 0, marginTop: 5 }} /> {e.location}
                   </p>
                 </div>
@@ -196,7 +196,7 @@ export function CTASection({ locale }: { locale: Locale }) {
             </div>
             {/* flex-start, not center: once this wraps to two lines on a phone
                 a centred icon floats beside the gap between them. */}
-            <p style={{ fontSize: 13, color: 'var(--text-faint-on-navy)', marginTop: 20, display: 'inline-flex', alignItems: 'flex-start', gap: 6, textAlign: 'left' }}>
+            <p style={{ fontSize: 14, color: 'var(--text-faint-on-navy)', marginTop: 20, display: 'inline-flex', alignItems: 'flex-start', gap: 6, textAlign: 'left' }}>
               <CalendarDays size={14} aria-hidden="true" style={{ flexShrink: 0, marginTop: 4 }} /> {t.note}
             </p>
           </div>

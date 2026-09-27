@@ -68,8 +68,9 @@ export default async function NoticesPage({ params }: { params: Promise<Params> 
   }));
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/notices/page.tsx">
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -118,7 +119,7 @@ export default async function NoticesPage({ params }: { params: Promise<Params> 
                         className="card"
                         style={{ display: 'block', padding: 'clamp(17px, 4vw, 20px) clamp(18px, 4.5vw, 22px)', textDecoration: 'none', height: '100%' }}
                       >
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontSize: 13, color: 'var(--text-faint)' }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontSize: 14, color: 'var(--text-faint)' }}>
                           <CalendarDays size={14} aria-hidden="true" />
                           {formatLongDate(item.date, locale)}
                         </span>

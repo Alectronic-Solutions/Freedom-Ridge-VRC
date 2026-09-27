@@ -104,8 +104,9 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
   const { financials } = siteConfig;
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/transparency/page.tsx">
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -185,7 +186,7 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
                 <Users size={18} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0, marginTop: 3 }} />
                 <div style={{ minWidth: 0 }}>
                   <p style={{ fontSize: 16, fontWeight: 700, margin: '0 0 2px', fontFamily: 'var(--font-heading)' }}>{m.name}</p>
-                  <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-500)', margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     {m.role}
                   </p>
                   <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{m.affiliation}</p>
@@ -209,7 +210,7 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
               {t.docsHeading}
             </h2>
             <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 16 }}>{t.docsBody}</p>
-            <p style={{ fontSize: 13, color: 'var(--text-faint)', marginBottom: 20 }}>{t.fictionNote}</p>
+            <p style={{ fontSize: 14, color: 'var(--text-faint)', marginBottom: 20 }}>{t.fictionNote}</p>
             <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>
               {t.questions}{' '}
               <Link href={localizedHref(locale, '/contact/')} className="prose-link" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>

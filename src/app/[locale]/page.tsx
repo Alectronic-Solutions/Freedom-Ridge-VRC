@@ -3,6 +3,7 @@ import PageShell from '@/components/layout/PageShell';
 import Hero from '@/components/sections/Hero';
 import FAQ from '@/components/sections/FAQ';
 import ServicesScroll from '@/components/sections/ServicesScroll';
+import TopTasks from '@/components/sections/TopTasks';
 import { HowWeHelp, Testimonials, EventsPreview, CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, type Locale } from '@/lib/i18n';
 import { jsonLd } from '@/lib/jsonLd';
@@ -42,9 +43,10 @@ export default async function HomePage({ params }: { params: Promise<Params> }) 
   };
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/page.tsx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }} />
       <Hero locale={locale} />
+      <TopTasks locale={locale} />
       <ServicesScroll locale={locale} />
       <HowWeHelp locale={locale} />
       <Testimonials locale={locale} />

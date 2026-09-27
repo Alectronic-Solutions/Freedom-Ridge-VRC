@@ -1,0 +1,3 @@
+# PDFs are binary. Their xref table stores byte offsets, so a CRLF conversion
+# on a Windows checkout would corrupt every file.
+*.pdf binary

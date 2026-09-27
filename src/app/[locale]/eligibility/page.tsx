@@ -6,6 +6,8 @@ import FAQ from '@/components/sections/FAQ';
 import { CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { jsonLd } from '@/lib/jsonLd';
+import OnThisPage from '@/components/ui/OnThisPage';
+import StepList from '@/components/ui/StepList';
 import { Check, FileText, ArrowRight } from 'lucide-react';
 
 type Params = { locale: string };
@@ -49,6 +51,8 @@ const copy = {
       { stat: 'No wrong door', label: 'We connect you even if it is not our program' },
     ],
     startIntake: 'Start your intake',
+    stepsLabel: 'Getting started',
+    stepsHeading: 'How to get started',
     faqHeading: 'Common questions',
     faqLabel: 'Good to know',
   },
@@ -90,6 +94,8 @@ const copy = {
       { stat: 'Sin puerta equivocada', label: 'Lo conectamos aunque no sea nuestro programa' },
     ],
     startIntake: 'Comience su admisión',
+    stepsLabel: 'Para comenzar',
+    stepsHeading: 'Cómo comenzar',
     faqHeading: 'Preguntas comunes',
     faqLabel: 'Bueno saberlo',
   },
@@ -121,9 +127,10 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
   };
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/eligibility/page.tsx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }} />
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -132,6 +139,17 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
       />
 
       <section aria-labelledby="who-heading" className="section" style={{ background: 'var(--bg-primary)' }}>
+        <div className="section-inner">
+          <OnThisPage
+            locale={locale}
+            items={[
+              { id: 'who-heading', label: t.whoWeServeHeading },
+              { id: 'bring-heading', label: t.firstVisitHeading },
+              { id: 'start-heading', label: t.stepsHeading },
+              { id: 'faq-heading', label: t.faqHeading },
+            ]}
+          />
+        </div>
         <div style={{ display: 'grid', gap: 'clamp(28px, 4vw, 40px)', gridTemplateColumns: '1fr 1fr' }} className="about-cols section-inner">
           <div>
             <p className="section-label">{t.whoWeServeLabel}</p>
@@ -158,7 +176,7 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
 
           <div>
             <p className="section-label">{t.firstVisitLabel}</p>
-            <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, marginBottom: 16 }}>
+            <h2 id="bring-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, marginBottom: 16 }}>
               {t.firstVisitHeading}
             </h2>
             <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 20 }}>
@@ -176,6 +194,16 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="start-heading" className="section-tight" style={{ background: 'var(--bg-primary)', borderTop: '1px solid var(--border-subtle)' }}>
+        <div className="section-inner-narrow">
+          <p className="section-label">{t.stepsLabel}</p>
+          <h2 id="start-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, marginBottom: 24 }}>
+            {t.stepsHeading}
+          </h2>
+          <StepList steps={siteConfig.process.map((p) => ({ title: p.title, body: p.description }))} />
         </div>
       </section>
 

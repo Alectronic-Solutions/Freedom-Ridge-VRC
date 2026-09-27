@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import ContactForm from '@/components/sections/ContactForm';
+import StepList from '@/components/ui/StepList';
 import { getSiteConfig, type Locale } from '@/lib/i18n';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 
@@ -24,6 +25,12 @@ const copy = {
     hours: 'Hours',
     sendMessage: 'Send us a message',
     mapTitle: (name: string) => `Map showing ${name} in the Sacramento area`,
+    nextHeading: 'What happens next',
+    next: [
+      { title: 'We reply within one business day', body: 'A navigator calls or emails you back, the way you asked us to.' },
+      { title: 'A short intake conversation', body: 'About 20 minutes, by phone or in person. We ask about your service, your household, and what you need.' },
+      { title: 'Your first appointment', body: 'Usually the same week. Bring your DD-214 and a photo ID if you have them. If you do not, come anyway.' },
+    ],
   },
   es: {
     title: 'Contáctenos',
@@ -41,6 +48,12 @@ const copy = {
     hours: 'Horario',
     sendMessage: 'Envíenos un mensaje',
     mapTitle: (name: string) => `Mapa que muestra a ${name} en el área de Sacramento`,
+    nextHeading: 'Qué pasa después',
+    next: [
+      { title: 'Le respondemos en un día hábil', body: 'Un navegador le llama o le escribe, de la forma que usted nos pidió.' },
+      { title: 'Una breve conversación de admisión', body: 'Unos 20 minutos, por teléfono o en persona. Le preguntamos sobre su servicio, su hogar y lo que necesita.' },
+      { title: 'Su primera cita', body: 'Por lo general, la misma semana. Traiga su DD-214 y una identificación con foto si los tiene. Si no, venga de todos modos.' },
+    ],
   },
 } as const;
 
@@ -60,8 +73,9 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
   const t = copy[locale];
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/contact/page.tsx">
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -79,7 +93,7 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
               <li style={{ display: 'flex', gap: 14, minWidth: 0 }}>
                 <Phone size={22} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--accent-500)', marginTop: 2 }} />
                 <div>
-                  <p style={{ fontSize: 14, color: 'var(--text-faint)', margin: '0 0 2px' }}>{t.callUs}</p>
+                  <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '0 0 2px' }}>{t.callUs}</p>
                   <a href={`tel:${siteConfig.phoneHref}`} style={{ fontSize: 17, fontWeight: 700, color: 'var(--text-primary)', textDecoration: 'none', fontFamily: 'var(--font-heading)', display: 'inline-block', padding: '3px 0' }}>
                     {siteConfig.phone}
                   </a>
@@ -88,7 +102,7 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
               <li style={{ display: 'flex', gap: 14, minWidth: 0 }}>
                 <Mail size={22} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--accent-500)', marginTop: 2 }} />
                 <div>
-                  <p style={{ fontSize: 14, color: 'var(--text-faint)', margin: '0 0 2px' }}>{t.emailUs}</p>
+                  <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '0 0 2px' }}>{t.emailUs}</p>
                   <a href={`mailto:${siteConfig.email}`} style={{ fontSize: 17, fontWeight: 700, color: 'var(--text-primary)', textDecoration: 'none', fontFamily: 'var(--font-heading)', display: 'inline-block', padding: '3px 0' }}>
                     {siteConfig.email}
                   </a>
@@ -97,7 +111,7 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
               <li style={{ display: 'flex', gap: 14, minWidth: 0 }}>
                 <MapPin size={22} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--accent-500)', marginTop: 2 }} />
                 <div>
-                  <p style={{ fontSize: 14, color: 'var(--text-faint)', margin: '0 0 2px' }}>{t.visitUs}</p>
+                  <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '0 0 2px' }}>{t.visitUs}</p>
                   <address style={{ fontSize: 16, color: 'var(--text-secondary)', fontStyle: 'normal', lineHeight: 1.5 }}>
                     {siteConfig.address.street}<br />
                     {siteConfig.address.city}, {siteConfig.address.region} {siteConfig.address.postalCode}
@@ -113,7 +127,7 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
               </h3>
               <dl style={{ margin: 0, display: 'grid', gap: 8 }}>
                 {siteConfig.hours.map((h) => (
-                  <div key={h.day} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 14 }}>
+                  <div key={h.day} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 15 }}>
                     {/* flexShrink: 0 so the day name is never squeezed narrow
                         enough to break; the time is what should wrap. */}
                     <dt style={{ color: 'var(--text-muted)', flexShrink: 0 }}>{h.day}</dt>
@@ -138,7 +152,7 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
                 sandbox="allow-scripts allow-same-origin allow-popups"
                 style={{ width: '100%', aspectRatio: '16 / 10', maxHeight: 260, border: 0, display: 'block' }}
               />
-              <p style={{ margin: '8px 0 0', padding: '0 16px 12px', fontSize: 13, color: 'var(--text-muted)' }}>
+              <p style={{ margin: '8px 0 0', padding: '0 16px 12px', fontSize: 14, color: 'var(--text-muted)' }}>
                 {siteConfig.address.full}
               </p>
             </div>
@@ -148,6 +162,9 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
           <div>
             <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 800, marginBottom: 22 }}>{t.sendMessage}</h2>
             <ContactForm locale={locale} />
+
+            <h2 style={{ fontSize: 'clamp(1.4rem, 2.6vw, 1.7rem)', fontWeight: 800, margin: '40px 0 20px' }}>{t.nextHeading}</h2>
+            <StepList steps={t.next.map((n) => ({ title: n.title, body: n.body }))} />
           </div>
         </div>
       </section>

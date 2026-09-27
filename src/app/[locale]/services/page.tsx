@@ -45,8 +45,9 @@ export default async function ServicesPage({ params }: { params: Promise<Params>
   const t = copy[locale];
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/services/page.tsx">
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}

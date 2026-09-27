@@ -89,7 +89,7 @@ export default function NewsletterSignup({ locale }: { locale: Locale }) {
               {t.button}
             </button>
           </form>
-          <p id="newsletter-privacy" style={{ fontSize: 13, color: 'var(--text-faint)', margin: '12px 0 0' }}>
+          <p id="newsletter-privacy" style={{ fontSize: 14, color: 'var(--text-faint)', margin: '12px 0 0' }}>
             {t.privacy}
           </p>
         </>

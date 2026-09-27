@@ -79,8 +79,9 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
   const t = copy[locale];
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/get-involved/page.tsx">
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -157,7 +158,7 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
                     {t.emailUs}
                   </a>
                 </div>
-                <p style={{ fontSize: 13, color: 'var(--text-faint-on-navy)', marginTop: 18 }}>
+                <p style={{ fontSize: 14, color: 'var(--text-faint-on-navy)', marginTop: 18 }}>
                   {t.nonprofitNote(siteConfig.name, siteConfig.ein)}
                 </p>
               </div>

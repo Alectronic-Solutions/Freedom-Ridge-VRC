@@ -26,6 +26,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/transparency/', priority: 0.5, freq: 'yearly' },
     { path: '/contact/', priority: 0.8, freq: 'monthly' },
     { path: '/accessibility/', priority: 0.4, freq: 'yearly' },
+    { path: '/accessibility/conformance-report/', priority: 0.3, freq: 'yearly' },
+    { path: '/language-assistance/', priority: 0.5, freq: 'yearly' },
+    { path: '/nondiscrimination/', priority: 0.3, freq: 'yearly' },
     { path: '/privacy/', priority: 0.3, freq: 'yearly' },
     { path: '/terms/', priority: 0.3, freq: 'yearly' },
   ];
@@ -42,7 +45,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     freq: 'yearly' as const,
   }));
 
-  const allRoutes = [...staticRoutes, ...serviceRoutes, ...newsRoutes];
+  const formRoutes = siteConfig.forms.map((f) => ({
+    path: `/forms/${f.slug}/`,
+    priority: 0.5,
+    freq: 'yearly' as const,
+  }));
+
+  // /search/ is left out on purpose: it is noindex, and a results page is
+  // not content.
+  const allRoutes = [...staticRoutes, ...serviceRoutes, ...newsRoutes, ...formRoutes];
 
   // Every route is served twice, once per locale, under /en/ and /es/. Each
   // entry's `alternates.languages` cross-links the two so search engines treat

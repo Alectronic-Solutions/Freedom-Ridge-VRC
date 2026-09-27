@@ -4,8 +4,7 @@ import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import { CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
-import { asset } from '@/lib/asset';
-import { ArrowRight, FileDown, Clock, ShieldCheck } from 'lucide-react';
+import { ArrowRight, FileText, Clock, ShieldCheck } from 'lucide-react';
 
 type Params = { locale: string };
 
@@ -27,12 +26,12 @@ const copy = {
     stepsLabel: 'Getting started',
     stepsHeading: 'How it works',
     steps: [
-      { n: '01', title: 'Send the application', text: 'Download the volunteer application, or just call us and we will walk through it together.' },
+      { n: '01', title: 'Send the application', text: 'Fill out the volunteer application on screen and print it, or just call us and we will go through it together.' },
       { n: '02', title: 'Talk it through', text: 'A short conversation about your time, your skills, and what you actually want out of this.' },
       { n: '03', title: 'Screening and training', text: 'A background check for roles working directly with veterans, plus role-specific training.' },
       { n: '04', title: 'Start your first shift', text: 'You are paired with an experienced volunteer for the first one. Nobody starts alone.' },
     ],
-    apply: 'Download the volunteer application',
+    apply: 'Get the volunteer application',
     questions: 'Questions first? Talk to us',
     screeningNote:
       'Roles working directly with veterans require a background check, which we pay for. A criminal record is not automatically disqualifying, and we will tell you plainly if a role is not going to work.',
@@ -54,12 +53,12 @@ const copy = {
     stepsLabel: 'Para comenzar',
     stepsHeading: 'Cómo funciona',
     steps: [
-      { n: '01', title: 'Envíe la solicitud', text: 'Descargue la solicitud de voluntariado, o simplemente llámenos y la revisamos juntos.' },
+      { n: '01', title: 'Envíe la solicitud', text: 'Llene la solicitud de voluntariado en pantalla e imprímala, o simplemente llámenos y la revisamos juntos.' },
       { n: '02', title: 'Conversemos', text: 'Una charla breve sobre su tiempo, sus habilidades y lo que realmente quiere obtener de esto.' },
       { n: '03', title: 'Verificación y capacitación', text: 'Una verificación de antecedentes para los roles que trabajan directamente con veteranos, más capacitación según el rol.' },
       { n: '04', title: 'Su primer turno', text: 'Lo emparejamos con un voluntario con experiencia para el primero. Nadie empieza solo.' },
     ],
-    apply: 'Descargar la solicitud de voluntariado',
+    apply: 'Obtener la solicitud de voluntariado',
     questions: '¿Tiene preguntas primero? Hable con nosotros',
     screeningNote:
       'Los roles que trabajan directamente con veteranos requieren una verificación de antecedentes, que pagamos nosotros. Un antecedente penal no descalifica automáticamente, y le diremos con claridad si un rol no va a funcionar.',
@@ -83,8 +82,9 @@ export default async function VolunteerPage({ params }: { params: Promise<Params
   const application = siteConfig.forms.find((f) => f.fileUrl.includes('volunteer-application'));
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/volunteer/page.tsx">
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -118,7 +118,7 @@ export default async function VolunteerPage({ params }: { params: Promise<Params
                   )}
                 </div>
                 <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0, flex: 1 }}>{r.text}</p>
-                <p style={{ fontSize: 13, color: 'var(--text-faint)', margin: 0, display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+                <p style={{ fontSize: 14, color: 'var(--text-faint)', margin: 0, display: 'flex', alignItems: 'flex-start', gap: 6 }}>
                   <Clock size={14} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0, marginTop: 3 }} />
                   <span><strong style={{ fontWeight: 600 }}>{t.commitment}:</strong> {r.commitment}</span>
                 </p>
@@ -155,9 +155,9 @@ export default async function VolunteerPage({ params }: { params: Promise<Params
           <div className="card" style={{ padding: 'clamp(22px, 5vw, 32px)' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
               {application && (
-                <a href={asset(application.fileUrl)} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  <FileDown size={17} aria-hidden="true" /> {t.apply}
-                </a>
+                <Link href={localizedHref(locale, `/forms/${application.slug}/`)} className="btn-primary">
+                  <FileText size={17} aria-hidden="true" /> {t.apply}
+                </Link>
               )}
               <Link href={localizedHref(locale, '/contact/')} className="btn-secondary">
                 {t.questions} <ArrowRight size={17} aria-hidden="true" />

@@ -26,6 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: each page's "Last updated" date comes from git log
+          # (src/lib/lastUpdated.ts). A shallow clone would date every page
+          # to the one commit it contains.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -93,6 +98,28 @@ jobs:
             echo "::error::Found an image variant wider than 1920 in the export"
             exit 1
           fi
+
+          # Site search: postbuild must have written the Pagefind index.
+          test -f out/pagefind/pagefind.js
+
+      # WCAG 2.2 AA gate. axe-core runs on every exported page in both
+      # languages and both themes, plus keyboard and focus checks. A failure
+      # here stops the deploy, so an accessibility regression never ships.
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Accessibility tests
+        env:
+          BASE_PATH: /Freedom-Ridge-VRC
+        run: npm run test:a11y
+
+      - name: Upload accessibility report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 14
 
       - uses: actions/configure-pages@v5
 

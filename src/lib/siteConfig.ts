@@ -70,12 +70,20 @@ export type SiteNotice = {
 
 export type PartnerKind = 'employer' | 'housing' | 'community';
 
+export type SiteClosure = {
+  id: string;
+  name: string;
+  schedule: Recurrence;
+  /** Shift a weekend date to the nearest weekday, like federal holidays. */
+  observed?: boolean;
+};
+
 export const siteConfig = {
   name: 'Freedom Ridge Veterans Resource Center',
   shortName: 'Freedom Ridge VRC',
   tagline: 'Every veteran deserves a path forward',
   mission:
-    'Freedom Ridge Veterans Resource Center helps veterans, service members, and military families navigate benefits, secure stable housing, build careers, and access mental health care. One team, every step, no wrong door.',
+    'We help veterans, service members, and military families get their VA benefits, find a stable place to live, find work, and get mental health care. It is all free, and one team helps you with every part of it.',
   description:
     'Freedom Ridge Veterans Resource Center is a nonprofit serving veterans and military families in the Sacramento region with free help on VA benefits and claims, housing, employment, and mental health. No cost, no waitlist for intake, no wrong door.',
 
@@ -116,23 +124,81 @@ export const siteConfig = {
     callHref: '988',
     text: '838255',
     chatUrl: 'https://www.veteranscrisisline.net/get-help-now/chat/',
+    // TTY number as VA.gov publishes it ("If you have hearing loss, call TTY:
+    // 800-799-4889"). Checked against va.gov in September 2026.
+    tty: '800-799-4889',
+    ttyHref: '+18007994889',
+    siteUrl: 'https://www.veteranscrisisline.net/',
   },
 
-  // Contact is deliberately absent: the header's "Get help" button already
-  // points there, and two links to one destination in the same bar wastes a
-  // slot on a nav that has to stay on one line at laptop widths.
-  nav: [
-    { label: 'Services', href: '/services/' },
-    { label: 'Eligibility', href: '/eligibility/' },
-    { label: 'Resources', href: '/resources/' },
-    { label: 'Events', href: '/events/' },
-    { label: 'News', href: '/news/' },
-    { label: 'About', href: '/about/' },
-    { label: 'Get Involved', href: '/get-involved/' },
+  // Grouped primary navigation. Each group is a disclosure menu in the header
+  // (USWDS / VA.gov pattern), and the mobile panel lists the same groups.
+  // Every route on the site is reachable from here.
+  navGroups: [
+    {
+      label: 'Services',
+      items: [
+        { label: 'All services', href: '/services/' },
+        { label: 'Benefits and claims', href: '/services/benefits-claims/' },
+        { label: 'Housing', href: '/services/housing/' },
+        { label: 'Employment', href: '/services/employment/' },
+        { label: 'Mental health', href: '/services/mental-health/' },
+      ],
+    },
+    {
+      label: 'Get help',
+      items: [
+        { label: 'Who we serve', href: '/eligibility/' },
+        { label: 'Resource directory', href: '/resources/' },
+        { label: 'Forms', href: '/forms/' },
+        { label: 'Language help', href: '/language-assistance/' },
+        { label: 'Contact us', href: '/contact/' },
+      ],
+    },
+    {
+      label: 'News and events',
+      items: [
+        { label: 'Events', href: '/events/' },
+        { label: 'News and stories', href: '/news/' },
+        { label: 'Public notices', href: '/notices/' },
+      ],
+    },
+    {
+      label: 'About',
+      items: [
+        { label: 'About us', href: '/about/' },
+        { label: 'Our partners', href: '/partners/' },
+        { label: 'Financials', href: '/transparency/' },
+        { label: 'Accessibility', href: '/accessibility/' },
+      ],
+    },
+    {
+      label: 'Get involved',
+      items: [
+        { label: 'Ways to help', href: '/get-involved/' },
+        { label: 'Donate', href: '/donate/' },
+        { label: 'Volunteer', href: '/volunteer/' },
+        { label: 'Partner with us', href: '/partners/' },
+      ],
+    },
   ],
 
-  // Rotating hero phrases
-  heroPhrases: ['benefits.', 'housing.', 'a career.', 'care that lasts.', 'a community.'],
+  // Days the office is closed. Rules, not dates (see src/lib/schedule.ts):
+  // a closure inside the next two weeks shows as a site-wide alert.
+  // `observed` moves a fixed-date holiday that lands on a weekend to the
+  // Friday before or the Monday after, the way federal holidays work.
+  closures: ([
+    { id: 'new-year', name: "New Year's Day", schedule: { kind: 'annual', month: 1, day: 1 }, observed: true },
+    { id: 'mlk', name: 'Martin Luther King Jr. Day', schedule: { kind: 'monthly', nth: 3, weekday: 1, interval: 12, anchorMonth: 0 } },
+    { id: 'presidents', name: "Presidents' Day", schedule: { kind: 'monthly', nth: 3, weekday: 1, interval: 12, anchorMonth: 1 } },
+    { id: 'memorial', name: 'Memorial Day', schedule: { kind: 'monthly', nth: -1, weekday: 1, interval: 12, anchorMonth: 4 } },
+    { id: 'juneteenth', name: 'Juneteenth', schedule: { kind: 'annual', month: 6, day: 19 }, observed: true },
+    { id: 'independence', name: 'Independence Day', schedule: { kind: 'annual', month: 7, day: 4 }, observed: true },
+    { id: 'labor', name: 'Labor Day', schedule: { kind: 'monthly', nth: 1, weekday: 1, interval: 12, anchorMonth: 8 } },
+    { id: 'veterans', name: 'Veterans Day', schedule: { kind: 'annual', month: 11, day: 11 }, observed: true },
+    { id: 'thanksgiving', name: 'Thanksgiving', schedule: { kind: 'monthly', nth: 4, weekday: 4, interval: 12, anchorMonth: 10 } },
+    { id: 'christmas', name: 'Christmas Day', schedule: { kind: 'annual', month: 12, day: 25 }, observed: true },
+  ] as SiteClosure[]),
 
   // ── Four service pillars ──────────────────────────────
   services: [
@@ -142,9 +208,9 @@ export const siteConfig = {
       title: 'Benefits and Claims Help',
       short: 'Free, accredited help filing and appealing VA claims.',
       description:
-        'Our accredited service officers help you understand what you have earned and file it correctly the first time, from disability compensation to pension, education, and survivor benefits.',
+        'Our accredited service officers help you find out which VA benefits you can get and file your claim correctly the first time. That includes disability pay, pension, education, and survivor benefits.',
       detail:
-        'Filing a VA claim can feel like a maze. Our team walks with you through every form, deadline, and appeal so nothing is left on the table.',
+        'VA claims have a lot of forms and deadlines. We go through each one with you, so you get everything you have earned.',
       offerings: [
         'VA disability compensation claims and increases',
         'Appeals and Higher-Level Reviews',
@@ -183,9 +249,9 @@ export const siteConfig = {
       title: 'Housing and Homelessness',
       short: 'Rapid rehousing, rental help, and homeless outreach.',
       description:
-        'No veteran should sleep outside. We provide emergency placement, rapid rehousing, rental and deposit assistance, and case management to help you stay housed for good.',
+        'If you are about to lose your home or have nowhere to sleep tonight, call us. We find emergency beds, help with rent and deposits, and stay with you until you have a stable place to live.',
       detail:
-        'Whether you are facing eviction or already unsheltered, our housing navigators move fast and stay with you until you are stable.',
+        'Facing eviction or already living outside? Our housing navigators act fast and keep working with you until you are settled.',
       offerings: [
         'Emergency and transitional housing placement',
         'Rapid rehousing and move-in assistance',
@@ -224,9 +290,9 @@ export const siteConfig = {
       title: 'Employment and Training',
       short: 'Career coaching, skills training, and hiring events.',
       description:
-        'Your service built skills employers need. We help you translate them into a civilian career through coaching, credentials, and direct connections to veteran-ready employers.',
+        'Employers need the skills you learned in the military. We help you put them on a resume, get training and certificates, and meet employers who want to hire veterans.',
       detail:
-        'From resume to offer letter, our career team and employer partners help you land work that fits, not just any job.',
+        'From your first resume to your job offer, our career team helps you find work that fits you, not just any job.',
       offerings: [
         'One-on-one career coaching and resume building',
         'Interview preparation and mock interviews',
@@ -265,9 +331,9 @@ export const siteConfig = {
       title: 'Mental Health and Wellness',
       short: 'Counseling, peer support, and crisis connection.',
       description:
-        'Healing is strength. We offer confidential counseling, peer support groups led by fellow veterans, and warm connections to crisis care whenever you need it.',
+        'Asking for help takes strength. We offer private counseling, support groups led by other veterans, and a direct line to crisis care when you need it.',
       detail:
-        'You do not have to carry it alone. Our licensed clinicians and veteran peer specialists meet you where you are.',
+        'You do not have to carry it alone. Our licensed counselors and veteran peer specialists will meet you where you are.',
       offerings: [
         'Confidential individual and family counseling',
         'PTSD, TBI, and moral injury support',
@@ -325,12 +391,12 @@ export const siteConfig = {
     {
       step: '03',
       title: 'Get connected',
-      description: 'We coordinate benefits, housing, career, and care services under one roof, no wrong door.',
+      description: 'We connect you with benefits, housing, jobs, and care, all in one place.',
     },
     {
       step: '04',
       title: 'Move forward',
-      description: 'We stay with you through follow-up and check-ins until you are stable and thriving.',
+      description: 'We check in with you and keep helping until things are stable.',
     },
   ],
 
@@ -903,30 +969,35 @@ export const siteConfig = {
     {
       name: 'New Client Intake Form',
       description: 'Start here for any service: benefits, housing, employment, or mental health support.',
+      slug: 'new-client-intake',
       fileUrl: '/documents/forms/new-client-intake-form.pdf',
       fileType: 'PDF',
     },
     {
       name: 'Release of Information Authorization',
       description: 'Authorizes our team to request or share records on your behalf with the VA or other providers.',
+      slug: 'release-of-information',
       fileUrl: '/documents/forms/release-of-information-form.pdf',
       fileType: 'PDF',
     },
     {
       name: 'Volunteer Application',
       description: 'Apply to mentor a veteran, staff an event, or support our programs as a volunteer.',
+      slug: 'volunteer-application',
       fileUrl: '/documents/forms/volunteer-application-form.pdf',
       fileType: 'PDF',
     },
     {
       name: 'Donation Pledge Form',
       description: 'Make a one-time or recurring pledge to support free veteran services.',
+      slug: 'donation-pledge',
       fileUrl: '/documents/forms/donation-pledge-form.pdf',
       fileType: 'PDF',
     },
     {
       name: 'Landlord and Employer Partnership Interest Form',
       description: 'For landlords and employers who want to open doors for veterans in housing or hiring.',
+      slug: 'partnership-interest',
       fileUrl: '/documents/forms/partnership-interest-form.pdf',
       fileType: 'PDF',
     },

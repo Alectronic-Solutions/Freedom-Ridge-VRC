@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import Prose from '@/components/sections/Prose';
+import OnThisPage from '@/components/ui/OnThisPage';
 import { getSiteConfig, type Locale } from '@/lib/i18n';
 
 type Params = { locale: string };
@@ -16,7 +17,6 @@ const copy = {
     heroIntro: 'Your story is yours. This policy explains what we collect, why, and how we protect it.',
     home: 'Home',
     privacy: 'Privacy',
-    lastUpdated: 'Last updated: July 2026.',
     demoNote: ' This is a demonstration website. The policy below illustrates the kind of privacy commitment a real veterans resource center would publish.',
     collectHeading: 'Information we collect',
     collectBody:
@@ -30,9 +30,9 @@ const copy = {
     confidentialityHeading: 'Confidentiality',
     confidentialityBody:
       'Information you share with our benefits, housing, employment, and counseling teams is kept confidential and shared only as needed to deliver services, with your consent, or as required by law.',
-    cookiesHeading: 'Cookies and analytics',
+    cookiesHeading: 'Cookies, analytics, and tracking',
     cookiesBody:
-      'This site uses minimal storage in your browser to remember your theme and language preferences and whether you have dismissed the crisis line banner. It does not use tracking cookies to build a profile of you.',
+      'This site sets no cookies and uses no analytics or third-party trackers. It stores one setting in your browser, your light or dark theme choice, and nothing else. The map on our contact page is loaded from OpenStreetMap, which receives your IP address when the map loads, as any website you visit would.',
     choicesHeading: 'Your choices',
     choicesBody:
       'You may request access to, correction of, or deletion of the personal information you have shared with us at any time by contacting us using the details below.',
@@ -50,7 +50,6 @@ const copy = {
     heroIntro: 'Su historia le pertenece. Esta política explica qué recopilamos, por qué, y cómo lo protegemos.',
     home: 'Inicio',
     privacy: 'Privacidad',
-    lastUpdated: 'Última actualización: julio de 2026.',
     demoNote: ' Este es un sitio web de demostración. La política a continuación ilustra el tipo de compromiso de privacidad que un centro de recursos para veteranos real publicaría.',
     collectHeading: 'Información que recopilamos',
     collectBody:
@@ -66,7 +65,7 @@ const copy = {
       'La información que comparte con nuestros equipos de beneficios, vivienda, empleo y consejería se mantiene confidencial y se comparte solo según sea necesario para brindar los servicios, con su consentimiento, o según lo exija la ley.',
     cookiesHeading: 'Cookies y análisis',
     cookiesBody:
-      'Este sitio utiliza almacenamiento mínimo en su navegador para recordar sus preferencias de tema e idioma y si ha cerrado el aviso de la línea de crisis. No utiliza cookies de rastreo para crear un perfil de usted.',
+      'Este sitio no usa cookies, ni análisis, ni rastreadores de terceros. Guarda una sola preferencia en su navegador, el tema claro u oscuro que eligió, y nada más. El mapa de nuestra página de contacto se carga desde OpenStreetMap, que recibe su dirección IP cuando el mapa se carga, como lo haría cualquier sitio web que visite.',
     choicesHeading: 'Sus opciones',
     choicesBody:
       'Puede solicitar acceso, corrección o eliminación de la información personal que ha compartido con nosotros en cualquier momento, contactándonos con los datos a continuación.',
@@ -93,8 +92,9 @@ export default async function PrivacyPage({ params }: { params: Promise<Params> 
   const t = copy[locale];
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/privacy/page.tsx" usesConfig={false}>
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -102,28 +102,39 @@ export default async function PrivacyPage({ params }: { params: Promise<Params> 
         image="/images/legal-hero-flag.webp"
       />
       <Prose>
-        <p><strong>{t.lastUpdated}</strong>{t.demoNote}</p>
+        <p>{t.demoNote.trim()}</p>
+        <OnThisPage
+          locale={locale}
+          items={[
+            { id: 'collect', label: t.collectHeading },
+            { id: 'use', label: t.useHeading },
+            { id: 'confidentiality', label: t.confidentialityHeading },
+            { id: 'cookies', label: t.cookiesHeading },
+            { id: 'choices', label: t.choicesHeading },
+            { id: 'contact', label: t.contactHeading },
+          ]}
+        />
 
-        <h2>{t.collectHeading}</h2>
+        <h2 id="collect">{t.collectHeading}</h2>
         <p>{t.collectBody}</p>
 
-        <h2>{t.useHeading}</h2>
+        <h2 id="use">{t.useHeading}</h2>
         <ul>
           {t.uses.map((u) => (
             <li key={u}>{u}</li>
           ))}
         </ul>
 
-        <h2>{t.confidentialityHeading}</h2>
+        <h2 id="confidentiality">{t.confidentialityHeading}</h2>
         <p>{t.confidentialityBody}</p>
 
-        <h2>{t.cookiesHeading}</h2>
+        <h2 id="cookies">{t.cookiesHeading}</h2>
         <p>{t.cookiesBody}</p>
 
-        <h2>{t.choicesHeading}</h2>
+        <h2 id="choices">{t.choicesHeading}</h2>
         <p>{t.choicesBody}</p>
 
-        <h2>{t.contactHeading}</h2>
+        <h2 id="contact">{t.contactHeading}</h2>
         <ul>
           <li>{t.phone} <a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a></li>
           <li>{t.email} <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>

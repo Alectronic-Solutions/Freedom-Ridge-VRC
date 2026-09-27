@@ -5,8 +5,7 @@ import PageHero from '@/components/sections/PageHero';
 import { CTASection } from '@/components/sections/Sections';
 import { Icon } from '@/components/ui/iconMap';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
-import { asset } from '@/lib/asset';
-import { ArrowRight, FileDown, ShieldCheck } from 'lucide-react';
+import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
 
 type Params = { locale: string };
 
@@ -34,7 +33,7 @@ const copy = {
     demoLabel: 'Demo site',
     demoBody:
       'This is a demonstration site with no payment processing. On a live site the button below would open a secure donation form. For now, the pledge form and our team are the way to start.',
-    pledge: 'Download the pledge form',
+    pledge: 'Get the pledge form',
     contact: 'Talk to our team',
     accountabilityHeading: 'Where the money actually goes',
     accountabilityBody:
@@ -66,7 +65,7 @@ const copy = {
     demoLabel: 'Sitio de demostración',
     demoBody:
       'Este es un sitio de demostración sin procesamiento de pagos. En un sitio real, el botón de abajo abriría un formulario seguro de donación. Por ahora, el formulario de compromiso y nuestro equipo son la manera de comenzar.',
-    pledge: 'Descargar el formulario de compromiso',
+    pledge: 'Obtener el formulario de compromiso',
     contact: 'Hable con nuestro equipo',
     accountabilityHeading: 'A dónde va el dinero en realidad',
     accountabilityBody:
@@ -94,8 +93,9 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
   const pledgeForm = siteConfig.forms.find((f) => f.fileUrl.includes('donation-pledge'));
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/donate/page.tsx">
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -164,20 +164,15 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
             <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 20 }}>{t.demoBody}</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
               {pledgeForm && (
-                <a
-                  href={asset(pledgeForm.fileUrl)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  <FileDown size={17} aria-hidden="true" /> {t.pledge}
-                </a>
+                <Link href={localizedHref(locale, `/forms/${pledgeForm.slug}/`)} className="btn-primary">
+                  <FileText size={17} aria-hidden="true" /> {t.pledge}
+                </Link>
               )}
               <Link href={localizedHref(locale, '/contact/')} className="btn-secondary">
                 {t.contact} <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--text-faint)', marginTop: 18, marginBottom: 0 }}>
+            <p style={{ fontSize: 14, color: 'var(--text-faint)', marginTop: 18, marginBottom: 0 }}>
               {t.taxNote(siteConfig.name, siteConfig.ein)}
             </p>
           </div>

@@ -1,9 +1,9 @@
 %PDF-1.4
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<< /Type /Catalog /Pages 2 0 R /Lang (en-US) /ViewerPreferences << /DisplayDocTitle true >> >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
@@ -12,10 +12,13 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 5 0 obj
-<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /MediaBox [0 0 612 792] /Contents 6 0 R >>
+<< /Title (Release of Information Authorization) /Author (Freedom Ridge Veterans Resource Center) /Subject (Fictional demo document) >>
 endobj
 6 0 obj
-<< /Length 3260 >>
+<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /MediaBox [0 0 612 792] /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3275 >>
 stream
 0.078 0.114 0.216 rg 0 782 612 10 re f
 
@@ -76,7 +79,7 @@ BT /F2 8 Tf 56 420 Td (PROVIDER OR AGENCY NAME \(ADDITIONAL\)) Tj ET
 0.75 w 0.75 0.75 0.75 RG 56 412 m 297 412 l S
 
 0.55 0.55 0.55 rg
-BT /F2 8 Tf 315 420 Td (TYPE OF RECORDS REQUESTED) Tj ET
+BT /F2 8 Tf 315 420 Td (TYPE OF RECORDS REQUESTED \(ADDITIONAL\)) Tj ET
 0.75 w 0.75 0.75 0.75 RG 315 412 m 556 412 l S
 0.933 0.925 0.898 rg 56 362 500 20 re f
 
@@ -119,16 +122,17 @@ BT /F2 8 Tf 496 34 Td (Page 1 of 1) Tj ET
 endstream
 endobj
 xref
-0 7
+0 8
 0000000000 65535 f 
 0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000190 00000 n 
-0000000260 00000 n 
-0000000396 00000 n 
+0000000119 00000 n 
+0000000176 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000472 00000 n 
+0000000608 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<< /Size 8 /Root 1 0 R /Info 5 0 R >>
 startxref
-3708
+3935
 %%EOF

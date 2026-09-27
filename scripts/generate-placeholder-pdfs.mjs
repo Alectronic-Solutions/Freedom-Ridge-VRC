@@ -3,7 +3,11 @@
 // Each PDF is hand-built (no dependency) with a letterhead, ruled sections,
 // and either narrative body text (notices/minutes) or fillable field rows
 // (forms), using only core PDF primitives (text + vector lines/rects).
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+
+// Form fields live in one place so the PDFs and the HTML versions of each form
+// (src/app/[locale]/forms/[slug]/) can never disagree about what a form asks.
+const FORM_DEFS = JSON.parse(readFileSync(new URL('../src/lib/formDefinitions.json', import.meta.url), 'utf8'));
 
 const PAGE_W = 612;
 const PAGE_H = 792;
@@ -145,6 +149,7 @@ function drawSectionHeading(p, y, num, title) {
 // ---- form builder: renders a fillable-style form with field rows ----
 function buildFormPage({ title, subtitle, sections, footNote }) {
   const p = makePage();
+  p.title = title;
   let y = drawLetterhead(p, { title, subtitle });
   y -= 6;
 
@@ -198,6 +203,7 @@ function buildFormPage({ title, subtitle, sections, footNote }) {
 // ---- narrative builder: for notices, agendas, minutes ----
 function buildNoticePage({ title, subtitle, paragraphs, footNote }) {
   const p = makePage();
+  p.title = title;
   let y = drawLetterhead(p, { title, subtitle });
   y -= 8;
   drawParagraphs(p, y, paragraphs);
@@ -207,6 +213,7 @@ function buildNoticePage({ title, subtitle, paragraphs, footNote }) {
 
 function buildAgendaPage({ title, subtitle, meta, items, footNote }) {
   const p = makePage();
+  p.title = title;
   let y = drawLetterhead(p, { title, subtitle });
   y -= 4;
 
@@ -246,6 +253,7 @@ function assemblePdf(pages) {
   const pagesId = nextId++;
   const fontBoldId = nextId++;
   const fontRegId = nextId++;
+  const infoId = nextId++;
 
   const pageContentIds = [];
   const pageIds = [];
@@ -254,7 +262,18 @@ function assemblePdf(pages) {
     pageContentIds.push(nextId++);
   }
 
-  objects.push({ id: catalogId, body: `<< /Type /Catalog /Pages ${pagesId} 0 R >>` });
+  // /Lang and a /Title shown in the window bar (DisplayDocTitle) are the two
+  // PDF accessibility checks this hand-built file can honestly pass. It has no
+  // tag tree, so it does NOT claim /MarkInfo << /Marked true >>; the HTML
+  // version of each form is the accessible alternative.
+  objects.push({
+    id: catalogId,
+    body: `<< /Type /Catalog /Pages ${pagesId} 0 R /Lang (en-US) /ViewerPreferences << /DisplayDocTitle true >> >>`,
+  });
+  objects.push({
+    id: infoId,
+    body: `<< /Title (${esc(pages[0].title || '')}) /Author (${esc(ORG.name)}) /Subject (Fictional demo document) >>`,
+  });
   objects.push({
     id: pagesId,
     body: `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`,
@@ -286,7 +305,7 @@ function assemblePdf(pages) {
   for (let id = 1; id < count; id++) {
     pdf += `${String(offsets[id] || 0).padStart(10, '0')} 00000 n \n`;
   }
-  pdf += `trailer\n<< /Size ${count} /Root ${catalogId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+  pdf += `trailer\n<< /Size ${count} /Root ${catalogId} 0 R /Info ${infoId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
   return pdf;
 }
 
@@ -426,236 +445,30 @@ writePdf('public/documents/notices/2026-11-board-meeting-agenda.pdf', [
 ]);
 
 // --- Forms ---
-writePdf('public/documents/forms/new-client-intake-form.pdf', [
-  buildFormPage({
-    title: 'New Client Intake Form',
-    subtitle: 'Please complete all sections. This form takes about ten minutes.',
-    sections: [
-      {
-        num: 1,
-        title: 'Contact Information',
-        fields: [
-          { cols: ['First Name', 'Last Name'] },
-          { cols: ['Street Address', 'Apt / Unit'] },
-          { cols: ['City', 'State', 'ZIP Code'] },
-          { cols: ['Phone Number', 'Email Address'] },
-          { cols: ['Preferred Contact Method', 'Best Time to Reach You'] },
-        ],
-      },
-      {
-        num: 2,
-        title: 'Military Service Information',
-        fields: [
-          { cols: ['Branch of Service', 'Dates of Service (From - To)'] },
-          { cols: ['Discharge Status', 'DD-214 on File?'] },
-          {
-            type: 'checkrow',
-            label: 'Have you filed a VA claim before?',
-            options: ['Yes', 'No', 'Not sure'],
-          },
-        ],
-      },
-      {
-        num: 3,
-        title: 'Household Information',
-        fields: [
-          { cols: ['Number in Household', 'Dependents (Ages)'] },
-          { cols: ['Current Housing Status', 'Monthly Household Income'] },
-        ],
-      },
-      {
-        num: 4,
-        title: 'Services Requested',
-        fields: [
-          {
-            type: 'checkrow',
-            label: 'Select all that apply',
-            options: ['Benefits & Claims', 'Housing', 'Employment', 'Mental Health'],
-          },
-          { label: 'Briefly describe your current needs' },
-          { label: '' },
-        ],
-      },
-    ],
-    footNote: 'Submit completed forms in person, by mail, or by email. See our Contact page for details.',
-  }),
-]);
+// Row shapes from formDefinitions.json, mapped onto the drawing primitives:
+// several fields in a row become columns, a choice becomes a checkbox row, and
+// a "line" is an extra blank writing line under a long answer.
+function toPdfSections(sections) {
+  return sections.map((section, i) => ({
+    num: i + 1,
+    title: section.title,
+    fields: section.rows.map((row) => {
+      if (row.length > 1) return { cols: row.map((f) => f.label) };
+      const [f] = row;
+      if (f.type === 'choice') return { type: 'checkrow', label: f.label, options: f.options };
+      if (f.type === 'line') return { label: '' };
+      return { label: f.label };
+    }),
+  }));
+}
 
-writePdf('public/documents/forms/release-of-information-form.pdf', [
-  buildFormPage({
-    title: 'Release of Information Authorization',
-    subtitle: 'Authorizes Freedom Ridge VRC to request or share records on your behalf',
-    sections: [
-      {
-        num: 1,
-        title: 'Veteran Information',
-        fields: [
-          { cols: ['Full Name', 'Date of Birth'] },
-          { cols: ['Social Security Number (last 4 digits)', 'VA File Number, if known'] },
-        ],
-      },
-      {
-        num: 2,
-        title: 'Authorization',
-        fields: [
-          {
-            label:
-              'I authorize Freedom Ridge Veterans Resource Center to request, receive, and release my records to and from the U.S. Department of Veterans Affairs and other providers listed below, for the purpose of coordinating my care and benefits.',
-          },
-          { cols: ['Provider or Agency Name', 'Type of Records Requested'] },
-          { cols: ['Provider or Agency Name (Additional)', 'Type of Records Requested'] },
-        ],
-      },
-      {
-        num: 3,
-        title: 'Duration and Revocation',
-        fields: [
-          {
-            type: 'checkrow',
-            label: 'This authorization remains in effect for',
-            options: ['One year', 'Duration of services', 'Other, see below'],
-          },
-          { label: 'If Other, specify duration' },
-        ],
-      },
-    ],
-    footNote: 'You may revoke this authorization in writing at any time by contacting our office.',
-  }),
-]);
-
-writePdf('public/documents/forms/volunteer-application-form.pdf', [
-  buildFormPage({
-    title: 'Volunteer Application',
-    subtitle: 'Thank you for your interest in supporting veterans in our community',
-    sections: [
-      {
-        num: 1,
-        title: 'Applicant Information',
-        fields: [
-          { cols: ['First Name', 'Last Name'] },
-          { cols: ['Phone Number', 'Email Address'] },
-          { cols: ['City', 'State', 'ZIP Code'] },
-        ],
-      },
-      {
-        num: 2,
-        title: 'Availability',
-        fields: [
-          {
-            type: 'checkrow',
-            label: 'Days available',
-            options: ['Weekdays', 'Weekends', 'Evenings'],
-          },
-          { cols: ['Hours per Month Available', 'Preferred Start Date'] },
-        ],
-      },
-      {
-        num: 3,
-        title: 'Areas of Interest',
-        fields: [
-          {
-            type: 'checkrow',
-            label: 'Select all that apply',
-            options: ['Mentoring', 'Event Support', 'Administrative', 'Fundraising'],
-          },
-        ],
-      },
-      {
-        num: 4,
-        title: 'Experience and References',
-        fields: [
-          { label: 'Relevant experience (military service, mentoring, nonprofit work, etc.)' },
-          { cols: ['Reference Name', 'Reference Phone Number'] },
-        ],
-      },
-    ],
-    footNote: 'A brief background check is required for roles involving direct client contact.',
-  }),
-]);
-
-writePdf('public/documents/forms/donation-pledge-form.pdf', [
-  buildFormPage({
-    title: 'Donation Pledge Form',
-    subtitle: 'Support free services for veterans and military families',
-    sections: [
-      {
-        num: 1,
-        title: 'Donor Information',
-        fields: [
-          { cols: ['First Name', 'Last Name'] },
-          { cols: ['Street Address', 'City, State, ZIP'] },
-          { cols: ['Phone Number', 'Email Address'] },
-        ],
-      },
-      {
-        num: 2,
-        title: 'Pledge Details',
-        fields: [
-          {
-            type: 'checkrow',
-            label: 'Pledge type',
-            options: ['One-time gift', 'Monthly', 'Quarterly', 'Annual'],
-          },
-          { cols: ['Pledge Amount', 'Start Date'] },
-          {
-            type: 'checkrow',
-            label: 'Payment method',
-            options: ['Check', 'Credit / Debit Card', 'Bank Transfer'],
-          },
-        ],
-      },
-      {
-        num: 3,
-        title: 'Recognition Preferences',
-        fields: [
-          {
-            type: 'checkrow',
-            label: 'Acknowledgment',
-            options: ['List my name publicly', 'Keep my gift anonymous'],
-          },
-        ],
-      },
-    ],
-    footNote: `${ORG.name} is a fictional 501(c)(3) nonprofit created for demonstration purposes. ${ORG.ein}.`,
-  }),
-]);
-
-writePdf('public/documents/forms/partnership-interest-form.pdf', [
-  buildFormPage({
-    title: 'Landlord and Employer Partnership Interest Form',
-    subtitle: 'Open doors for veterans in housing or hiring',
-    sections: [
-      {
-        num: 1,
-        title: 'Organization Information',
-        fields: [
-          { cols: ['Organization Name', 'Contact Name'] },
-          { cols: ['Phone Number', 'Email Address'] },
-          { cols: ['Street Address', 'City, State, ZIP'] },
-        ],
-      },
-      {
-        num: 2,
-        title: 'Opportunity Type',
-        fields: [
-          {
-            type: 'checkrow',
-            label: 'We are interested in',
-            options: ['Housing / Rental Units', 'Employment / Hiring', 'Both'],
-          },
-          { cols: ['Number of Units or Openings', 'Estimated Availability Date'] },
-        ],
-      },
-      {
-        num: 3,
-        title: 'Additional Details',
-        fields: [
-          { label: 'Describe the opportunity, requirements, or accommodations offered to veterans' },
-          { label: '' },
-          { cols: ['Point of Contact for Follow-Up', 'Best Time to Contact'] },
-        ],
-      },
-    ],
-    footNote: 'A Freedom Ridge VRC partnerships coordinator will follow up within five business days.',
-  }),
-]);
+for (const [slug, { en }] of Object.entries(FORM_DEFS)) {
+  writePdf(`public/documents/forms/${slug}-form.pdf`, [
+    buildFormPage({
+      title: en.title,
+      subtitle: en.subtitle,
+      sections: toPdfSections(en.sections),
+      footNote: en.footNote,
+    }),
+  ]);
+}

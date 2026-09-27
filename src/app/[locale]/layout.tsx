@@ -4,7 +4,6 @@ import { jsonLd } from '@/lib/jsonLd';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import SkipToContent from '@/components/layout/SkipToContent';
-import CrisisLineBanner from '@/components/layout/CrisisLineBanner';
 import BackToTop from '@/components/ui/BackToTop';
 
 type Params = { locale: string };
@@ -137,8 +136,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <LocaleProvider locale={locale}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(orgJsonLd) }} />
       <ThemeProvider>
-        <SkipToContent />
-        <CrisisLineBanner />
+        <SkipToContent locale={locale} />
         {children}
         <BackToTop />
       </ThemeProvider>

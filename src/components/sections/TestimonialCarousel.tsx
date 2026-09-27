@@ -99,7 +99,9 @@ export function TestimonialCarousel({ locale }: { locale: Locale }) {
     >
       <div className="tc-stack" aria-live={announce ? 'polite' : 'off'}>
         {testimonials.map((item, i) => (
-          <figure
+          /* role="group" is not allowed on <figure>, so the slide role lives on
+             a wrapper and the figure inside stays a plain figure. */
+          <div
             key={item.name}
             className="card tc-slide"
             role="group"
@@ -108,6 +110,7 @@ export function TestimonialCarousel({ locale }: { locale: Locale }) {
             aria-hidden={i !== index}
             data-active={i === index ? 'true' : 'false'}
           >
+            <figure style={{ margin: 0 }}>
             <div style={{ marginBottom: 14 }}>
               <BranchBadge branch={item.branch} label={branchLabels[locale][item.branch]} />
             </div>
@@ -127,9 +130,10 @@ export function TestimonialCarousel({ locale }: { locale: Locale }) {
               {/* No "·" separator: the caption wraps on a phone and a leading
                   middot strands at the start of the next line. */}
               <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>{item.name}</span>
-              <span style={{ fontSize: 13, color: 'var(--text-faint)' }}>{item.role}</span>
+              <span style={{ fontSize: 14, color: 'var(--text-faint)' }}>{item.role}</span>
             </figcaption>
-          </figure>
+            </figure>
+          </div>
         ))}
       </div>
 
@@ -156,7 +160,6 @@ export function TestimonialCarousel({ locale }: { locale: Locale }) {
           <button
             type="button"
             onClick={() => setManuallyPaused((v) => !v)}
-            aria-pressed={manuallyPaused}
             aria-label={manuallyPaused ? t.resume : t.pause}
             className="theme-toggle tc-play"
           >

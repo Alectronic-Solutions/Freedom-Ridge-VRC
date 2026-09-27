@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { getSiteConfig, type Locale } from '@/lib/i18n';
+import Alert from '@/components/ui/Alert';
 import { CheckCircle2, Send } from 'lucide-react';
 
 type Errors = { name?: string; email?: string; message?: string };
@@ -13,10 +14,11 @@ const dict = {
     emailRequired: 'Please enter an email so we can reach you.',
     emailInvalid: 'Please enter a valid email address.',
     messageRequired: 'Please tell us briefly how we can help.',
-    demoTitle: 'This is a demo form',
-    demoBody1a: 'This site is a demonstration, so your message was',
+    demoTag: 'Demo site',
+    demoTitle: 'Thank you for reaching out',
+    demoBody1a: 'This is a demo site, so your message was',
     demoBody1b: 'not',
-    demoBody1c: 'sent and nothing was stored. To reach a real person, call',
+    demoBody1c: 'sent and nothing was saved. To talk to someone, call',
     demoBody1d: 'or email',
     demoBody2a: 'In a crisis, the',
     demoBody2b: 'is real and staffed 24/7: dial',
@@ -31,6 +33,11 @@ const dict = {
     messageLabel: 'How can we help? (required)',
     messageHint: 'A sentence or two is plenty. We will follow up with the details.',
     send: 'Send message',
+    summary: (n: number) => (n === 1 ? 'There is 1 problem with this form' : `There are ${n} problems with this form`),
+    summaryIntro: 'Fix the following, then send the form again:',
+    errorPrefix: 'Error:',
+    contactMethod: 'How should we contact you?',
+    methods: ['Phone call', 'Email', 'Either is fine'],
   },
   es: {
     topics: ['Beneficios y reclamos', 'Vivienda', 'Empleo', 'Salud mental', 'Ser voluntario o donar', 'Otro asunto'],
@@ -38,10 +45,11 @@ const dict = {
     emailRequired: 'Por favor ingrese un correo electrónico para poder contactarlo.',
     emailInvalid: 'Por favor ingrese una dirección de correo electrónico válida.',
     messageRequired: 'Por favor cuéntenos brevemente cómo podemos ayudarle.',
-    demoTitle: 'Este es un formulario de demostración',
-    demoBody1a: 'Este sitio es una demostración, por lo que su mensaje',
+    demoTag: 'Sitio de demostración',
+    demoTitle: 'Gracias por comunicarse con nosotros',
+    demoBody1a: 'Este es un sitio de demostración, así que su mensaje',
     demoBody1b: 'no',
-    demoBody1c: 'fue enviado y no se almacenó nada. Para contactar a una persona real, llame al',
+    demoBody1c: 'se envió y no se guardó nada. Para hablar con alguien, llame al',
     demoBody1d: 'o escriba a',
     demoBody2a: 'En caso de crisis, la',
     demoBody2b: 'es real y está disponible las 24 horas: marque',
@@ -56,6 +64,11 @@ const dict = {
     messageLabel: '¿Cómo podemos ayudarle? (obligatorio)',
     messageHint: 'Una o dos frases son suficientes. Le daremos seguimiento con los detalles.',
     send: 'Enviar mensaje',
+    summary: (n: number) => (n === 1 ? 'Hay 1 problema con este formulario' : `Hay ${n} problemas con este formulario`),
+    summaryIntro: 'Corrija lo siguiente y envíe el formulario de nuevo:',
+    errorPrefix: 'Error:',
+    contactMethod: '¿Cómo prefiere que lo contactemos?',
+    methods: ['Por teléfono', 'Por correo electrónico', 'Cualquiera de los dos'],
   },
 } as const;
 
@@ -65,6 +78,21 @@ export default function ContactForm({ locale }: { locale: Locale }) {
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
   const { crisisLine } = siteConfig;
+  const successRef = useRef<HTMLDivElement>(null);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  // Bumped on every failed submit so the summary takes focus even when the
+  // same set of errors comes back twice.
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    if (attempt > 0) summaryRef.current?.focus();
+  }, [attempt]);
+
+  // The form unmounts on success, which would drop keyboard focus to <body>.
+  // Land it on the thank-you card instead so it gets read out.
+  useEffect(() => {
+    if (submitted) successRef.current?.focus();
+  }, [submitted]);
 
   function validate(form: HTMLFormElement): Errors {
     const next: Errors = {};
@@ -84,9 +112,9 @@ export default function ContactForm({ locale }: { locale: Locale }) {
     const found = validate(form);
     setErrors(found);
     if (Object.keys(found).length > 0) {
-      // Move focus to the first field with an error for keyboard/screen-reader users.
-      const firstKey = Object.keys(found)[0];
-      (form.elements.namedItem(firstKey) as HTMLElement | null)?.focus();
+      // USWDS / VA pattern: focus moves to an error summary at the top of the
+      // form, which says how many problems there are and links to each field.
+      setAttempt((n) => n + 1);
       return;
     }
     // DEMO: this is a static export with no backend, so nothing is transmitted
@@ -98,8 +126,15 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
   if (submitted) {
     return (
-      <div className="card" role="status" style={{ padding: 'clamp(22px, 5vw, 32px) clamp(20px, 5vw, 28px)', textAlign: 'center' }}>
+      <div
+        ref={successRef}
+        tabIndex={-1}
+        className="card"
+        role="status"
+        style={{ padding: 'clamp(22px, 5vw, 32px) clamp(20px, 5vw, 28px)', textAlign: 'center' }}
+      >
         <CheckCircle2 size={40} aria-hidden="true" style={{ color: 'var(--accent-500)', marginBottom: 12 }} />
+        <p className="section-label">{t.demoTag}</p>
         <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{t.demoTitle}</h3>
         <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '0 0 12px' }}>
           {t.demoBody1a} <strong>{t.demoBody1b}</strong> {t.demoBody1c}{' '}
@@ -116,10 +151,38 @@ export default function ContactForm({ locale }: { locale: Locale }) {
     );
   }
 
+  const errorList = (Object.keys(errors) as (keyof Errors)[]).filter((k) => errors[k]);
+  const fieldLabel: Record<keyof Errors, string> = { name: t.nameLabel, email: t.emailLabel, message: t.messageLabel };
+
   return (
     <form onSubmit={onSubmit} noValidate aria-describedby="form-intro">
+      {errorList.length > 0 && (
+        <div ref={summaryRef} tabIndex={-1} className="error-summary">
+          <Alert variant="error" heading={t.summary(errorList.length)} headingLevel={3}>
+            <p>{t.summaryIntro}</p>
+            <ul>
+              {errorList.map((k) => (
+                <li key={k}>
+                  <a
+                    href={`#${k}`}
+                    onClick={(e) => {
+                      // Jumping to an id scrolls but does not reliably focus
+                      // the field, so do it by hand.
+                      e.preventDefault();
+                      document.getElementById(k)?.focus();
+                    }}
+                  >
+                    {fieldLabel[k]}: {errors[k]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Alert>
+        </div>
+      )}
+
       {/* Said before someone types out a housing-crisis message, not after. */}
-      <p id="form-intro" style={{ fontSize: 14, color: 'var(--text-faint)', marginBottom: 20 }}>
+      <p id="form-intro" style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 20 }}>
         {t.intro1} <strong>{t.intro2}</strong> {t.intro3}{' '}
         <a href={`tel:${siteConfig.phoneHref}`} className="prose-link">{siteConfig.phone}</a>.
       </p>
@@ -132,7 +195,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
             aria-required="true" aria-invalid={!!errors.name}
             aria-describedby={errors.name ? 'name-error' : undefined}
           />
-          {errors.name && <p id="name-error" className="field-error">{errors.name}</p>}
+          {errors.name && <p id="name-error" className="field-error"><span className="sr-only">{t.errorPrefix} </span>{errors.name}</p>}
         </div>
 
         <div>
@@ -142,13 +205,23 @@ export default function ContactForm({ locale }: { locale: Locale }) {
             aria-required="true" aria-invalid={!!errors.email}
             aria-describedby={errors.email ? 'email-error' : undefined}
           />
-          {errors.email && <p id="email-error" className="field-error">{errors.email}</p>}
+          {errors.email && <p id="email-error" className="field-error"><span className="sr-only">{t.errorPrefix} </span>{errors.email}</p>}
         </div>
 
         <div>
           <label className="field-label" htmlFor="phone">{t.phoneLabel}</label>
           <input className="field" id="phone" name="phone" type="tel" autoComplete="tel" />
         </div>
+
+        <fieldset className="field-group">
+          <legend className="field-label">{t.contactMethod}</legend>
+          {t.methods.map((m, i) => (
+            <div key={m} className="field-choice">
+              <input type="radio" id={`method-${i}`} name="method" value={m} defaultChecked={i === 2} />
+              <label htmlFor={`method-${i}`}>{m}</label>
+            </div>
+          ))}
+        </fieldset>
 
         <div>
           <label className="field-label" htmlFor="topic">{t.topicLabel}</label>
@@ -167,7 +240,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
             aria-describedby={errors.message ? 'message-error message-hint' : 'message-hint'}
           />
           <p id="message-hint" className="field-hint">{t.messageHint}</p>
-          {errors.message && <p id="message-error" className="field-error">{errors.message}</p>}
+          {errors.message && <p id="message-error" className="field-error"><span className="sr-only">{t.errorPrefix} </span>{errors.message}</p>}
         </div>
 
         <button type="submit" className="btn-primary" style={{ justifySelf: 'start' }}>

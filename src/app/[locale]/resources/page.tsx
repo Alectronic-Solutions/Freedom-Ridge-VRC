@@ -69,9 +69,10 @@ export default async function ResourcesPage({ params }: { params: Promise<Params
   };
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/resources/page.tsx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }} />
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}

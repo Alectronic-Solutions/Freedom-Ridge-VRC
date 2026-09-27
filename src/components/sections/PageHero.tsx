@@ -3,9 +3,13 @@ import ParallaxPhoto from '@/components/sections/ParallaxPhoto';
 import { responsiveImage } from '@/lib/images';
 import { siteConfig } from '@/lib/siteConfig';
 import { jsonLd } from '@/lib/jsonLd';
+import type { Locale } from '@/lib/i18n';
+
+const breadcrumbLabel = { en: 'Breadcrumb', es: 'Ruta de navegación' } as const;
 
 /** Standard inner-page header. Renders the page's single <h1>. */
 export default function PageHero({
+  locale = 'en',
   label,
   title,
   intro,
@@ -13,6 +17,7 @@ export default function PageHero({
   image,
   imagePosition,
 }: {
+  locale?: Locale;
   label: string;
   title: string;
   intro?: string;
@@ -50,29 +55,38 @@ export default function PageHero({
       )}
       {image && (
         /* Above the fold on every inner page, so this is the LCP element:
-           eager + high priority rather than lazy. */
+           eager + high priority rather than lazy. factor 0: inner pages are
+           task pages and stay still, the way .gov hub pages do. Parallax is
+           kept for a few homepage bands only. */
         <ParallaxPhoto
           {...responsiveImage(image)}
           position={imagePosition}
           scrimOpacity={0.8}
-          factor={0.2}
+          factor={0}
           priority
         />
       )}
       <div className="page-header-content section-inner">
         {breadcrumb && (
-          <nav aria-label="Breadcrumb" style={{ marginBottom: 16 }}>
+          <nav aria-label={breadcrumbLabel[locale]} style={{ marginBottom: 16 }}>
             {/* The "/" is a ::after on the crumb rather than a sibling span, so a
                 wrapped breadcrumb can never strand a separator at the start of
-                the next line. */}
-            <ol className="breadcrumb" style={{ color: image ? 'rgba(244,239,227,0.78)' : 'var(--text-faint)' }}>
-              {breadcrumb.map((b) => (
-                <li key={b.href}>
-                  <Link href={b.href} style={{ color: image ? 'rgba(244,239,227,0.88)' : 'var(--text-muted)', textDecoration: 'none' }}>
+                the next line. The last crumb is the page itself: plain text
+                with aria-current, not a link back to where you already are. */}
+            <ol className="breadcrumb" style={{ color: image ? 'rgba(244,239,227,0.88)' : 'var(--text-muted)' }}>
+              {breadcrumb.map((b, i) =>
+                i === breadcrumb.length - 1 ? (
+                  <li key={b.href} aria-current="page">
                     {b.label}
-                  </Link>
-                </li>
-              ))}
+                  </li>
+                ) : (
+                  <li key={b.href}>
+                    <Link href={b.href} style={{ color: image ? 'rgba(244,239,227,0.92)' : 'var(--text-muted)' }}>
+                      {b.label}
+                    </Link>
+                  </li>
+                ),
+              )}
             </ol>
           </nav>
         )}

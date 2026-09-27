@@ -71,7 +71,7 @@ export default function ParallaxPhoto({
     const inner = parallaxRef.current;
     if (!outer || !inner) return;
 
-    if (!animate) {
+    if (!animate || factor === 0) {
       inner.style.transform = '';
       inner.style.willChange = '';
       return;

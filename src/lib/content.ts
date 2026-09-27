@@ -7,7 +7,7 @@
  * relative to the build machine.
  */
 import { BUILD_DATE } from './buildDate';
-import { nextDates, previousDates, quarterOf, yearOf } from './schedule';
+import { nextDates, previousDates, quarterOf, toISO, yearOf } from './schedule';
 import { getSiteConfig, type Locale } from './i18n';
 import type { SiteConfig } from './siteConfig';
 import { monthName } from './format';
@@ -70,6 +70,47 @@ export function resolvedNews(locale: Locale, limit?: number, now: Date = BUILD_D
 
 export function newsBySlug(locale: Locale, slug: string, now: Date = BUILD_DATE): ResolvedNews | undefined {
   return resolvedNews(locale, undefined, now).find((n) => n.slug === slug);
+}
+
+export type ResolvedClosure = { id: string; name: string; date: string };
+
+/** How far ahead a closure starts showing as a site-wide alert. */
+const CLOSURE_NOTICE_DAYS = 14;
+
+/**
+ * The next office closure inside the notice window, or null.
+ *
+ * `observed` holidays that land on a weekend move to the nearest weekday
+ * (Saturday to Friday, Sunday to Monday), the same way federal holidays are
+ * observed. The window is measured from BUILD_DATE; the alert also carries the
+ * date so a client-side check can hide it once the day has passed, since the
+ * weekly rebuild can leave it up for a few days after.
+ */
+export function upcomingClosure(locale: Locale, now: Date = BUILD_DATE): ResolvedClosure | null {
+  const { closures } = getSiteConfig(locale);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const limit = new Date(today);
+  limit.setDate(limit.getDate() + CLOSURE_NOTICE_DAYS);
+
+  const found = closures
+    .flatMap((c) => {
+      // Look a few days back too, so an observed Friday for a Saturday holiday
+      // is still found when the build runs on that Friday.
+      const from = new Date(today);
+      from.setDate(from.getDate() - 3);
+      return nextDates(c.schedule, from, 2).map((iso) => {
+        const [y, m, d] = iso.split('-').map(Number);
+        const date = new Date(y, m - 1, d);
+        if (c.observed && date.getDay() === 6) date.setDate(date.getDate() - 1);
+        if (c.observed && date.getDay() === 0) date.setDate(date.getDate() + 1);
+        return { id: c.id, name: c.name, date };
+      });
+    })
+    .filter((c) => c.date >= today && c.date <= limit)
+    .sort((a, b) => a.date.getTime() - b.date.getTime());
+
+  const first = found[0];
+  return first ? { id: first.id, name: first.name, date: toISO(first.date) } : null;
 }
 
 /**

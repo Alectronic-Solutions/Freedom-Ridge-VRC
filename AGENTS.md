@@ -18,8 +18,9 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - New components: `src/components/sections/` or `src/components/ui/` or `src/components/layout/`
 - Page routes: `/`, `/services/` (+ `[slug]`), `/eligibility/`, `/resources/`, `/events/`,
   `/news/` (+ `[slug]`), `/notices/`, `/forms/`, `/about/`, `/get-involved/`, `/donate/`,
-  `/volunteer/`, `/partners/`, `/transparency/`, `/contact/`, `/accessibility/`, `/privacy/`,
-  `/terms/`. `src/app/page.tsx` (outside `[locale]`) is the root locale chooser: static export
+  `/volunteer/`, `/partners/`, `/transparency/`, `/contact/`, `/accessibility/`
+  (+ `/accessibility/conformance-report/`), `/privacy/`, `/terms/`, `/forms/[slug]/` (web
+  version of each PDF form), `/search/`, `/language-assistance/`, `/nondiscrimination/`. `src/app/page.tsx` (outside `[locale]`) is the root locale chooser: static export
   has no server to negotiate Accept-Language, so it redirects with an inline script and renders
   a visible EN/ES chooser for crawlers and no-JS visitors. Without it the bare URL 404s.
 
@@ -33,7 +34,13 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - No em dashes anywhere in copy. Use "and", commas, or periods instead.
 - The homepage hero is `.field-navy on-navy` with the full-bleed crossfading video
   (`HeroVideoBackground.tsx`) behind the copy; the video's own navy scrim keeps cream text readable
-  over any frame of the footage. The closing CTA banner is the other deliberately-heavy full navy
+  over any frame of the footage. The headline is a plain, static statement. It used to end in a
+  rotating phrase with no pause control (a WCAG 2.2.2 failure); do not bring that back. The
+  video only loads when motion is allowed and the connection is not slow or on Data Saver.
+- Directly under the hero, `TopTasks.tsx` lists what people come to do (VA.gov pattern). Keep the
+  homepage task-first.
+- Inner-page `PageHero` photos do not move (`factor={0}`). Parallax is kept for a few homepage
+  bands only. Government task pages stay still. The closing CTA banner is the other deliberately-heavy full navy
   block on a page. Do not add a THIRD full-bleed navy/video section on the same page without a
   specific reason.
 
@@ -72,8 +79,19 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - This is a FICTIONAL demo org. All content (name, address, phone, hours, staff, stats) is invented
   and lives in `src/lib/siteConfig.ts`. Swapping to a real client is a one-file change (English) plus
   `src/lib/siteConfig.es.ts` (Spanish) if bilingual content also needs to change.
-- The Veterans Crisis Line (dial 988, then press 1, or text 838255) is a REAL public resource and
-  must stay accurate in both languages.
+- The Veterans Crisis Line (dial 988, then press 1, or text 838255, chat at
+  veteranscrisisline.net, TTY 800-799-4889 as published on va.gov) is a REAL public resource and
+  must stay accurate in both languages. It lives in `siteConfig.crisisLine`.
+- The site is built to look like a public-service / VA.gov site, so it must never pass for a
+  real agency: the "Sample website" line in `UtilityBar.tsx` and the demo notice in `Footer.tsx`
+  stay, no VA seal or official-government banner, no claim of affiliation. See
+  `docs/government-deployment.md` for what a real agency would change.
+- Office closures (federal holidays) are rules in `siteConfig.closures`. `upcomingClosure()` in
+  `content.ts` shows one as a site-wide alert when it falls within 14 days of the build.
+  `ClosureAlert.tsx` only hides it client-side once the date has passed; it never computes a
+  date to show.
+- Form fields live in `src/lib/formDefinitions.json` (en + es). Both the web form pages and
+  `scripts/generate-placeholder-pdfs.mjs` read it, so a PDF and its web version cannot drift.
 
 ## Bilingual (English / Spanish)
 - Static export (`output: 'export'`) has no built-in i18n routing, so this is hand-rolled: every
@@ -84,7 +102,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
   *values* (a new service, notice, or FAQ) must be added to both files by hand.
 - `src/lib/i18n.ts` exports `Locale`, `locales`, `getSiteConfig(locale)`, `localizedHref(locale, path)`,
   and `swapLocale(pathname, targetLocale)`. Server components (pages) get `locale` from route
-  `params`; client components (Navbar, Footer, Hero, CrisisLineBanner, ThemeToggle, BackToTop) read
+  `params`; client components (Navbar, UtilityBar, Footer, CrisisLineDialog, ThemeToggle, BackToTop) read
   it from `useLocale()` (`src/components/ui/LocaleProvider.tsx`), set once per page in the locale layout.
 - Every internal `<Link href="/...">` must go through `localizedHref(locale, path)` (or already carry
   a `/${locale}` prefix) — an unprefixed href silently 404s under static export, since there's no
@@ -96,13 +114,34 @@ This folder IS the project root. Do not create subdirectories named after the pr
   and defaults to `en`; `LocaleProvider` syncs `document.documentElement.lang` to the active locale
   on mount, the same spirit as the existing pre-paint theme script's `suppressHydrationWarning` use.
 
-## Accessibility (ADA / WCAG 2.1 AA) — non-negotiable
+## Accessibility (WCAG 2.2 AA, Section 508, ADA Title II): non-negotiable
+- The target is WCAG 2.2 AA, which covers Section 508 (WCAG 2.0 AA) and the DOJ Title II rule
+  (WCAG 2.1 AA). `npm run build && npm run test:a11y` runs axe-core on every exported page in
+  both languages and themes plus keyboard/focus checks (`tests/a11y.spec.ts`); CI blocks the
+  deploy on any failure. `docs/a11y-testing.md` is the manual checklist axe cannot replace.
+- The accessibility statement and the conformance report (`src/lib/acr.ts`) must describe the
+  site as it actually is. A new known problem goes in both, with a workaround.
 - Every page has one `<h1>` and correct heading order.
 - Skip-to-content link first; `<main id="main">` is the target.
 - Visible `:focus-visible` outlines everywhere. Never remove an outline without a replacement.
 - Color contrast >= 4.5:1 body text, >= 3:1 large text and UI. Verify light AND dark themes.
 - All form inputs have `<label>`; errors use `aria-describedby` + `aria-invalid`, not color alone.
-- Honor `prefers-reduced-motion`.
+  Radio/checkbox groups use `<fieldset>` + `<legend>`. On a failed submit, focus moves to an error
+  summary (`.error-summary`, an error `Alert`) that links to each field.
+- Anything that appears in place of what the user clicked (a thank-you, a dialog, an error
+  summary) takes focus. Never let focus drop to `<body>`.
+- A toggle either changes its label OR uses `aria-pressed`, never both.
+- Honor `prefers-reduced-motion`. Anything that moves on its own for more than 5 seconds needs a
+  visible pause button (WCAG 2.2.2).
+- `html { scroll-padding-top }` keeps focused items clear of the sticky header (WCAG 2.4.11).
+- `@media (forced-colors: active)` at the end of globals.css keeps buttons, the focus ring, the
+  current menu item and the flag motifs visible in Windows High Contrast. New filled shapes
+  that carry meaning need a rule there.
+- Minimum text size is 14px for anything people read (13px only for uppercase eyebrow labels).
+- Every download link says the file type and size (`documentInfo()` in `src/lib/documentInfo.ts`).
+- The PDFs are hand-drawn and untagged. Every form has a web version; do not add a PDF without
+  one, or list it under Known limitations.
+- No accessibility overlay widgets. Fix the site itself.
 - Decorative icons `aria-hidden`; meaningful images have `alt`.
 
 ## SEO
@@ -113,7 +152,27 @@ This folder IS the project root. Do not create subdirectories named after the pr
   for hreflang. `sitemap.ts` emits both locale-prefixed paths per route with matching
   `alternates.languages`. Static export (`output: 'export'`).
 
+## Page template (PageShell)
+- Every page renders `<PageShell locale={locale} source="src/app/[locale]/x/page.tsx">`. It adds
+  the utility bar, sticky navbar, `<main data-pagefind-body>`, the closure alert, the "Need help?"
+  block (same place on every page, WCAG 3.2.6), "Was this page helpful?", and a "Last updated"
+  date taken from git (`src/lib/lastUpdated.ts`, never BUILD_DATE). Pass `usesConfig={false}` for
+  pages that do not render siteConfig content. CI checks out full history for these dates.
+- `PageHero` takes `locale` too (breadcrumb label). The last breadcrumb is plain text with
+  `aria-current="page"`.
+- Header: `UtilityBar.tsx` (Crisis Line button + dialog, phone, contact, language, theme; it scrolls
+  away) above `Navbar.tsx` (sticky; grouped disclosure menus from `siteConfig.navGroups`, search,
+  "Get help"). Menus are `<button aria-expanded>` disclosures that open on click, not ARIA
+  `menu`s. The full menu shows at >= 1280px (Spanish labels need the room); below that, the Menu
+  button. The Crisis Line button is never dismissible.
+- Long pages get `<OnThisPage>` jump links; the page puts matching ids on its h2s.
+- Site search is Pagefind (`/search/`, `SiteSearch.tsx`). Shared chrome and end-of-page blocks
+  carry `data-pagefind-ignore`.
+
 ## Design System (see src/styles/globals.css)
+- Alert: `<Alert variant="info|warning|error|success|emergency">` (`src/components/ui/Alert.tsx`),
+  USWDS pattern, icon shape plus color. Tokens `--info-*` etc. are defined per theme.
+- Step list: `<StepList steps={[...]}/>`, the USWDS numbered process list, a real `<ol>`.
 - Primary button: `className="btn-primary"` (solid Old Glory red, white text, ~5.9:1 AA)
 - Secondary button: `className="btn-secondary"` (navy outline; add `.on-navy` wrapper on navy fields)
 - Section label: `className="section-label"` (red chevron tick + uppercase slab)
@@ -138,7 +197,12 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - `prebuild` -> `scripts/optimize-images.mjs`: WebP ladder (capped at `MAX_WIDTH` 1920, never
   the source's intrinsic width), prunes variants the manifest no longer references, rasterizes
   `og-image.svg` and the PNG app icons. iOS ignores an SVG apple-touch-icon, hence the raster.
-- `postbuild` -> `scripts/localize-html-lang.mjs`: stamps `lang="es"` on `out/es/**`. The root
+- `postbuild` -> `scripts/localize-html-lang.mjs`, then `scripts/flatten-rsc-segments.mjs`, then
+  `pagefind --site out`. The flatten step copies Next 16's nested segment-prefetch files to the
+  dotted names the client router requests; without it every prefetch 404s on GitHub Pages.
+  Pagefind must run last so it sees the stamped `lang` and builds one index per language.
+- `scripts/serve-out.mjs` serves `out/` like Pages does (optional `BASE_PATH`); Playwright uses it.
+- `scripts/localize-html-lang.mjs`: stamps `lang="es"` on `out/es/**`. The root
   layout sits above `[locale]` and has no route params, so it renders `lang="en"` for every
   page; `LocaleProvider` fixes the DOM on mount but crawlers read the served HTML. Dropping
   this script silently reverts the Spanish pages to declaring themselves English.
@@ -150,6 +214,12 @@ This folder IS the project root. Do not create subdirectories named after the pr
   lucide-react cannot cover.
 - `sharp` is a devDependency, used only by `scripts/optimize-images.mjs` at build time. It
   never ships to the client.
+- `pagefind` is a devDependency. The `postbuild` step runs it over `out/` to write a static
+  search index into `out/pagefind/`. The browser loads that index only on `/search/`
+  (`SiteSearch.tsx`); nothing from the npm package ships in the Next bundle. It builds one
+  index per `<html lang>`, which is why it runs AFTER `localize-html-lang.mjs`.
+- `@playwright/test` and `@axe-core/playwright` are devDependencies for `tests/`, the
+  automated WCAG 2.2 AA check that gates every deploy. Test-only, never shipped.
 - Scroll animation is hand-rolled (rAF + CSS custom properties) to keep the client bundle
   small on the static export. See `useServicesScroll.ts` and `HeroVideoBackground.tsx`.
 - Do NOT add packages without updating this file first.

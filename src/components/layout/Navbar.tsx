@@ -2,29 +2,58 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Form from 'next/form';
 import { usePathname } from 'next/navigation';
-import { getSiteConfig, localizedHref, swapLocale } from '@/lib/i18n';
+import { getSiteConfig, localizedHref } from '@/lib/i18n';
 import { useLocale } from '@/components/ui/LocaleProvider';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import Logo from '@/components/ui/Logo';
-import { Menu, X, Phone, Languages } from 'lucide-react';
+import { Menu, X, Phone, Search, ChevronDown } from 'lucide-react';
 
 const copy = {
-  en: { getHelp: 'Get help', getHelpNow: 'Get help now', openMenu: 'Open menu', closeMenu: 'Close menu', switchTo: 'Switch to Español' },
-  es: { getHelp: 'Obtener ayuda', getHelpNow: 'Obtener ayuda ahora', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', switchTo: 'Switch to English' },
+  en: {
+    navLabel: 'Main',
+    getHelp: 'Get help',
+    openMenu: 'Menu',
+    closeMenu: 'Close',
+    search: 'Search',
+    searchLabel: 'Search this site',
+    home: 'Freedom Ridge Veterans Resource Center home',
+  },
+  es: {
+    navLabel: 'Principal',
+    getHelp: 'Obtener ayuda',
+    openMenu: 'Menú',
+    closeMenu: 'Cerrar',
+    search: 'Buscar',
+    searchLabel: 'Buscar en este sitio',
+    home: 'Inicio de Freedom Ridge Veterans Resource Center',
+  },
 } as const;
 
+/**
+ * Main header bar. Navigation is grouped into disclosure menus, the USWDS /
+ * VA.gov pattern: each group is a <button aria-expanded> that shows a plain
+ * list of links. Not an ARIA `menu`: that role promises arrow-key menubar
+ * behaviour and application mode, which is wrong for site navigation.
+ *
+ * Opens on click, never on hover. Escape closes and returns focus to the
+ * button; clicking outside or tabbing out of the nav closes too. Only one
+ * group is open at a time.
+ */
 export default function Navbar() {
   const pathname = usePathname();
   const locale = useLocale();
   const siteConfig = getSiteConfig(locale);
   const t = copy[locale];
-  const otherLocale = locale === 'es' ? 'en' : 'es';
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<number | null>(null);
+  const [openMobileGroup, setOpenMobileGroup] = useState<number | null>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const menuPanelRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  const desktopNavRef = useRef<HTMLUListElement>(null);
+  const groupBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const wasOpenRef = useRef(false);
 
   useEffect(() => {
@@ -34,39 +63,53 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close menu on Escape.
+  // Close whatever is open on route change.
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    setOpen(false);
+    setOpenGroup(null);
+  }, [pathname]);
+
+  // Escape closes an open dropdown (focus back to its button) or the mobile menu.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (openGroup !== null) {
+        groupBtnRefs.current[openGroup]?.focus();
+        setOpenGroup(null);
+      } else if (open) {
+        setOpen(false);
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [openGroup, open]);
+
+  // A click anywhere outside the desktop nav closes an open dropdown.
+  useEffect(() => {
+    if (openGroup === null) return;
+    const onDown = (e: PointerEvent) => {
+      if (!desktopNavRef.current?.contains(e.target as Node)) setOpenGroup(null);
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [openGroup]);
 
   // Move focus into the panel on open, and back to the toggle button on close.
   useEffect(() => {
     if (open) {
-      menuPanelRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
+      menuPanelRef.current?.querySelector<HTMLElement>('input, a, button')?.focus();
     } else if (wasOpenRef.current) {
       menuBtnRef.current?.focus();
     }
     wasOpenRef.current = open;
   }, [open]);
 
-  /* The panel is ~570px of links and buttons hanging off a sticky header. On a
-     360x640 phone that runs past the fold, and because the header is pinned,
-     scrolling the page does not bring the bottom entries back. Cap the panel to
-     whatever is left under the bar and let it scroll itself.
-
-     Deliberately NO body scroll lock. `body { overflow: hidden }` used to be set
-     here and it is what broke opening the menu once the page was scrolled: html
-     is `overflow-x: clip`, so body's overflow no longer propagates to the
-     viewport and body becomes its own (never scrolled) scroll container. A
-     sticky header inside an unscrolled scrollport snaps back to its static
-     position at the top of the document, so the bar and the panel both jumped
-     off-screen. The panel's own `overscroll-behavior: contain` already keeps the
-     swipe from chaining into the page, which is all the lock ever bought us.
-
-     Measured against the visual viewport so the iOS URL bar collapsing (and an
-     open keyboard) resizes the panel instead of pushing its tail past the fold. */
+  /* The panel hangs off a sticky header, so on a short phone its tail would
+     run past the fold where page scrolling cannot reach it. Cap it to the
+     space left under the bar and let it scroll itself. No body scroll lock:
+     html is overflow-x: clip, so locking body turns it into its own scroll
+     container and the sticky header jumps. Measured against the visual
+     viewport so the iOS URL bar and an open keyboard resize the panel. */
   useEffect(() => {
     if (!open) return;
     const setMax = () => {
@@ -91,52 +134,43 @@ export default function Navbar() {
     };
   }, [open]);
 
-  /* Close on the way up to desktop. The toggle is display:none at >=1024, so an
-     open panel would otherwise sit there with no button left to close it. */
+  /* Close on the way up to desktop. The toggle is hidden at the desktop
+     breakpoint, so an open panel would otherwise have no button to close it. */
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
+    const mq = window.matchMedia('(min-width: 1280px)');
     const onChange = () => mq.matches && setOpen(false);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  const groups = siteConfig.navGroups.map((g) => ({
+    ...g,
+    items: g.items.map((i) => ({ ...i, href: localizedHref(locale, i.href) })),
+  }));
+  const groupIsCurrent = (i: number) => groups[i].items.some((item) => item.href === pathname);
+
   return (
     <header
+      className="site-header"
       style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 50,
         background: scrolled ? 'var(--bg-secondary)' : 'var(--bg-primary)',
-        borderBottom: '1px solid var(--border-subtle)',
-        backdropFilter: scrolled ? 'blur(10px)' : 'none',
-        transition: 'background 0.3s ease, box-shadow 0.3s ease',
         boxShadow: scrolled ? '0 4px 20px rgba(0,0,0,0.18)' : 'none',
       }}
     >
-      {/* maxWidth/padding live in .navbar-inner so the bar shares --gutter and
-          the 1152px measure with every section below it. */}
-      <nav ref={navRef} aria-label="Primary" className="navbar-inner">
-        {/* Brand */}
+      <nav ref={navRef} aria-label={t.navLabel} className="navbar-inner">
         <Link
           href={localizedHref(locale, '/')}
           className="navbar-brand"
+          aria-label={t.home}
           style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', minWidth: 0, color: 'var(--text-primary)' }}
         >
           <span className="navbar-brand-mark" style={{ display: 'inline-flex', flexShrink: 0 }}>
             <Logo size={42} />
           </span>
-          {/* Type scale, gaps and the emblem size are fluid clamps in globals.css
-              rather than inline values, so the lockup shrinks continuously from
-              430px down instead of snapping at two breakpoints. */}
           <span
             className="navbar-brand-name"
-            style={{
-              fontFamily: 'var(--font-heading)',
-              fontWeight: 700,
-              lineHeight: 1.05,
-              color: 'var(--text-primary)',
-              letterSpacing: '0.01em',
-            }}
+            aria-hidden="true"
+            style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, lineHeight: 1.05, color: 'var(--text-primary)', letterSpacing: '0.01em' }}
           >
             Freedom Ridge
             <span className="navbar-brand-sub" style={{ display: 'block', fontWeight: 700, color: 'var(--accent-500)' }}>
@@ -145,97 +179,131 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop links */}
+        {/* Desktop groups */}
         <ul
+          ref={desktopNavRef}
           className="nav-desktop"
-          style={{ listStyle: 'none', margin: 0, padding: 0, alignItems: 'center', gap: 2 }}
+          onBlur={(e) => {
+            // Tabbing out of the whole nav closes the open group.
+            if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpenGroup(null);
+          }}
         >
-          {siteConfig.nav.map((item) => {
-            const href = localizedHref(locale, item.href);
+          {groups.map((g, i) => {
+            const isOpen = openGroup === i;
+            const panelId = `nav-group-${i}`;
             return (
-              <li key={item.href}>
-                <Link href={href} className="navbar-link" aria-current={pathname === href ? 'page' : undefined}>
-                  {item.label}
-                </Link>
+              <li key={g.label} className="nav-group">
+                <button
+                  ref={(el) => {
+                    groupBtnRefs.current[i] = el;
+                  }}
+                  type="button"
+                  className="nav-group-btn"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  data-current={groupIsCurrent(i) ? 'true' : undefined}
+                  onClick={() => setOpenGroup(isOpen ? null : i)}
+                >
+                  {g.label}
+                  <ChevronDown size={16} aria-hidden="true" className="nav-group-chevron" />
+                </button>
+                <ul id={panelId} className="nav-group-panel" hidden={!isOpen}>
+                  {g.items.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="nav-group-link"
+                        aria-current={pathname === item.href ? 'page' : undefined}
+                        onClick={() => setOpenGroup(null)}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </li>
             );
           })}
         </ul>
 
-        {/* Right cluster */}
         <div className="navbar-right" style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
           <Link
-            href={swapLocale(pathname, otherLocale)}
-            hrefLang={otherLocale}
-            className="theme-toggle nav-lang-toggle"
-            aria-label={t.switchTo}
+            href={localizedHref(locale, '/search/')}
+            className="theme-toggle nav-search-link"
+            aria-current={pathname === localizedHref(locale, '/search/') ? 'page' : undefined}
           >
-            <Languages size={16} aria-hidden="true" />
-            <span className="nav-lang-toggle-label">{otherLocale.toUpperCase()}</span>
+            <Search size={18} aria-hidden="true" />
+            <span className="nav-search-label">{t.search}</span>
           </Link>
-          <ThemeToggle />
-          <Link href={localizedHref(locale, '/contact/')} className="btn-primary nav-desktop-cta" style={{ padding: '10px 18px', fontSize: 14 }}>
+          <Link href={localizedHref(locale, '/contact/')} className="btn-primary nav-desktop-cta" style={{ padding: '10px 18px', fontSize: 15 }}>
             {t.getHelp}
           </Link>
           <button
             ref={menuBtnRef}
             type="button"
-            className="nav-mobile-btn theme-toggle"
+            className="nav-mobile-btn"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? t.closeMenu : t.openMenu}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            <span>{open ? t.closeMenu : t.openMenu}</span>
           </button>
         </div>
       </nav>
       <div className="flag-rule" aria-hidden="true" />
 
-      {/* Mobile menu */}
       {open && (
         <div ref={menuPanelRef} id="mobile-menu" className="nav-mobile-panel">
-          <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {siteConfig.nav.map((item) => {
-              const href = localizedHref(locale, item.href);
+          <Form action={localizedHref(locale, '/search/')} className="nav-mobile-search" role="search">
+            <label htmlFor="mobile-search" className="sr-only">{t.searchLabel}</label>
+            <input id="mobile-search" name="q" type="search" className="field" placeholder={t.searchLabel} />
+            <button type="submit" className="btn-primary" aria-label={t.search}>
+              <Search size={18} aria-hidden="true" />
+            </button>
+          </Form>
+          <ul className="nav-mobile-groups">
+            {groups.map((g, i) => {
+              const isOpen = openMobileGroup === i;
+              const panelId = `mobile-group-${i}`;
               return (
-                <li key={item.href}>
-                  <Link
-                    href={href}
-                    onClick={() => setOpen(false)}
-                    aria-current={pathname === href ? 'page' : undefined}
-                    style={{
-                      display: 'block',
-                      fontSize: 16,
-                      fontWeight: 600,
-                      color: 'var(--text-secondary)',
-                      textDecoration: 'none',
-                      padding: '12px 8px',
-                      borderBottom: '1px solid var(--border-subtle)',
-                    }}
+                <li key={g.label}>
+                  <button
+                    type="button"
+                    className="nav-mobile-group-btn"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    data-current={groupIsCurrent(i) ? 'true' : undefined}
+                    onClick={() => setOpenMobileGroup(isOpen ? null : i)}
                   >
-                    {item.label}
-                  </Link>
+                    {g.label}
+                    <ChevronDown size={18} aria-hidden="true" className="nav-group-chevron" />
+                  </button>
+                  <ul id={panelId} hidden={!isOpen} className="nav-mobile-links">
+                    {g.items.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={pathname === item.href ? 'page' : undefined}
+                          className="nav-mobile-link"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               );
             })}
           </ul>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 16 }}>
             <Link href={localizedHref(locale, '/contact/')} onClick={() => setOpen(false)} className="btn-primary" style={{ width: '100%' }}>
-              {t.getHelpNow}
+              {t.getHelp}
             </Link>
             <a href={`tel:${siteConfig.phoneHref}`} className="btn-secondary" style={{ width: '100%' }}>
               <Phone size={16} aria-hidden="true" /> {siteConfig.phone}
             </a>
-            <Link
-              href={swapLocale(pathname, otherLocale)}
-              hrefLang={otherLocale}
-              onClick={() => setOpen(false)}
-              className="btn-secondary"
-              style={{ width: '100%' }}
-            >
-              <Languages size={16} aria-hidden="true" /> {t.switchTo}
-            </Link>
           </div>
         </div>
       )}

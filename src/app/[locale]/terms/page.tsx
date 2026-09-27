@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import Prose from '@/components/sections/Prose';
+import OnThisPage from '@/components/ui/OnThisPage';
 import { getSiteConfig, type Locale } from '@/lib/i18n';
 
 type Params = { locale: string };
@@ -15,7 +16,6 @@ const copy = {
     heroIntro: 'The basics of using this website. Plain language, no fine-print traps.',
     home: 'Home',
     terms: 'Terms',
-    lastUpdated: 'Last updated: July 2026.',
     demoNote: ' This is a demonstration website created for portfolio purposes.',
     acceptanceHeading: 'Acceptance of terms',
     acceptanceBody: 'By using this website, you agree to these terms. If you do not agree, please do not use the site.',
@@ -42,7 +42,6 @@ const copy = {
     heroIntro: 'Lo esencial para usar este sitio web. Lenguaje claro, sin trampas en la letra pequeña.',
     home: 'Inicio',
     terms: 'Términos',
-    lastUpdated: 'Última actualización: julio de 2026.',
     demoNote: ' Este es un sitio web de demostración creado con fines de portafolio.',
     acceptanceHeading: 'Aceptación de los términos',
     acceptanceBody: 'Al usar este sitio web, usted acepta estos términos. Si no está de acuerdo, por favor no use el sitio.',
@@ -79,8 +78,9 @@ export default async function TermsPage({ params }: { params: Promise<Params> })
   const t = copy[locale];
 
   return (
-    <PageShell>
+    <PageShell locale={locale} source="src/app/[locale]/terms/page.tsx" usesConfig={false}>
       <PageHero
+        locale={locale}
         label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
@@ -88,24 +88,35 @@ export default async function TermsPage({ params }: { params: Promise<Params> })
         image="/images/legal-hero-flag.webp"
       />
       <Prose>
-        <p><strong>{t.lastUpdated}</strong>{t.demoNote}</p>
+        <p>{t.demoNote.trim()}</p>
+        <OnThisPage
+          locale={locale}
+          items={[
+            { id: 'acceptance', label: t.acceptanceHeading },
+            { id: 'info', label: t.infoHeading },
+            { id: 'emergency', label: t.emergencyHeading },
+            { id: 'links', label: t.linksHeading },
+            { id: 'changes', label: t.changesHeading },
+            { id: 'contact', label: t.contactHeading },
+          ]}
+        />
 
-        <h2>{t.acceptanceHeading}</h2>
+        <h2 id="acceptance">{t.acceptanceHeading}</h2>
         <p>{t.acceptanceBody}</p>
 
-        <h2>{t.infoHeading}</h2>
+        <h2 id="info">{t.infoHeading}</h2>
         <p>{t.infoBody}</p>
 
-        <h2>{t.emergencyHeading}</h2>
+        <h2 id="emergency">{t.emergencyHeading}</h2>
         <p>{t.emergencyBody}</p>
 
-        <h2>{t.linksHeading}</h2>
+        <h2 id="links">{t.linksHeading}</h2>
         <p>{t.linksBody}</p>
 
-        <h2>{t.changesHeading}</h2>
+        <h2 id="changes">{t.changesHeading}</h2>
         <p>{t.changesBody}</p>
 
-        <h2>{t.contactHeading}</h2>
+        <h2 id="contact">{t.contactHeading}</h2>
         <ul>
           <li>{t.phone} <a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a></li>
           <li>{t.email} <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>

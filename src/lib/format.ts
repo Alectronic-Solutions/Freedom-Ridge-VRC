@@ -18,6 +18,16 @@ export function formatEventDate(iso: string, locale: Locale = 'en'): string {
   });
 }
 
+/** Full weekday and date ("Wednesday, November 11, 2026"), for closure alerts. */
+export function formatFullDate(iso: string, locale: Locale = 'en'): string {
+  return parseISO(iso).toLocaleDateString(intlLocale[locale], {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
 /** Longer form without the weekday, for article bylines and notices. */
 export function formatLongDate(iso: string, locale: Locale = 'en'): string {
   return parseISO(iso).toLocaleDateString(intlLocale[locale], {

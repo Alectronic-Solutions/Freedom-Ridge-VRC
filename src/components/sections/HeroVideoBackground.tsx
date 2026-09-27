@@ -2,6 +2,21 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { useLocale } from '@/components/ui/LocaleProvider';
+
+const copy = {
+  en: { pause: 'Pause background video', play: 'Play background video' },
+  es: { pause: 'Pausar el video de fondo', play: 'Reproducir el video de fondo' },
+} as const;
+
+type NetworkInformation = { saveData?: boolean; effectiveType?: string };
+
+/** True when the visitor asked to save data or is on a slow connection. */
+function prefersLightweight(): boolean {
+  const conn = (navigator as Navigator & { connection?: NetworkInformation }).connection;
+  if (!conn) return false;
+  return Boolean(conn.saveData) || ['slow-2g', '2g', '3g'].includes(conn.effectiveType ?? '');
+}
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -17,7 +32,13 @@ const HOLD_MS = 7000; // time each clip stays fully visible before the crossfade
 const PARALLAX = 0.3; // background travels at 30% of scroll speed
 
 export default function HeroVideoBackground() {
+  const t = copy[useLocale()];
   const [reduced, setReduced] = useState(true); // assume reduced until we confirm otherwise
+  /* The poster frame is what renders first, on the server and in the static
+     HTML. The clips only load once we know motion is allowed AND the
+     connection can carry them: three MP4s are the heaviest thing on the site,
+     and someone on a phone plan with Data Saver on should not pay for them. */
+  const [lightweight, setLightweight] = useState(true);
   const [active, setActive] = useState(0);
   /* WCAG 2.2.2: autoplaying video that runs longer than 5s needs a way to stop
      it. prefers-reduced-motion covers people who set it globally; this covers
@@ -26,11 +47,12 @@ export default function HeroVideoBackground() {
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const layerRef = useRef<HTMLDivElement | null>(null);
   const parallaxRef = useRef<HTMLDivElement | null>(null);
-  const still = reduced || paused;
+  const still = reduced || paused || lightweight;
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduced(mq.matches);
+    setLightweight(prefersLightweight());
     const onChange = () => setReduced(mq.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -129,15 +151,14 @@ export default function HeroVideoBackground() {
         <div className="hero-video-scrim" />
       </div>
 
-      {/* Only offered when the video is actually running: under reduced motion
-          there is nothing to pause, just a still frame. */}
-      {!reduced && (
+      {/* Only offered when the video can actually run: under reduced motion or
+          on a slow connection there is nothing to pause, just a still frame. */}
+      {!reduced && !lightweight && (
         <button
           type="button"
           className="hero-video-toggle"
           onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          aria-label={paused ? 'Play background video' : 'Pause background video'}
+          aria-label={paused ? t.play : t.pause}
         >
           {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
         </button>
