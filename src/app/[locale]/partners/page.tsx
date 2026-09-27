@@ -164,7 +164,7 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
               {t.startHeading}
             </h2>
             <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 20 }}>{t.startBody}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            <div className="btn-row">
               {interestForm && (
                 <Link href={localizedHref(locale, `/forms/${interestForm.slug}/`)} className="btn-primary">
                   <FileText size={17} aria-hidden="true" /> {t.form}

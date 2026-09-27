@@ -18,7 +18,7 @@ endobj
 << /Type /Page /Parent 2 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /MediaBox [0 0 612 792] /Contents 7 0 R >>
 endobj
 7 0 obj
-<< /Length 2687 >>
+<< /Length 2685 >>
 stream
 0.078 0.114 0.216 rg 0 782 612 10 re f
 
@@ -26,7 +26,7 @@ stream
 BT /F1 15 Tf 56 730 Td (Freedom Ridge Veterans Resource Center) Tj ET
 
 0.35 0.35 0.35 rg
-BT /F2 9 Tf 56 715 Td (1450 Liberty Commons Drive, Suite 200, Sacramento, CA 95814) Tj ET
+BT /F2 9 Tf 56 715 Td (1450 Sample Address Drive, Suite 200, Sacramento, CA 95814) Tj ET
 
 0.35 0.35 0.35 rg
 BT /F2 9 Tf 56 703 Td (\(916\) 555-0142  |  connect@freedomridgevrc.org  |  EIN 87-0000000) Tj ET
@@ -54,7 +54,7 @@ BT /F2 10 Tf 156 612 Td (5:30 PM to 7:00 PM) Tj ET
 BT /F1 10 Tf 56 596 Td (Location:) Tj ET
 
 0.35 0.35 0.35 rg
-BT /F2 10 Tf 156 596 Td (Freedom Ridge VRC, Community Room A, 1450 Liberty Commons Drive, Sacramento, CA) Tj ET
+BT /F2 10 Tf 156 596 Td (Freedom Ridge VRC, Community Room A, 1450 Sample Address Drive, Sacramento, CA) Tj ET
 0.75 w 0.75 0.75 0.75 RG 56 574 m 556 574 l S
 
 0.078 0.114 0.216 rg
@@ -129,5 +129,5 @@ xref
 trailer
 << /Size 8 /Root 1 0 R /Info 5 0 R >>
 startxref
-3352
+3350
 %%EOF

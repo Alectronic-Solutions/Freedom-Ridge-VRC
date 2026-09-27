@@ -5,6 +5,7 @@ import { getSiteConfig, localizedHref } from '@/lib/i18n';
 import { useLocale } from '@/components/ui/LocaleProvider';
 import Logo from '@/components/ui/Logo';
 import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin } from 'lucide-react';
+import PostalAddress from '@/components/ui/PostalAddress';
 
 /* inline-block + vertical padding so each footer link is a >=24px tall tap
    target (WCAG 2.5.8) instead of a 16px text run. These are navigation lists,
@@ -27,7 +28,7 @@ const copy = {
     visitOrCall: 'Visit or call',
     call: 'Call',
     orText: 'or text',
-    nonprofit: 'A 501(c)(3) nonprofit. All rights reserved.',
+    nonprofit: 'A\u00A0501(c)(3) nonprofit. All rights reserved.',
     designedBy: 'Designed by',
     newTab: '(opens in a new tab)',
     servicesNav: 'Services',
@@ -146,10 +147,13 @@ export default function Footer() {
               </p>
               <p style={{ fontSize: 14, color: 'var(--text-secondary)', margin: 0 }}>
                 {t.call}{' '}
-                <a href={`tel:${crisisLine.callHref}`} className="prose-link" style={{ fontWeight: 700 }}>
-                  {crisisLine.call}
-                </a>{' '}
-                {crisisLine.callNote}, {t.orText} {crisisLine.text}
+                <span className="nowrap">
+                  <a href={`tel:${crisisLine.callHref}`} className="prose-link" style={{ fontWeight: 700 }}>
+                    {crisisLine.call}
+                  </a>{' '}
+                  {crisisLine.callNote},
+                </span>{' '}
+                <span className="nowrap">{t.orText} {crisisLine.text}</span>
               </p>
             </div>
           </div>
@@ -214,7 +218,7 @@ export default function Footer() {
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
               <li style={{ display: 'flex', gap: 8, minWidth: 0 }}>
                 <MapPin size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent-500)' }} />
-                <address style={{ ...linkStyle, fontStyle: 'normal' }}>{siteConfig.address.full}</address>
+                <PostalAddress address={siteConfig.address} style={{ ...linkStyle, fontStyle: 'normal' }} />
               </li>
               <li style={{ display: 'flex', gap: 8, alignItems: 'center', minWidth: 0 }}>
                 <Phone size={16} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--accent-500)' }} />

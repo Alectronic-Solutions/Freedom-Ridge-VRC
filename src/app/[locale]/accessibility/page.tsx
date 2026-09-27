@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
+import PostalAddress from '@/components/ui/PostalAddress';
 import Prose from '@/components/sections/Prose';
 import OnThisPage from '@/components/ui/OnThisPage';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
@@ -69,7 +70,7 @@ const copy = {
       },
       {
         issue: 'The Veterans Crisis Line chat is an outside service and is in English only.',
-        workaround: 'Call 988 and press 1 to reach a responder, or text 838255.',
+        workaround: 'Call 988 and press\u00A01 to reach a responder, or text\u00A0838255.',
         link: null,
       },
     ],
@@ -146,7 +147,7 @@ const copy = {
       },
       {
         issue: 'El chat de la Línea de Crisis para Veteranos es un servicio externo y solo está en inglés.',
-        workaround: 'Llame al 988 y oprima 1 para hablar con alguien, o envíe un texto al 838255.',
+        workaround: 'Llame al 988 y oprima\u00A01 para hablar con alguien, o envíe un texto al\u00A0838255.',
         link: null,
       },
     ],
@@ -259,7 +260,7 @@ export default async function AccessibilityPage({ params }: { params: Promise<Pa
         <ul>
           <li>{t.phone} <a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a></li>
           <li>{t.email} <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
-          <li>{t.mail} {siteConfig.address.full}</li>
+          <li>{t.mail} <PostalAddress address={siteConfig.address} inline /></li>
           <li><Link href={localizedHref(locale, '/contact/')}>{t.formLink}</Link></li>
         </ul>
         <p>

@@ -76,7 +76,7 @@ export default function RootLocalePage() {
             Choose a language <span aria-hidden="true">·</span> Elija un idioma
           </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center' }}>
+          <div className="btn-row btn-row-center">
             <Link href="/en/" hrefLang="en" className="btn-primary" style={{ minWidth: 190, justifyContent: 'center' }}>
               English <ArrowRight size={17} aria-hidden="true" />
             </Link>

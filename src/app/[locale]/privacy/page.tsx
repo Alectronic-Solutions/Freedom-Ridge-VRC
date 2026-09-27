@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
+import PostalAddress from '@/components/ui/PostalAddress';
 import Prose from '@/components/sections/Prose';
 import OnThisPage from '@/components/ui/OnThisPage';
 import { getSiteConfig, type Locale } from '@/lib/i18n';
@@ -138,7 +139,7 @@ export default async function PrivacyPage({ params }: { params: Promise<Params> 
         <ul>
           <li>{t.phone} <a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a></li>
           <li>{t.email} <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
-          <li>{t.mail} {siteConfig.address.full}</li>
+          <li>{t.mail} <PostalAddress address={siteConfig.address} inline /></li>
         </ul>
       </Prose>
     </PageShell>

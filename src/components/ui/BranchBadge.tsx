@@ -129,7 +129,7 @@ export function BranchBadge({
       <span
         style={{
           fontFamily: 'var(--font-heading)',
-          fontSize: 11,
+          fontSize: 13,
           fontWeight: 800,
           letterSpacing: '0.08em',
           color: 'var(--accent-500)',

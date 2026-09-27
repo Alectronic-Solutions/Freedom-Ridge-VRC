@@ -52,10 +52,10 @@ export function HowWeHelp({ locale }: { locale: Locale }) {
         <ol style={{ listStyle: 'none', padding: 0, margin: 0 }} className="process-row">
           {siteConfig.process.map((p, i) => (
             <Fragment key={p.step}>
-              <li className="card fade-section process-step" style={{ padding: 'clamp(20px, 5vw, 26px) clamp(18px, 5vw, 24px)', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <li className="card fade-section process-step">
                 <span className="process-badge" aria-hidden="true">{p.step}</span>
-                <h3 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 8px' }}>{p.title}</h3>
-                <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>{p.description}</p>
+                <h3 className="process-step-title">{p.title}</h3>
+                <p className="process-step-body">{p.description}</p>
               </li>
               {i < siteConfig.process.length - 1 && (
                 <span className="process-connector" aria-hidden="true">
@@ -113,19 +113,16 @@ export function EventsPreview({ locale, limit = 3 }: { locale: Locale; limit?: n
             {t.viewAll} <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))' }}>
+        <ul className="events-preview">
           {events.map((e) => {
             const { month, day } = eventDateParts(e.date, locale);
             return (
-              <li key={`${e.id}-${e.date}`} className="card fade-section" style={{ padding: 'clamp(16px, 4vw, 22px)', display: 'flex', gap: 'clamp(12px, 3vw, 16px)' }}>
-                <div
-                  aria-hidden="true"
-                  style={{ flexShrink: 0, width: 56, textAlign: 'center', border: '1px solid var(--border-mid)', borderRadius: 10, padding: '8px 4px', height: 'fit-content' }}
-                >
-                  <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-500)', letterSpacing: '0.08em' }}>{month}</div>
-                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 800, color: 'var(--text-primary)' }}>{day}</div>
+              <li key={`${e.id}-${e.date}`} className="card fade-section event-card event-card-sm">
+                <div aria-hidden="true" className="event-date">
+                  <div className="event-date-month">{month}</div>
+                  <div className="event-date-day">{day}</div>
                 </div>
-                <div style={{ minWidth: 0 }}>
+                <div className="event-card-body">
                   <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{e.category}</span>
                   <h3 style={{ fontSize: 17, fontWeight: 700, margin: '4px 0 8px' }}>{e.title}</h3>
                   <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0, display: 'flex', alignItems: 'flex-start', gap: 6 }}>
@@ -186,7 +183,7 @@ export function CTASection({ locale }: { locale: Locale }) {
             <p style={{ fontSize: 18, color: '#C3CDDF', maxWidth: 560, margin: '0 auto 28px', lineHeight: 1.65 }}>
               {t.intro}
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center' }}>
+            <div className="btn-row btn-row-center">
               <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
                 {t.button} <ArrowRight size={18} aria-hidden="true" />
               </Link>

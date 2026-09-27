@@ -139,10 +139,10 @@ export default async function VolunteerPage({ params }: { params: Promise<Params
           </div>
           <ol style={{ listStyle: 'none', padding: 0, margin: 0 }} className="process-row">
             {t.steps.map((s) => (
-              <li key={s.n} className="card fade-section process-step" style={{ padding: 'clamp(20px, 5vw, 26px) clamp(18px, 5vw, 24px)', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <li key={s.n} className="card fade-section process-step">
                 <span className="process-badge" aria-hidden="true">{s.n}</span>
-                <h3 style={{ fontSize: 17, fontWeight: 700, margin: '0 0 8px' }}>{s.title}</h3>
-                <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{s.text}</p>
+                <h3 className="process-step-title">{s.title}</h3>
+                <p className="process-step-body">{s.text}</p>
               </li>
             ))}
           </ol>
@@ -153,7 +153,7 @@ export default async function VolunteerPage({ params }: { params: Promise<Params
       <section className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <div className="card" style={{ padding: 'clamp(22px, 5vw, 32px)' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
+            <div className="btn-row" style={{ marginBottom: 18 }}>
               {application && (
                 <Link href={localizedHref(locale, `/forms/${application.slug}/`)} className="btn-primary">
                   <FileText size={17} aria-hidden="true" /> {t.apply}

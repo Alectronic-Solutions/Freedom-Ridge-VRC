@@ -81,17 +81,12 @@ export default function EventsList({ events, locale }: { events: ResolvedEvent[]
             const { month, day } = eventDateParts(e.date, locale);
             return (
               <li key={`${e.id}-${e.date}`}>
-                <article className="card fade-section" style={{ padding: 'clamp(18px, 4.5vw, 26px)', display: 'flex', gap: 'clamp(14px, 4vw, 22px)', flexWrap: 'wrap' }}>
-                  <div
-                    aria-hidden="true"
-                    style={{ flexShrink: 0, width: 'clamp(62px, 17vw, 76px)', textAlign: 'center', border: '1px solid var(--border-mid)', borderRadius: 12, padding: '12px 6px', height: 'fit-content' }}
-                  >
-                    <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', letterSpacing: '0.08em' }}>{month}</div>
-                    <div style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(24px, 5.5vw, 30px)', fontWeight: 800, color: 'var(--text-primary)' }}>{day}</div>
+                <article className="card fade-section event-card">
+                  <div aria-hidden="true" className="event-date">
+                    <div className="event-date-month">{month}</div>
+                    <div className="event-date-day">{day}</div>
                   </div>
-                  {/* minWidth:0, not 220: at 320px the card's inner box IS 220px, so a
-                      220px floor left the text column with zero slack to shrink. */}
-                  <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+                  <div className="event-card-body">
                     <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{e.category}</span>
                     <h3 style={{ fontSize: 'clamp(18px, 4vw, 21px)', fontWeight: 800, margin: '4px 0 10px' }}>{e.title}</h3>
                     <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 14 }}>{e.description}</p>

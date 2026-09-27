@@ -4,7 +4,7 @@ import { Printer } from 'lucide-react';
 
 export default function PrintButton({ label }: { label: string }) {
   return (
-    <button type="button" className="btn-secondary" onClick={() => window.print()}>
+    <button type="button" className="btn-secondary btn-block-phone" onClick={() => window.print()}>
       <Printer size={18} aria-hidden="true" /> {label}
     </button>
   );

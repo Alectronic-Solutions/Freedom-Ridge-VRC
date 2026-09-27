@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { FileDown } from 'lucide-react';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
+import PostalAddress from '@/components/ui/PostalAddress';
 import Alert from '@/components/ui/Alert';
 import PrintButton from '@/components/ui/PrintButton';
 import { getSiteConfig, localizedHref, locales, type Locale } from '@/lib/i18n';
@@ -30,8 +32,11 @@ const copy = {
     forms: 'Forms',
     label: 'Web form',
     howHeading: 'How to use this form',
-    how: (address: string) =>
-      `Fill it in on screen and print it, or print it blank and fill it in by hand. Bring it to our office or mail it to ${address}. This page does not send anything. It is a demo site, and your answers stay on your device.`,
+    how: (address: ReactNode) => (
+      <>
+        Fill it in on screen and print it, or print it blank and fill it in by hand. Bring it to our office or mail it to {address}. This page does not send anything. It is a demo site, and your answers stay on your device.
+      </>
+    ),
     print: 'Print this form',
     pdf: 'Download the PDF',
     newTab: 'opens in a new tab',
@@ -46,8 +51,11 @@ const copy = {
     forms: 'Formularios',
     label: 'Formulario web',
     howHeading: 'Cómo usar este formulario',
-    how: (address: string) =>
-      `Llénelo en pantalla e imprímalo, o imprímalo en blanco y llénelo a mano. Tráigalo a nuestra oficina o envíelo por correo a ${address}. Esta página no envía nada. Es un sitio de demostración y sus respuestas se quedan en su dispositivo.`,
+    how: (address: ReactNode) => (
+      <>
+        Llénelo en pantalla e imprímalo, o imprímalo en blanco y llénelo a mano. Tráigalo a nuestra oficina o envíelo por correo a {address}. Esta página no envía nada. Es un sitio de demostración y sus respuestas se quedan en su dispositivo.
+      </>
+    ),
     print: 'Imprimir este formulario',
     pdf: 'Descargar el PDF (en inglés)',
     newTab: 'se abre en una pestaña nueva',
@@ -143,7 +151,7 @@ export default async function FormPage({ params }: { params: Promise<Params> }) 
       <section className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div className="section-inner-narrow">
           <Alert variant="info" heading={t.howHeading}>
-            <p>{t.how(siteConfig.address.full)}</p>
+            <p>{t.how(<PostalAddress address={siteConfig.address} inline />)}</p>
           </Alert>
 
           <div className="web-form-actions">

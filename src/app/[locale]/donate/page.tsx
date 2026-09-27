@@ -40,7 +40,7 @@ const copy = {
       'We publish the full annual report and Form 990 rather than a summary. 84 cents of every dollar goes directly to veteran programs.',
     seeFinancials: 'See our financials and governance',
     taxNote: (name: string, ein: string) =>
-      `${name} is a 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law. EIN ${ein}.`,
+      `${name} is a 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law. EIN\u00A0${ein}.`,
   },
   es: {
     title: 'Donar',
@@ -72,7 +72,7 @@ const copy = {
       'Publicamos el informe anual completo y el Formulario 990, no un resumen. 84 centavos de cada dólar van directamente a programas para veteranos.',
     seeFinancials: 'Vea nuestras finanzas y gobernanza',
     taxNote: (name: string, ein: string) =>
-      `${name} es una organización sin fines de lucro 501(c)(3). Las donaciones son deducibles de impuestos en la medida permitida por la ley. EIN ${ein}.`,
+      `${name} es una organización sin fines de lucro 501(c)(3). Las donaciones son deducibles de impuestos en la medida permitida por la ley. EIN\u00A0${ein}.`,
   },
 } as const;
 
@@ -123,7 +123,7 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
                 <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(27px, 6vw, 34px)', fontWeight: 800, color: 'var(--accent-500)', margin: '0 0 10px' }}>
                   {tier.amount}
                 </p>
-                <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>{tier.impact}</p>
+                <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0, textWrap: 'balance' }}>{tier.impact}</p>
               </li>
             ))}
           </ul>
@@ -162,7 +162,7 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
               {t.heroTitle}
             </h2>
             <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 20 }}>{t.demoBody}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            <div className="btn-row">
               {pledgeForm && (
                 <Link href={localizedHref(locale, `/forms/${pledgeForm.slug}/`)} className="btn-primary">
                   <FileText size={17} aria-hidden="true" /> {t.pledge}

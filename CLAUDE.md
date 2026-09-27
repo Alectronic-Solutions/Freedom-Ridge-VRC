@@ -164,7 +164,8 @@ This folder IS the project root. Do not create subdirectories named after the pr
   away) above `Navbar.tsx` (sticky; grouped disclosure menus from `siteConfig.navGroups`, search,
   "Get help"). Menus are `<button aria-expanded>` disclosures that open on click, not ARIA
   `menu`s. The full menu shows at >= 1280px (Spanish labels need the room); below that, the Menu
-  button. The Crisis Line button is never dismissible.
+  button. In that collapsed panel, phones (< 720px) get an accordion; tablets get every group
+  open as a column grid (3 across, 5 from 1100px), labelled with a `<span>`, never a heading. The Crisis Line button is never dismissible.
 - Long pages get `<OnThisPage>` jump links; the page puts matching ids on its h2s.
 - Site search is Pagefind (`/search/`, `SiteSearch.tsx`). Shared chrome and end-of-page blocks
   carry `data-pagefind-ignore`.
@@ -235,6 +236,13 @@ This folder IS the project root. Do not create subdirectories named after the pr
   overflows once the container is narrower than N.
 - A flex text column beside a fixed-width sibling needs `minWidth: 0`, or it cannot shrink
   below its min-content width.
+- Button pairs go in `.btn-row` (add `.btn-row-center` to centre them). At <= 520px they stack
+  full width. A lone submit/print button takes `.btn-block-phone` for the same effect.
+- Card grids use explicit column counts per breakpoint, not `auto-fit`, when auto-fit leaves a
+  3 + 1 or 2 + 1 orphan on tablets. An odd last card may span the row
+  (`li:last-child:nth-child(odd) { grid-column: 1 / -1 }`, see `.events-preview`).
+- The navbar tagline is hidden below 600px (it had to shrink to 8.5px to fit). Do not bring it
+  back smaller than 13px.
 - `body { overflow-x: hidden }` was deliberately REMOVED. It masked real overflow instead of
   preventing it. Verify with `document.documentElement.scrollWidth <= window.innerWidth`.
 

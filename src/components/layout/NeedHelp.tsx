@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Phone, MapPin, LifeBuoy } from 'lucide-react';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
+import PostalAddress from '@/components/ui/PostalAddress';
 
 const copy = {
   en: {
@@ -52,14 +53,18 @@ export default function NeedHelp({ locale }: { locale: Locale }) {
               </p>
               <p>{t.callNote}</p>
               {/* Weekday hours straight from siteConfig, so there is one source. */}
-              <p>{siteConfig.hours.slice(0, 2).map((h) => `${h.day}, ${h.time}`).join('. ')}.</p>
+              {/* One line per entry. Spanish times already end in "p. m.", so
+                  only add a period when the time does not have one. */}
+              {siteConfig.hours.slice(0, 2).map((h) => (
+                <p key={h.day}>{`${h.day}, ${h.time}`}{h.time.endsWith('.') ? '' : '.'}</p>
+              ))}
             </div>
           </div>
           <div className="need-help-item">
             <MapPin size={20} aria-hidden="true" className="need-help-icon" />
             <div>
               <h3>{t.visit}</h3>
-              <address>{siteConfig.address.full}</address>
+              <PostalAddress address={siteConfig.address} />
               <p>
                 {t.visitNote}{' '}
                 <Link href={localizedHref(locale, '/contact/')} className="prose-link">{t.directions}</Link>
@@ -72,9 +77,14 @@ export default function NeedHelp({ locale }: { locale: Locale }) {
               <h3>{t.crisis}</h3>
               <p>
                 {t.crisisNote} {t.dial}{' '}
-                <a href={`tel:${crisisLine.callHref}`} className="need-help-strong">{crisisLine.call}</a>{' '}
-                {crisisLine.callNote}, {t.orText}{' '}
-                <a href={`sms:${crisisLine.text}`} className="need-help-strong">{crisisLine.text}</a>.
+                <span className="nowrap">
+                  <a href={`tel:${crisisLine.callHref}`} className="need-help-strong">{crisisLine.call}</a>{' '}
+                  {crisisLine.callNote},
+                </span>{' '}
+                <span className="nowrap">
+                  {t.orText}{' '}
+                  <a href={`sms:${crisisLine.text}`} className="need-help-strong">{crisisLine.text}</a>.
+                </span>
               </p>
             </div>
           </div>

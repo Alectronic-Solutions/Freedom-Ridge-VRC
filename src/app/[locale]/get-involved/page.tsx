@@ -34,7 +34,7 @@ const copy = {
     getInTouch: 'Get in touch',
     emailUs: 'Email us',
     nonprofitNote: (name: string, ein: string) =>
-      `${name} is a 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law. EIN ${ein}.`,
+      `${name} is a 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law. EIN\u00A0${ein}.`,
   },
   es: {
     title: 'Participa: Dona, Sé Voluntario, Sé Aliado',
@@ -59,7 +59,7 @@ const copy = {
     getInTouch: 'Comuníquese',
     emailUs: 'Escríbanos',
     nonprofitNote: (name: string, ein: string) =>
-      `${name} es una organización sin fines de lucro 501(c)(3). Las donaciones son deducibles de impuestos en la medida permitida por la ley. EIN ${ein}.`,
+      `${name} es una organización sin fines de lucro 501(c)(3). Las donaciones son deducibles de impuestos en la medida permitida por la ley. EIN\u00A0${ein}.`,
   },
 } as const;
 
@@ -131,7 +131,7 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
             {t.donationTiers.map((tier) => (
               <div key={tier.amount} className="card fade-section" style={{ padding: 'clamp(20px, 5vw, 26px) clamp(18px, 5vw, 24px)' }}>
                 <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(27px, 6vw, 34px)', fontWeight: 800, color: 'var(--accent-500)', margin: '0 0 10px' }}>{tier.amount}</p>
-                <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>{tier.impact}</p>
+                <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0, textWrap: 'balance' }}>{tier.impact}</p>
               </div>
             ))}
           </div>
@@ -150,7 +150,7 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
                 <p style={{ fontSize: 16, color: '#C3CDDF', maxWidth: 520, margin: '0 auto 24px' }}>
                   {t.readyBody}
                 </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center' }}>
+                <div className="btn-row btn-row-center">
                   <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
                     {t.getInTouch} <ArrowRight size={18} aria-hidden="true" />
                   </Link>

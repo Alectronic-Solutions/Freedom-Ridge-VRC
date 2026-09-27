@@ -21,7 +21,7 @@ const RULE_GRAY = '0.75 0.75 0.75';
 
 const ORG = {
   name: 'Freedom Ridge Veterans Resource Center',
-  address: '1450 Liberty Commons Drive, Suite 200, Sacramento, CA 95814',
+  address: '1450 Sample Address Drive, Suite 200, Sacramento, CA 95814',
   phone: '(916) 555-0142',
   email: 'connect@freedomridgevrc.org',
   ein: 'EIN 87-0000000',
@@ -327,7 +327,7 @@ writePdf('public/documents/notices/2026-08-board-meeting-agenda.pdf', [
     meta: [
       ['Date', 'August 12, 2026'],
       ['Time', '5:30 PM to 7:00 PM'],
-      ['Location', 'Freedom Ridge VRC, Community Room A, 1450 Liberty Commons Drive, Sacramento, CA'],
+      ['Location', 'Freedom Ridge VRC, Community Room A, 1450 Sample Address Drive, Sacramento, CA'],
     ],
     items: [
       'Call to order and roll call of directors',
@@ -427,7 +427,7 @@ writePdf('public/documents/notices/2026-11-board-meeting-agenda.pdf', [
     meta: [
       ['Date', 'November 10, 2026'],
       ['Time', '5:30 PM to 7:00 PM'],
-      ['Location', 'Freedom Ridge VRC, Community Room A, 1450 Liberty Commons Drive, Sacramento, CA'],
+      ['Location', 'Freedom Ridge VRC, Community Room A, 1450 Sample Address Drive, Sacramento, CA'],
     ],
     items: [
       'Call to order and roll call of directors',

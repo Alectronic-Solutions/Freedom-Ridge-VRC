@@ -91,7 +91,7 @@ export default function Hero({ locale }: { locale: Locale }) {
           {siteConfig.mission}
         </p>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginBottom: 44 }}>
+        <div className="btn-row" style={{ marginBottom: 44 }}>
           <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
             {t.cta} <ArrowRight size={18} aria-hidden="true" />
           </Link>

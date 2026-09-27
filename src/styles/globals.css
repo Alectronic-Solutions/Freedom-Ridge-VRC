@@ -179,6 +179,18 @@ img { max-width: 100%; height: auto; }
    that genuinely need to shrink get an explicit `minWidth: 0` instead. */
 p, li, dd, dt, h1, h2, h3, h4, h5, h6, a, span { overflow-wrap: break-word; }
 
+/* Line breaks. Headings balance (above); running text avoids a lone word on
+   its last line. Browsers without `pretty` just wrap normally. */
+p, li, dd, dt, address, figcaption, blockquote, label, legend, td, th, summary { text-wrap: pretty; }
+/* List items and definitions are short, so they balance instead: "Mental
+   Health / and Wellness", not "Mental Health and / Wellness". Chromium's
+   `pretty` leaves two-line text alone. A <p> inside an <li> keeps `pretty`. */
+li, dd { text-wrap: balance; }
+/* Things that read as one unit and look broken when split across lines:
+   a phone number, "988 then press 1", "or text 838255", an address part. */
+.nowrap { white-space: nowrap; }
+a[href^="tel:"], a[href^="sms:"] { white-space: nowrap; }
+
 /* ============================================================
    ACCESSIBILITY
    ============================================================ */
@@ -454,6 +466,7 @@ summary:focus-visible,
   cursor: pointer; text-decoration: none;
   font-family: var(--font-heading);
   box-shadow: 0 2px 0 var(--accent-600);
+  text-wrap: balance;
   transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
 }
 .btn-primary:hover { background: var(--cta-hover); transform: translateY(-1px); box-shadow: 0 3px 0 var(--accent-600); }
@@ -466,6 +479,7 @@ summary:focus-visible,
   border: 2px solid var(--border-strong); border-radius: 4px;
   cursor: pointer; text-decoration: none;
   font-family: var(--font-heading);
+  text-wrap: balance;
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
 }
 .btn-secondary:hover { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); transform: translateY(-1px); }
@@ -473,6 +487,19 @@ summary:focus-visible,
 /* On navy fields (hero/CTA) the secondary button needs cream ink. */
 .on-navy .btn-secondary { color: #F4EFE3; border-color: rgba(244,239,227,0.55); }
 .on-navy .btn-secondary:hover { background: #F4EFE3; color: var(--flag-navy); border-color: #F4EFE3; }
+
+/* A pair (or trio) of buttons side by side. On a phone they wrapped to two
+   rows of different widths; stacked at full width they read as one set and
+   give the thumb a full-width target. */
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn-row-center { justify-content: center; }
+@media (max-width: 520px) {
+  .btn-row { flex-direction: column; gap: 12px; }
+  .btn-row > .btn-primary,
+  .btn-row > .btn-secondary { width: 100%; }
+  /* A lone submit or print button: full width on a phone, natural width above. */
+  .btn-block-phone { width: 100%; }
+}
 
 .btn-danger {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -515,14 +542,41 @@ summary:focus-visible,
 .card:hover::before { opacity: 1; }
 
 /* Process timeline: numbered steps connected by a chevron/arrow flow. */
+/* Phones: one column of compact rows (badge left, text beside it), which is
+   about 300px shorter than four centred cards. 600-999px: a 2x2 grid, since
+   the old flex-basis wrap left a 3 + 1 orphan on tablets. 1000px+: four across
+   with the arrow connectors between them. */
 .process-row {
-  display: flex;
-  align-items: stretch;
-  flex-wrap: wrap;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
 }
 .process-step {
-  flex: 1 1 230px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  text-align: left;
+  padding: 18px;
+}
+.process-step .process-badge { grid-row: span 2; margin-bottom: 0; }
+.process-step-title { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+.process-step-body { font-size: 15px; color: var(--text-muted); margin: 0; }
+@media (min-width: 600px) {
+  .process-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .process-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 26px 24px;
+  }
+  .process-step .process-badge { margin-bottom: 14px; }
+  .process-step-title { margin-bottom: 8px; }
+}
+@media (min-width: 1000px) {
+  .process-row { display: flex; align-items: stretch; }
+  .process-step { flex: 1 1 0; min-width: 0; }
 }
 .process-badge {
   display: inline-flex;
@@ -715,6 +769,14 @@ summary:focus-visible,
   .svc-rail { display: none; }
   .svc-card { padding: 26px 22px; }
 }
+/* Tablet: the rail is gone and a single full-width card column left long
+   lines and a lot of scrolling, so pair the cards up. */
+@media (min-width: 700px) and (max-width: 960px) {
+  .svc-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  /* Paired cards share a row height; keep "Learn more" on a common baseline. */
+  .svc-card { display: flex; flex-direction: column; }
+  .svc-card > a { margin-top: auto; align-self: flex-start; }
+}
 @media (max-width: 480px) { .svc-card { padding: 22px 18px; } }
 /* Short landscape window: the sticky column would outgrow the viewport. */
 @media (min-width: 961px) and (max-height: 560px) {
@@ -881,8 +943,11 @@ summary:focus-visible,
 }
 
 /* Page header for inner pages (flat parchment/navy, no glow). */
+/* The header is sticky and in flow, so nothing sits under this band; the top
+   padding is breathing room only. It used to start at 96px, which on a phone
+   was an empty strip above the breadcrumb on every inner page. */
 .page-header {
-  padding: clamp(96px, 12vw, 120px) var(--gutter) clamp(40px, 5vw, 52px);
+  padding: clamp(36px, 7vw, 88px) var(--gutter) clamp(40px, 5vw, 52px);
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -893,7 +958,7 @@ summary:focus-visible,
   position: relative;
   overflow: hidden;
   border-bottom-color: transparent;
-  padding-bottom: clamp(72px, 9vw, 110px);
+  padding-bottom: clamp(48px, 9vw, 110px);
 }
 .page-header-content { position: relative; z-index: 1; }
 
@@ -967,18 +1032,21 @@ summary:focus-visible,
    nowrap: a clean two-line lockup beats a ragged three-line wrap. */
 .navbar-brand { gap: clamp(8px, 2.6vw, 11px); flex-shrink: 1; min-width: 0; }
 .navbar-brand-mark svg { width: clamp(31px, 8.6vw, 37px); height: auto; }
-.navbar-brand-name { font-size: clamp(15px, 4.3vw, 18px); }
-.navbar-brand-sub {
-  font-size: clamp(8.5px, 2.5vw, 10.5px);
-  letter-spacing: clamp(0.09em, 0.35vw, 0.16em);
-  white-space: nowrap;
-}
-/* Below ~480px the nowrap tagline is the widest thing in the header and was
-   forcing the brand column right up against the lang/theme/hamburger cluster,
-   crushing the gap between them to nothing. Letting it wrap to two lines here
-   frees that width back up; the wordmark itself stays nowrap. */
-@media (max-width: 480px) {
-  .navbar-brand-sub { white-space: normal; line-height: 1.2; }
+.navbar-brand-name { font-size: clamp(17px, 4.8vw, 19px); white-space: nowrap; }
+/* The tagline only shows where it fits at a readable 13px. On phones it had
+   to shrink to 8.5px to clear the search and Menu buttons, well under the
+   13px floor for uppercase labels. The link's aria-label carries the full
+   name, and the hero and footer spell it out, so phones get the shield and
+   wordmark alone. */
+.navbar-brand-sub { display: none; }
+@media (min-width: 600px) {
+  .navbar-brand-name { font-size: 18px; }
+  .navbar-brand-sub {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
 }
 
 /* Mobile menu panel. It hangs off a sticky header, so without a cap its tail
@@ -1022,7 +1090,12 @@ summary:focus-visible,
 .footer-credit { display: inline; }
 
 @media (max-width: 520px) {
-  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  /* Link lists pair up two to a row; one column made the footer longer than
+     most of the pages above it. The brand block and the address/email block
+     (long unbroken email) keep the full width. */
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
+  .footer-grid > :first-child,
+  .footer-grid > :last-child { grid-column: 1 / -1; }
   /* The 260/280px caps are a desktop measure; in a single column they just
      starve the block. */
   .footer-lede, .footer-crisis-card { max-width: none; }
@@ -1192,6 +1265,53 @@ summary:focus-visible,
   color: var(--cta-text);
 }
 
+/* Event cards (/events/ list and the homepage preview). A date tile beside
+   the body on wider screens; on a phone the tile becomes an inline chip above
+   the body, so the title and details get the card's full width instead of
+   what is left beside a 64-76px column. */
+.event-card { display: flex; gap: clamp(14px, 4vw, 22px); padding: clamp(18px, 4.5vw, 26px); }
+.event-card-body { flex: 1 1 auto; min-width: 0; }
+.event-date {
+  flex-shrink: 0;
+  width: 76px;
+  height: fit-content;
+  padding: 12px 6px;
+  text-align: center;
+  border: 1px solid var(--border-mid);
+  border-radius: 12px;
+}
+.event-date-month { font-size: 13px; font-weight: 700; color: var(--accent-500); letter-spacing: 0.08em; }
+.event-date-day { font-family: var(--font-heading); font-size: 30px; font-weight: 800; line-height: 1.3; color: var(--text-primary); }
+.event-card-sm { gap: 16px; padding: 22px; }
+.event-card-sm .event-date { width: 56px; padding: 8px 4px; border-radius: 10px; }
+.event-card-sm .event-date-day { font-size: 22px; }
+@media (max-width: 480px) {
+  .event-card, .event-card-sm { flex-direction: column; gap: 10px; padding: 18px; }
+  .event-date, .event-card-sm .event-date {
+    width: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 8px;
+  }
+  .event-date-day, .event-card-sm .event-date-day { font-size: 20px; }
+}
+
+/* Homepage events preview: explicit columns, not auto-fit, which left a
+   2 + 1 orphan on tablets. In the 2-column range an odd last card takes the
+   full row. */
+.events-preview { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) {
+  .events-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .events-preview > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .events-preview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .events-preview > li:last-child:nth-child(odd) { grid-column: auto; }
+}
+
 /* ============================================================
    News
    ============================================================ */
@@ -1218,9 +1338,10 @@ summary:focus-visible,
   padding: 0;
   margin-top: 8px;
 }
+/* No min-height here: combined with aspect-ratio it forces the WIDTH up to
+   min-height * 16/9 (355px), which overflowed a 290px column on a 320px phone. */
 .news-lead-media {
   position: relative;
-  min-height: 200px;
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
@@ -1229,7 +1350,7 @@ summary:focus-visible,
   .news-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   /* The photo has to fill the row height rather than keep its own ratio once
      it sits beside a text column that sets the height. */
-  .news-lead-media { aspect-ratio: auto; height: 100%; }
+  .news-lead-media { aspect-ratio: auto; height: 100%; min-height: 260px; }
 }
 
 /* ============================================================
@@ -1237,7 +1358,7 @@ summary:focus-visible,
    ============================================================ */
 .role-tag {
   flex-shrink: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1450,7 +1571,7 @@ summary:focus-visible,
   color: var(--text-primary);
 }
 .crisis-dialog-list svg { flex-shrink: 0; color: var(--accent-500); }
-.crisis-dialog-list a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+.crisis-dialog-list a { white-space: normal; color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
 .crisis-dialog-emergency { font-size: 16px; font-weight: 700; color: var(--text-primary); margin: 0 0 10px; }
 .crisis-dialog-more { margin: 0; font-size: 16px; }
 .crisis-dialog-more a { display: inline-flex; align-items: center; gap: 6px; }
@@ -1584,6 +1705,38 @@ summary:focus-visible,
   text-decoration: none;
 }
 .nav-mobile-link[aria-current='page'] { font-weight: 700; color: var(--text-primary); text-decoration: underline; }
+
+/* Tablet menu (720-1279px): every group open at once, as columns. */
+.nav-mobile-groups-wide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 24px;
+  padding-top: 8px;
+}
+/* Five groups: 3 + 2 on a portrait tablet, one row where all five fit. */
+@media (min-width: 1100px) {
+  .nav-mobile-groups-wide { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.nav-mobile-group-label {
+  display: block;
+  padding: 12px 8px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-500);
+}
+.nav-mobile-group-label[data-current='true'] { box-shadow: inset 3px 0 0 var(--flag-red); padding-left: 12px; }
+.nav-mobile-groups-wide .nav-mobile-links { border-bottom: 0; padding: 4px 0 8px; }
+
+.nav-mobile-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.nav-mobile-actions > * { width: 100%; }
+@media (min-width: 720px) {
+  .nav-mobile-actions { flex-direction: row; justify-content: flex-start; }
+  .nav-mobile-actions > * { width: auto; min-width: 220px; }
+}
 
 /* ============================================================
    Alerts (USWDS pattern). Each variant differs in icon shape as
@@ -1721,6 +1874,13 @@ summary:focus-visible,
 .page-feedback-q { font-family: var(--font-heading); font-size: 17px; font-weight: 700; color: var(--text-primary); }
 .page-feedback-btn { padding: 8px 16px; font-size: 15px; }
 .page-feedback-thanks { margin: 0; font-size: 15px; color: var(--text-secondary); }
+/* On a phone the question took the first row with "Yes" and left "No" alone
+   on the next. Question on its own line, then an even pair. */
+@media (max-width: 520px) {
+  .page-feedback { width: 100%; }
+  .page-feedback-q { flex-basis: 100%; }
+  .page-feedback-btn { flex: 1 1 0; }
+}
 .page-updated { margin: 0; font-size: 15px; color: var(--text-muted); }
 
 /* Footer: headings, required-links row, demo notice */
@@ -1816,6 +1976,12 @@ summary:focus-visible,
 .field-group > legend { padding: 0; margin-bottom: 8px; }
 .field-choice { display: flex; align-items: center; gap: 10px; min-height: 32px; }
 .field-choice input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: var(--flag-red); }
+/* Fingers need more than a mouse pointer does. The label is clickable too,
+   but the control itself should be an easy hit. */
+@media (pointer: coarse) {
+  .field-choice { min-height: 40px; }
+  .field-choice input { width: 24px; height: 24px; }
+}
 .field-choice label { font-size: 16px; color: var(--text-secondary); cursor: pointer; }
 textarea.field { resize: vertical; }
 
@@ -1995,7 +2161,8 @@ textarea.field { resize: vertical; }
   }
   .event-chip[aria-pressed='true'],
   .nav-group-btn[data-current='true'],
-  .nav-mobile-group-btn[data-current='true'] {
+  .nav-mobile-group-btn[data-current='true'],
+  .nav-mobile-group-label[data-current='true'] {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;

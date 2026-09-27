@@ -102,7 +102,7 @@ export default function CrisisLineDialog() {
             <li>
               <Phone size={20} aria-hidden="true" />
               <a href={`tel:${crisisLine.callHref}`}>
-                {t.call} <strong>{crisisLine.call}</strong> {t.thenPress}
+                {t.call} <span className="nowrap"><strong>{crisisLine.call}</strong> {t.thenPress}</span>
               </a>
             </li>
             <li>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
+import PostalAddress from '@/components/ui/PostalAddress';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 
 type Params = { locale: string };
@@ -121,7 +122,7 @@ export default async function NondiscriminationPage({ params }: { params: Promis
           <p>{t.complaint}</p>
           <ul>
             <li>
-              {t.byMail} {siteConfig.address.full}
+              {t.byMail} <PostalAddress address={siteConfig.address} inline />
             </li>
             <li>
               {t.byEmail} <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>

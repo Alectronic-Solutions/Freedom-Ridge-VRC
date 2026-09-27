@@ -3,6 +3,7 @@ import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import ContactForm from '@/components/sections/ContactForm';
 import StepList from '@/components/ui/StepList';
+import PostalAddress from '@/components/ui/PostalAddress';
 import { getSiteConfig, type Locale } from '@/lib/i18n';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 
@@ -112,10 +113,10 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
                 <MapPin size={22} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--accent-500)', marginTop: 2 }} />
                 <div>
                   <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '0 0 2px' }}>{t.visitUs}</p>
-                  <address style={{ fontSize: 16, color: 'var(--text-secondary)', fontStyle: 'normal', lineHeight: 1.5 }}>
-                    {siteConfig.address.street}<br />
-                    {siteConfig.address.city}, {siteConfig.address.region} {siteConfig.address.postalCode}
-                  </address>
+                  <PostalAddress
+                    address={siteConfig.address}
+                    style={{ fontSize: 16, color: 'var(--text-secondary)', fontStyle: 'normal', lineHeight: 1.5 }}
+                  />
                 </div>
               </li>
             </ul>
@@ -153,7 +154,7 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
                 style={{ width: '100%', aspectRatio: '16 / 10', maxHeight: 260, border: 0, display: 'block' }}
               />
               <p style={{ margin: '8px 0 0', padding: '0 16px 12px', fontSize: 14, color: 'var(--text-muted)' }}>
-                {siteConfig.address.full}
+                <PostalAddress address={siteConfig.address} inline />
               </p>
             </div>
           </div>

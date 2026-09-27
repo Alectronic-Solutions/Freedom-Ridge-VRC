@@ -49,6 +49,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<number | null>(null);
   const [openMobileGroup, setOpenMobileGroup] = useState<number | null>(null);
+  const [wideMenu, setWideMenu] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const menuPanelRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -134,6 +135,19 @@ export default function Navbar() {
     };
   }, [open]);
 
+  /* Tablets (720-1279px) get the collapsed menu too, but a one-column
+     accordion stretched across a 1024px screen was mostly empty space and a
+     tap per group. There, every group shows at once as a column grid. The
+     panel only renders after a click, so reading matchMedia here cannot cause
+     a hydration mismatch. */
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 720px)');
+    const onChange = () => setWideMenu(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   /* Close on the way up to desktop. The toggle is hidden at the desktop
      breakpoint, so an open panel would otherwise have no button to close it. */
   useEffect(() => {
@@ -148,6 +162,19 @@ export default function Navbar() {
     items: g.items.map((i) => ({ ...i, href: localizedHref(locale, i.href) })),
   }));
   const groupIsCurrent = (i: number) => groups[i].items.some((item) => item.href === pathname);
+  const mobileLinks = (items: (typeof groups)[number]['items']) =>
+    items.map((item) => (
+      <li key={item.href}>
+        <Link
+          href={item.href}
+          onClick={() => setOpen(false)}
+          aria-current={pathname === item.href ? 'page' : undefined}
+          className="nav-mobile-link"
+        >
+          {item.label}
+        </Link>
+      </li>
+    ));
 
   return (
     <header
@@ -173,7 +200,7 @@ export default function Navbar() {
             style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, lineHeight: 1.05, color: 'var(--text-primary)', letterSpacing: '0.01em' }}
           >
             Freedom Ridge
-            <span className="navbar-brand-sub" style={{ display: 'block', fontWeight: 700, color: 'var(--accent-500)' }}>
+            <span className="navbar-brand-sub" style={{ fontWeight: 700, color: 'var(--accent-500)' }}>
               VETERANS RESOURCE CENTER
             </span>
           </span>
@@ -262,46 +289,55 @@ export default function Navbar() {
               <Search size={18} aria-hidden="true" />
             </button>
           </Form>
-          <ul className="nav-mobile-groups">
-            {groups.map((g, i) => {
-              const isOpen = openMobileGroup === i;
-              const panelId = `mobile-group-${i}`;
-              return (
-                <li key={g.label}>
-                  <button
-                    type="button"
-                    className="nav-mobile-group-btn"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    data-current={groupIsCurrent(i) ? 'true' : undefined}
-                    onClick={() => setOpenMobileGroup(isOpen ? null : i)}
-                  >
-                    {g.label}
-                    <ChevronDown size={18} aria-hidden="true" className="nav-group-chevron" />
-                  </button>
-                  <ul id={panelId} hidden={!isOpen} className="nav-mobile-links">
-                    {g.items.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          onClick={() => setOpen(false)}
-                          aria-current={pathname === item.href ? 'page' : undefined}
-                          className="nav-mobile-link"
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              );
-            })}
-          </ul>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 16 }}>
-            <Link href={localizedHref(locale, '/contact/')} onClick={() => setOpen(false)} className="btn-primary" style={{ width: '100%' }}>
+          {wideMenu ? (
+            <ul className="nav-mobile-groups nav-mobile-groups-wide">
+              {groups.map((g, i) => {
+                const labelId = `mobile-group-label-${i}`;
+                return (
+                  <li key={g.label}>
+                    {/* A label, not a heading: this sits above the page's h1 in
+                        the DOM and must not start the page outline. */}
+                    <span id={labelId} className="nav-mobile-group-label" data-current={groupIsCurrent(i) ? 'true' : undefined}>
+                      {g.label}
+                    </span>
+                    <ul aria-labelledby={labelId} className="nav-mobile-links">
+                      {mobileLinks(g.items)}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <ul className="nav-mobile-groups">
+              {groups.map((g, i) => {
+                const isOpen = openMobileGroup === i;
+                const panelId = `mobile-group-${i}`;
+                return (
+                  <li key={g.label}>
+                    <button
+                      type="button"
+                      className="nav-mobile-group-btn"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      data-current={groupIsCurrent(i) ? 'true' : undefined}
+                      onClick={() => setOpenMobileGroup(isOpen ? null : i)}
+                    >
+                      {g.label}
+                      <ChevronDown size={18} aria-hidden="true" className="nav-group-chevron" />
+                    </button>
+                    <ul id={panelId} hidden={!isOpen} className="nav-mobile-links">
+                      {mobileLinks(g.items)}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <div className="nav-mobile-actions">
+            <Link href={localizedHref(locale, '/contact/')} onClick={() => setOpen(false)} className="btn-primary">
               {t.getHelp}
             </Link>
-            <a href={`tel:${siteConfig.phoneHref}`} className="btn-secondary" style={{ width: '100%' }}>
+            <a href={`tel:${siteConfig.phoneHref}`} className="btn-secondary">
               <Phone size={16} aria-hidden="true" /> {siteConfig.phone}
             </a>
           </div>

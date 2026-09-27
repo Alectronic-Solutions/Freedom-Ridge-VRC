@@ -24,7 +24,7 @@ const copy = {
       'Content on this site is provided for general informational purposes and does not constitute legal, medical, financial, or benefits advice. For advice about your specific situation, please contact our team directly or a qualified professional.',
     emergencyHeading: 'No emergency service',
     emergencyBody:
-      'This website is not monitored around the clock and is not a substitute for emergency services. If you are in crisis, call the Veterans Crisis Line at 988 and press 1, text 838255, or dial 911.',
+      'This website is not monitored around the clock and is not a substitute for emergency services. If you are in crisis, call the Veterans Crisis Line at 988 and press\u00A01, text\u00A0838255, or dial 911.',
     linksHeading: 'External links',
     linksBody:
       'We link to third-party resources we believe are trustworthy, but we do not control and are not responsible for their content or availability.',
@@ -50,7 +50,7 @@ const copy = {
       'El contenido de este sitio se proporciona con fines informativos generales y no constituye asesoría legal, médica, financiera, o de beneficios. Para asesoría sobre su situación específica, comuníquese directamente con nuestro equipo o con un profesional calificado.',
     emergencyHeading: 'No es un servicio de emergencia',
     emergencyBody:
-      'Este sitio web no se monitorea las 24 horas y no sustituye a los servicios de emergencia. Si está en crisis, llame a la Línea de Crisis para Veteranos al 988 y oprima 1, envíe un mensaje de texto al 838255, o marque al 911.',
+      'Este sitio web no se monitorea las 24 horas y no sustituye a los servicios de emergencia. Si está en crisis, llame a la Línea de Crisis para Veteranos al 988 y oprima\u00A01, envíe un mensaje de texto al\u00A0838255, o marque al 911.',
     linksHeading: 'Enlaces externos',
     linksBody:
       'Enlazamos recursos de terceros que consideramos confiables, pero no controlamos ni somos responsables de su contenido o disponibilidad.',

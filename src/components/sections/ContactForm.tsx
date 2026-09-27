@@ -143,8 +143,11 @@ export default function ContactForm({ locale }: { locale: Locale }) {
         </p>
         <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>
           {t.demoBody2a} {crisisLine.label} {t.demoBody2b}{' '}
-          <a href={`tel:${crisisLine.callHref}`} className="prose-link">{crisisLine.call}</a>{' '}
-          {crisisLine.callNote}, {t.demoBody2c}{' '}
+          <span className="nowrap">
+            <a href={`tel:${crisisLine.callHref}`} className="prose-link">{crisisLine.call}</a>{' '}
+            {crisisLine.callNote},
+          </span>{' '}
+          {t.demoBody2c}{' '}
           <a href={`sms:${crisisLine.text}`} className="prose-link">{crisisLine.text}</a>.
         </p>
       </div>
@@ -243,7 +246,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           {errors.message && <p id="message-error" className="field-error"><span className="sr-only">{t.errorPrefix} </span>{errors.message}</p>}
         </div>
 
-        <button type="submit" className="btn-primary" style={{ justifySelf: 'start' }}>
+        <button type="submit" className="btn-primary btn-block-phone" style={{ justifySelf: 'start' }}>
           {t.send} <Send size={16} aria-hidden="true" />
         </button>
       </div>

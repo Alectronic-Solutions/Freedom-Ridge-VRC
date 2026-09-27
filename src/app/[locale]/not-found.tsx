@@ -26,7 +26,7 @@ export default function LocaleNotFound() {
           <p style={{ fontSize: 17, color: 'var(--text-muted)', marginBottom: 28 }}>
             The link may be old or mistyped. Let us get you back on track, or reach out and a navigator will help directly.
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center' }}>
+          <div className="btn-row btn-row-center">
             <Link href="/en/" className="btn-primary">
               <Home size={18} aria-hidden="true" /> Back to home
             </Link>

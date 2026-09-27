@@ -96,19 +96,21 @@ export const siteConfig = {
   phone: '(916) 555-0142',
   phoneHref: '+19165550142',
   address: {
-    street: '1450 Liberty Commons Drive, Suite 200',
+    street: '1450 Sample Address Drive, Suite 200',
     city: 'Sacramento',
     region: 'CA',
     postalCode: '95814',
-    full: '1450 Liberty Commons Drive, Suite 200, Sacramento, CA 95814',
+    full: '1450 Sample Address Drive, Suite 200, Sacramento, CA 95814',
   },
   // Approximate downtown Sacramento coordinates, matching the map embed on the
   // contact page. Feeds the geo block in the NGO schema.
   geo: { latitude: 38.5816, longitude: -121.4944 },
+  // Times use \u00A0 ("8:00\u00A0AM") so a line never ends on "8:00" with
+  // "AM" on the next. Keep it when editing any time below.
   hours: [
-    { day: 'Monday to Thursday', time: '8:00 AM to 6:00 PM' },
-    { day: 'Friday', time: '8:00 AM to 4:00 PM' },
-    { day: 'Saturday', time: '9:00 AM to 1:00 PM (by appointment)' },
+    { day: 'Monday to Thursday', time: '8:00\u00A0AM to 6:00\u00A0PM' },
+    { day: 'Friday', time: '8:00\u00A0AM to 4:00\u00A0PM' },
+    { day: 'Saturday', time: '9:00\u00A0AM to 1:00\u00A0PM (by appointment)' },
     { day: 'Sunday', time: 'Closed' },
   ],
   ein: '87-0000000', // fictional
@@ -120,7 +122,7 @@ export const siteConfig = {
   crisisLine: {
     label: 'Veterans Crisis Line',
     call: '988',
-    callNote: 'then press 1',
+    callNote: 'then\u00A0press\u00A01',
     callHref: '988',
     text: '838255',
     chatUrl: 'https://www.veteranscrisisline.net/get-help-now/chat/',
@@ -453,7 +455,7 @@ export const siteConfig = {
       // Second Wednesday, every month.
       schedule: { kind: 'monthly', nth: 2, weekday: 3 },
       title: 'Regional Veterans Job Fair',
-      time: '10:00 AM to 2:00 PM',
+      time: '10:00\u00A0AM to 2:00\u00A0PM',
       location: 'Freedom Ridge Community Hall, Sacramento',
       category: 'Employment',
       registration: 'walk-in',
@@ -464,7 +466,7 @@ export const siteConfig = {
       // Third Thursday, every month.
       schedule: { kind: 'monthly', nth: 3, weekday: 4 },
       title: 'VA Benefits and Claims Clinic',
-      time: '9:00 AM to 12:00 PM',
+      time: '9:00\u00A0AM to 12:00\u00A0PM',
       location: 'Freedom Ridge VRC, Suite 200',
       category: 'Benefits',
       registration: 'walk-in',
@@ -475,7 +477,7 @@ export const siteConfig = {
       // First Saturday of every third month, anchored to March.
       schedule: { kind: 'monthly', nth: 1, weekday: 6, interval: 3, anchorMonth: 2 },
       title: 'Family Wellness and Resource Day',
-      time: '11:00 AM to 3:00 PM',
+      time: '11:00\u00A0AM to 3:00\u00A0PM',
       location: 'Liberty Commons Park, Sacramento',
       category: 'Wellness',
       registration: 'walk-in',
@@ -486,7 +488,7 @@ export const siteConfig = {
       // Last Friday, every month.
       schedule: { kind: 'monthly', nth: -1, weekday: 5 },
       title: 'Housing Stability Workshop',
-      time: '2:00 PM to 4:00 PM',
+      time: '2:00\u00A0PM to 4:00\u00A0PM',
       location: 'Freedom Ridge VRC, Suite 200',
       category: 'Housing',
       registration: 'rsvp',
@@ -497,7 +499,7 @@ export const siteConfig = {
       // First Tuesday, every month.
       schedule: { kind: 'monthly', nth: 1, weekday: 2 },
       title: 'Coffee and Connections Peer Breakfast',
-      time: '8:00 AM to 9:30 AM',
+      time: '8:00\u00A0AM to 9:30\u00A0AM',
       location: 'Freedom Ridge VRC, Suite 200',
       category: 'Wellness',
       registration: 'walk-in',
@@ -508,7 +510,7 @@ export const siteConfig = {
       // Fourth Thursday, every month.
       schedule: { kind: 'monthly', nth: 4, weekday: 4 },
       title: 'Women Veterans Circle',
-      time: '6:00 PM to 7:30 PM',
+      time: '6:00\u00A0PM to 7:30\u00A0PM',
       location: 'Freedom Ridge VRC, Suite 200',
       category: 'Wellness',
       registration: 'rsvp',
@@ -959,7 +961,7 @@ export const siteConfig = {
       schedule: { kind: 'annual', month: 5, day: 1 },
       when: 'latest',
       category: 'notice',
-      summary: 'Walk-in intake is available Saturdays 9:00 AM to 1:00 PM by appointment.',
+      summary: 'Walk-in intake is available Saturdays 9:00\u00A0AM to 1:00\u00A0PM by appointment.',
       fileUrl: '/documents/notices/2026-05-extended-hours-notice.pdf',
     },
   ] as SiteNotice[]),
