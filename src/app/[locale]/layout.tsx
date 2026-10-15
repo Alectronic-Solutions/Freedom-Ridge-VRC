@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { getSiteConfig, locales, type Locale } from '@/lib/i18n';
-import { jsonLd } from '@/lib/jsonLd';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import SkipToContent from '@/components/layout/SkipToContent';
@@ -79,62 +78,16 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       description: siteConfig.description,
       images: ['/og-image.png'],
     },
-    robots: { index: true, follow: true },
+    // Fictional organization: keep it out of search (see the UtilityBar notice).
+    robots: { index: false, follow: false },
     other: { 'hreflang-alternate': other },
   };
 }
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<Params> }) {
   const { locale } = (await params) as { locale: Locale };
-  const siteConfig = getSiteConfig(locale);
-
-  const orgJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'NGO',
-    name: siteConfig.name,
-    alternateName: siteConfig.shortName,
-    description: siteConfig.description,
-    url: `${siteConfig.url}/${locale}/`,
-    inLanguage: locale,
-    logo: `${siteConfig.url}/icon.svg`,
-    email: siteConfig.email,
-    telephone: siteConfig.phone,
-    foundingDate: String(siteConfig.founded),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: siteConfig.address.street,
-      addressLocality: siteConfig.address.city,
-      addressRegion: siteConfig.address.region,
-      postalCode: siteConfig.address.postalCode,
-      addressCountry: 'US',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: siteConfig.geo.latitude,
-      longitude: siteConfig.geo.longitude,
-    },
-    areaServed: [
-      'Sacramento', 'Elk Grove', 'Roseville', 'Folsom',
-      'Rancho Cordova', 'Citrus Heights', 'Greater Sacramento',
-    ],
-    openingHours: ['Mo-Th 08:00-18:00', 'Fr 08:00-16:00', 'Sa 09:00-13:00'],
-    nonprofitStatus: 'Nonprofit501c3',
-    knowsAbout: [
-      'VA benefits and claims',
-      'Veteran housing and homelessness',
-      'Veteran employment and training',
-      'Veteran mental health',
-    ],
-    sameAs: [siteConfig.social.facebook, siteConfig.social.instagram, siteConfig.social.linkedin],
-    // Free to the veteran at the point of service, which is the single most
-    // common question we get and worth stating in the structured data too.
-    isAcceptingHealthInsurance: false,
-    publicAccess: true,
-  };
-
   return (
     <LocaleProvider locale={locale}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(orgJsonLd) }} />
       <ThemeProvider>
         <SkipToContent locale={locale} />
         {children}
