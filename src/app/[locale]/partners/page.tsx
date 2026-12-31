@@ -79,8 +79,8 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
           { label: t.getInvolved, href: `/${locale}/get-involved/` },
           { label: t.partners, href: `/${locale}/partners/` },
         ]}
-        image="/images/employment-hero-training.webp"
-        imagePosition="center 35%"
+        image="/images/trail-bridge.webp"
+        imagePosition="72% center"
       />
 
       {/* Partner types */}

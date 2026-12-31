@@ -92,10 +92,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
   const others = siteConfig.services.filter((s) => s.slug !== service.slug);
 
   const heroImages: Record<string, { src: string; position?: string }> = {
-    'benefits-claims': { src: '/images/benefits-claims-hero-paperwork.webp', position: 'center 20%' },
-    housing: { src: '/images/housing-hero-tents.webp', position: 'center 55%' },
-    employment: { src: '/images/employment-hero-training.webp', position: 'center 30%' },
-    'mental-health': { src: '/images/mental-health-hero-therapy.webp', position: 'center 30%' },
+    'benefits-claims': { src: '/images/trail-board.webp', position: '72% center' },
+    housing: { src: '/images/trail-cabin.webp', position: '72% center' },
+    employment: { src: '/images/trail-summit.webp', position: '72% 55%' },
+    'mental-health': { src: '/images/trail-bridge.webp', position: '72% center' },
   };
   const hero = heroImages[service.slug];
 

@@ -453,12 +453,12 @@ export const siteConfig = {
       slug: 'a-new-lease-marcus-road-home',
       schedule: { kind: 'relative', daysAgo: 6 },
       category: 'Housing',
-      title: 'A new lease and a new start: one veteran on the road home',
+      title: 'Three days to save his home: how one veteran did it',
       excerpt:
-        'Two days from an eviction notice, a Marine Corps veteran walked into our lobby. Six weeks later he had keys, a payment plan, and a landlord willing to vouch for him.',
+        'A Marine Corps veteran walked into our lobby with a three-day notice in his pocket. Six weeks later the back rent was paid and the lease was still his.',
       author: 'Janet Okoye, Director of Housing Services',
       readMinutes: 4,
-      image: '/images/housing-hero-tents.webp',
+      image: '/images/trail-cabin.webp',
       body: [
         'Marcus came in on a Thursday afternoon with a three-day notice folded in his jacket pocket. He had been current on rent for four years. Then a scheduling change at work cut his hours, and two months later the arithmetic stopped working.',
         'Our housing navigator did two things that same afternoon. She called the property manager to ask for a hold while a plan came together, and she pulled Marcus into the same-week emergency assistance queue. Neither step required him to prove he deserved help, and neither waited on a completed file.',
@@ -475,9 +475,9 @@ export const siteConfig = {
         'Our employer network grew this quarter, adding trades, logistics, and healthcare employers who interview veterans on site at the monthly job fair.',
       author: 'Sam Reyes, Director of Employment Programs',
       readMinutes: 3,
-      image: '/images/employment-hero-training.webp',
+      image: '/images/trail-summit.webp',
       body: [
-        'Twelve employers joined the Freedom Ridge hiring network this quarter, bringing the total past eighty. The new partners skew toward skilled trades, warehouse and logistics operations, and regional healthcare systems, which together account for most of the openings our career team sees filled within thirty days.',
+        'Twelve employers joined the Freedom Ridge hiring network this quarter. The new partners skew toward skilled trades, warehouse and logistics operations, and regional healthcare systems, which together account for most of the openings our career team sees filled within thirty days.',
         'Being a partner is a commitment, not a logo placement. Partners agree to interview qualified veteran candidates on site at the monthly job fair, to give our career coaches direct feedback when a candidate is not selected, and to translate their own job descriptions out of internal jargon so a transitioning service member can tell whether they qualify.',
         'That feedback loop is the part employers underestimate. When a hiring manager tells a coach exactly why a candidate stalled, the next five candidates arrive better prepared. Over a year, that has moved our thirty-day placement rate more than any single resume workshop.',
         'If your company hires in the Sacramento region, the partnership interest form takes about five minutes and there is no cost to join.',
@@ -492,7 +492,7 @@ export const siteConfig = {
         'Waiting on a decision is the hardest part of a VA claim. Our accredited officers explain what actually moves a file forward, and what quietly stalls one.',
       author: 'Carlos Marrero, Director of Benefits',
       readMinutes: 5,
-      image: '/images/benefits-claims-hero-paperwork.webp',
+      image: '/images/trail-board.webp',
       body: [
         'The most common question at our benefits clinic is some version of "why is this taking so long?" The honest answer is that most delays trace back to evidence rather than queue position, and evidence is the part you and your service officer can still influence after a claim is filed.',
         'Three things reliably stall a file. Missing private medical records, because the VA will request them but will not chase them indefinitely. A missed examination appointment, which can close a claim outright. And a nexus that is implied rather than stated, where the record shows a condition but nothing connects it to service.',
@@ -506,15 +506,15 @@ export const siteConfig = {
       category: 'Mental Health',
       title: 'Peer support groups expand to four nights a week',
       excerpt:
-        'Demand outgrew the room. Veteran-led groups now run Monday through Thursday, with a dedicated women veterans circle and a new group for caregivers.',
+        'Demand outgrew the room. Veteran-led groups now run Monday through Thursday, with a monthly women veterans circle and a new group for caregivers.',
       author: 'Wayne Foster, Lead Peer Support Specialist',
       readMinutes: 3,
-      image: '/images/mental-health-hero-therapy.webp',
+      image: '/images/trail-bridge.webp',
       body: [
         'For most of last year our peer groups met twice a week and the room was full. People were sitting on the radiator. That is a good problem and a real one, because a group that feels crowded stops feeling safe, and a group that does not feel safe stops working.',
-        'Groups now run Monday through Thursday. Monday and Wednesday remain open groups, meaning anyone can walk in without contacting us first. Tuesday is the caregivers group, which is new, and which exists because the person driving a veteran to appointments is carrying something too. Thursday is the women veterans circle.',
+        'Groups now run Monday through Thursday. Monday, Wednesday, and most Thursdays are open groups, meaning anyone can walk in without contacting us first. Tuesday is the caregivers group, which is new, and which exists because the person driving a veteran to appointments is carrying something too. The fourth Thursday of each month is the women veterans circle.',
         'Every group is led by a veteran, not a clinician. Our clinical team is down the hall and available, and a peer leader will walk someone to that door when it is the right call, but the room itself belongs to people who have been where you are sitting.',
-        'There is no intake requirement and no cost. Show up, or call ahead if you would rather someone meet you at the door the first time.',
+        'There is no intake requirement and no cost. Show up to an open group, or call ahead if you would rather someone meet you at the door the first time.',
       ],
     },
     {
@@ -528,7 +528,7 @@ export const siteConfig = {
       readMinutes: 4,
       image: '/images/about-hero-flag.webp',
       body: [
-        'Every year we publish the full annual report and the Form 990 rather than a summary with the uncomfortable parts removed. Both are linked from the transparency page, and both are worth more of your attention than this article.',
+        'Every year we publish the full annual report and the Form 990 rather than a summary with the uncomfortable parts removed. Both have their place on the transparency page, and both are worth more of your attention than this article.',
         'The headline number: 84 cents of every dollar went directly to veteran programs. Nine cents went to fundraising, which is what generates the next year of program funding, and seven cents went to administration, which is what keeps the doors open and the audit clean.',
         'Program spending broke down about as you would expect from the demand we see. Housing assistance was the largest single line, followed by benefits and claims staffing, then mental health services, then employment programs. Housing is expensive because rent is expensive, and because keeping someone housed for a year costs far less than rehousing them twice.',
         'We are audited annually by an independent firm, and our board reviews the budget quarterly in public session. Meeting agendas and approved minutes are posted on the notices page before and after each meeting.',
@@ -584,7 +584,7 @@ export const siteConfig = {
       role: 'Director of Benefits, VA-Accredited Officer',
       initials: 'CM',
       photo: '/images/team/carlos-marrero.webp',
-      bio: 'A VA-accredited service officer since 2011 who has personally filed more than 1,400 claims. Carlos trains every new officer on the same rule: read the whole file before you touch a form.',
+      bio: 'A VA-accredited service officer since 2011. Carlos trains every new officer on the same rule: read the whole file before you touch a form.',
     },
     {
       name: 'Janet Okoye',

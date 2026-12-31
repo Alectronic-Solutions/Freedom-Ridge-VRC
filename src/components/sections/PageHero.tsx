@@ -59,7 +59,8 @@ export default function PageHero({
         <ParallaxPhoto
           {...responsiveImage(image)}
           position={imagePosition}
-          scrimOpacity={0.8}
+          scrim={image.startsWith('/images/trail-') ? 'var(--model-scrim)' : undefined}
+          scrimOpacity={image.startsWith('/images/trail-') ? 1 : 0.8}
           factor={0}
           priority
         />

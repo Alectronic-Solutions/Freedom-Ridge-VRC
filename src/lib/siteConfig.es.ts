@@ -383,12 +383,12 @@ export const siteConfigEs: SiteConfig = {
       slug: 'a-new-lease-marcus-road-home',
       schedule: { kind: 'relative', daysAgo: 6 },
       category: 'Vivienda',
-      title: 'Un nuevo contrato y un nuevo comienzo: un veterano de regreso a casa',
+      title: 'Tres días para salvar su hogar: cómo lo logró un veterano',
       excerpt:
-        'A dos días de un aviso de desalojo, un veterano del Cuerpo de Marines entró a nuestra recepción. Seis semanas después tenía llaves, un plan de pagos y un propietario dispuesto a respaldarlo.',
+        'Un veterano del Cuerpo de Marines entró a nuestra recepción con un aviso de tres días en el bolsillo. Seis semanas después la renta atrasada estaba pagada y el contrato seguía siendo suyo.',
       author: 'Janet Okoye, Directora de Servicios de Vivienda',
       readMinutes: 4,
-      image: '/images/housing-hero-tents.webp',
+      image: '/images/trail-cabin.webp',
       body: [
         'Marcus llegó un jueves por la tarde con un aviso de tres días doblado en el bolsillo de su chaqueta. Había estado al corriente con la renta durante cuatro años. Después un cambio de horario en el trabajo le recortó las horas, y dos meses más tarde las cuentas dejaron de cuadrar.',
         'Nuestra navegadora de vivienda hizo dos cosas esa misma tarde. Llamó a la administradora de la propiedad para pedir una pausa mientras se armaba un plan, e incorporó a Marcus a la fila de asistencia de emergencia de la misma semana. Ninguno de los dos pasos le exigió demostrar que merecía ayuda, y ninguno esperó a tener un expediente completo.',
@@ -405,9 +405,9 @@ export const siteConfigEs: SiteConfig = {
         'Nuestra red de empleadores creció este trimestre, sumando oficios, logística y salud, todos entrevistando veteranos en la feria de empleo mensual.',
       author: 'Sam Reyes, Director de Programas de Empleo',
       readMinutes: 3,
-      image: '/images/employment-hero-training.webp',
+      image: '/images/trail-summit.webp',
       body: [
-        'Doce empleadores se unieron a la red de contratación de Freedom Ridge este trimestre, superando el total de ochenta. Los nuevos aliados se concentran en oficios especializados, operaciones de almacén y logística, y sistemas regionales de salud, que en conjunto representan la mayoría de las vacantes que nuestro equipo de carreras ve cubiertas en menos de treinta días.',
+        'Doce empleadores se unieron a la red de contratación de Freedom Ridge este trimestre. Los nuevos aliados se concentran en oficios especializados, operaciones de almacén y logística, y sistemas regionales de salud, que en conjunto representan la mayoría de las vacantes que nuestro equipo de carreras ve cubiertas en menos de treinta días.',
         'Ser aliado es un compromiso, no la colocación de un logotipo. Los aliados aceptan entrevistar a candidatos veteranos calificados en la feria de empleo mensual, dar retroalimentación directa a nuestros asesores cuando un candidato no es seleccionado, y traducir sus propias descripciones de puesto fuera de la jerga interna para que un militar en transición pueda saber si califica.',
         'Ese ciclo de retroalimentación es la parte que los empleadores subestiman. Cuando un gerente de contratación le dice a un asesor exactamente por qué un candidato se quedó atrás, los siguientes cinco candidatos llegan mejor preparados. En un año, eso ha movido nuestra tasa de colocación a treinta días más que cualquier taller de currículum.',
         'Si su empresa contrata en la región de Sacramento, el formulario de interés en alianza toma unos cinco minutos y no tiene costo.',
@@ -422,7 +422,7 @@ export const siteConfigEs: SiteConfig = {
         'Esperar una decisión es la parte más difícil de un reclamo del VA. Nuestros oficiales acreditados explican qué hace avanzar un expediente y qué lo detiene en silencio.',
       author: 'Carlos Marrero, Director de Beneficios',
       readMinutes: 5,
-      image: '/images/benefits-claims-hero-paperwork.webp',
+      image: '/images/trail-board.webp',
       body: [
         'La pregunta más común en nuestra clínica de beneficios es alguna versión de "¿por qué está tardando tanto?". La respuesta honesta es que la mayoría de las demoras se deben a la evidencia y no al lugar en la fila, y la evidencia es la parte que usted y su oficial de servicio todavía pueden influir después de presentar el reclamo.',
         'Tres cosas detienen un expediente de forma constante. Expedientes médicos privados faltantes, porque el VA los solicita pero no los persigue indefinidamente. Una cita de examen a la que no se asiste, que puede cerrar un reclamo por completo. Y un nexo que se da por implícito en lugar de declararse, cuando el expediente muestra una condición pero nada la conecta con el servicio.',
@@ -436,15 +436,15 @@ export const siteConfigEs: SiteConfig = {
       category: 'Salud Mental',
       title: 'Los grupos de apoyo entre pares se amplían a cuatro noches por semana',
       excerpt:
-        'La demanda superó el espacio. Los grupos dirigidos por veteranos ahora se reúnen de lunes a jueves, con un círculo para mujeres veteranas y un grupo nuevo para cuidadores.',
+        'La demanda superó el espacio. Los grupos dirigidos por veteranos ahora se reúnen de lunes a jueves, con un círculo mensual para mujeres veteranas y un grupo nuevo para cuidadores.',
       author: 'Wayne Foster, Especialista Principal de Apoyo entre Pares',
       readMinutes: 3,
-      image: '/images/mental-health-hero-therapy.webp',
+      image: '/images/trail-bridge.webp',
       body: [
         'Durante casi todo el año pasado nuestros grupos se reunían dos veces por semana y la sala estaba llena. La gente se sentaba en el radiador. Ese es un buen problema y también uno real, porque un grupo que se siente apretado deja de sentirse seguro, y un grupo que no se siente seguro deja de funcionar.',
-        'Los grupos ahora se reúnen de lunes a jueves. Lunes y miércoles siguen siendo grupos abiertos, es decir que cualquiera puede llegar sin avisarnos antes. El martes es el grupo de cuidadores, que es nuevo, y que existe porque la persona que lleva a un veterano a sus citas también está cargando algo. El jueves es el círculo de mujeres veteranas.',
+        'Los grupos ahora se reúnen de lunes a jueves. Los lunes, los miércoles y casi todos los jueves son grupos abiertos, es decir que cualquiera puede llegar sin avisarnos antes. El martes es el grupo de cuidadores, que es nuevo, y que existe porque la persona que lleva a un veterano a sus citas también está cargando algo. El cuarto jueves de cada mes es el círculo de mujeres veteranas.',
         'Cada grupo lo dirige un veterano, no un clínico. Nuestro equipo clínico está al final del pasillo y disponible, y un líder de pares acompañará a alguien hasta esa puerta cuando sea lo correcto, pero la sala misma pertenece a personas que han estado donde usted está sentado.',
-        'No hay requisito de admisión ni costo. Solo preséntese, o llame antes si prefiere que alguien lo reciba en la puerta la primera vez.',
+        'No hay requisito de admisión ni costo. Solo preséntese a un grupo abierto, o llame antes si prefiere que alguien lo reciba en la puerta la primera vez.',
       ],
     },
     {
@@ -458,7 +458,7 @@ export const siteConfigEs: SiteConfig = {
       readMinutes: 4,
       image: '/images/about-hero-flag.webp',
       body: [
-        'Cada año publicamos el informe anual completo y el Formulario 990, en lugar de un resumen con las partes incómodas eliminadas. Ambos están enlazados desde la página de transparencia, y ambos merecen más atención que este artículo.',
+        'Cada año publicamos el informe anual completo y el Formulario 990, en lugar de un resumen con las partes incómodas eliminadas. Ambos tienen su lugar en la página de transparencia, y ambos merecen más atención que este artículo.',
         'La cifra principal: 84 centavos de cada dólar fueron directamente a programas para veteranos. Nueve centavos fueron a recaudación de fondos, que es lo que genera el financiamiento de programas del año siguiente, y siete centavos a administración, que es lo que mantiene las puertas abiertas y la auditoría limpia.',
         'El gasto en programas se repartió más o menos como se esperaría según la demanda que vemos. La asistencia de vivienda fue la partida más grande, seguida por el personal de beneficios y reclamos, luego los servicios de salud mental, y después los programas de empleo. La vivienda es cara porque la renta es cara, y porque mantener a alguien en su hogar durante un año cuesta mucho menos que reubicarlo dos veces.',
         'Nos audita anualmente una firma contable independiente, y nuestra junta revisa el presupuesto cada trimestre en sesión pública. Las agendas y las minutas aprobadas se publican en la página de avisos antes y después de cada reunión.',
@@ -512,7 +512,7 @@ export const siteConfigEs: SiteConfig = {
       role: 'Director de Beneficios, Oficial Acreditado por el VA',
       initials: 'CM',
       photo: '/images/team/carlos-marrero.webp',
-      bio: 'Oficial de servicio acreditado por el VA desde 2011, ha presentado personalmente más de 1,400 reclamos. Carlos capacita a cada oficial nuevo con la misma regla: lea el expediente completo antes de tocar un formulario.',
+      bio: 'Oficial de servicio acreditado por el VA desde 2011. Carlos capacita a cada oficial nuevo con la misma regla: lea el expediente completo antes de tocar un formulario.',
     },
     {
       name: 'Janet Okoye',

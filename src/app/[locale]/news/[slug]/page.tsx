@@ -102,7 +102,7 @@ export default async function NewsArticlePage({ params }: { params: Promise<Para
           { label: story.title, href: `/${locale}/news/${slug}/` },
         ]}
         image={story.image}
-        imagePosition="center 40%"
+        imagePosition={story.image.startsWith('/images/trail-') ? '72% center' : 'center 40%'}
       />
 
       <article className="section-tight" style={{ background: 'var(--bg-primary)' }}>

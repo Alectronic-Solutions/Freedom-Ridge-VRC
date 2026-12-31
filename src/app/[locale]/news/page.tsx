@@ -96,7 +96,7 @@ export default async function NewsPage({ params }: { params: Promise<Params> }) 
         <div className="section-inner">
           <article className="card news-lead">
             <div className="news-lead-media">
-              <ParallaxPhoto {...responsiveImage(lead.image)} scrimOpacity={0} factor={0.12} priority />
+              <ParallaxPhoto {...responsiveImage(lead.image)} position="74% center" scrimOpacity={0} factor={0.12} priority />
             </div>
             <div className="news-lead-body">
               <p className="news-meta">

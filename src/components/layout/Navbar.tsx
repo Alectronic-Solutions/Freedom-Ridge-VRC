@@ -201,7 +201,7 @@ export default function Navbar() {
           >
             Freedom Ridge
             <span className="navbar-brand-sub" style={{ fontWeight: 700, color: 'var(--accent-500)' }}>
-              VETERANS RESOURCE CENTER
+              Veterans Resource Center
             </span>
           </span>
         </Link>

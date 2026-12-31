@@ -31,7 +31,7 @@ const copy = {
     meetingsLink: 'are published on the notices page',
     docsHeading: 'Documents and filings',
     docsBody:
-      'On a live site this section would link the audited financial statements, the IRS Form 990, and the annual report as downloadable PDFs. This is a demonstration site, so those filings do not exist.',
+      'The audited financial statements, IRS Form 990, and annual report are listed here as PDFs once they are filed. This is a sample website for a fictional organization, so there are no filings to download.',
     fictionNote: 'All figures, board members, and financial details on this page are fictional demonstration content.',
     questions: 'Questions about our finances or governance?',
     contact: 'Contact us',
@@ -58,7 +58,7 @@ const copy = {
     meetingsLink: 'se publican en la página de avisos',
     docsHeading: 'Documentos y declaraciones',
     docsBody:
-      'En un sitio real, esta sección enlazaría los estados financieros auditados, el Formulario 990 del IRS y el informe anual como archivos PDF. Este es un sitio de demostración, así que esas declaraciones no existen.',
+      'Los estados financieros auditados, el Formulario 990 del IRS y el informe anual aparecen aquí en PDF una vez presentados. Este es un sitio de muestra de una organización ficticia, así que no hay declaraciones para descargar.',
     fictionNote: 'Todas las cifras, miembros de la junta y detalles financieros de esta página son contenido ficticio de demostración.',
     questions: '¿Tiene preguntas sobre nuestras finanzas o gobernanza?',
     contact: 'Contáctenos',

@@ -251,7 +251,7 @@ summary:focus-visible,
   background: linear-gradient(to bottom, var(--flag-red) 0 3px, var(--flag-navy) 3px 5px);
 }
 
-/* Heritage section label: red chevron tick + uppercase slab. */
+/* Heritage section label: red chevron tick + slab. */
 .section-label {
   display: inline-flex;
   align-items: center;
@@ -938,6 +938,13 @@ summary:focus-visible,
   border-bottom: 1px solid var(--border-subtle);
 }
 
+/* Headers that show the ridge model: the picture is already navy, so the scrim
+   only darkens the side the words sit on. Phones stack words over all of it. */
+:root { --model-scrim: rgba(14, 24, 48, 0.8); }
+@media (min-width: 900px) {
+  :root { --model-scrim: linear-gradient(90deg, rgba(14, 24, 48, 0.94) 0%, rgba(14, 24, 48, 0.86) 38%, rgba(14, 24, 48, 0.1) 66%, rgba(14, 24, 48, 0) 100%); }
+}
+
 /* Photo variant: faded parallax photo behind a navy scrim, same oversized-
    layer trick as .cta-bg-parallax, so the heading stays cream/AA-contrast. */
 .page-header-photo {
@@ -1021,7 +1028,7 @@ summary:focus-visible,
 .navbar-brand-name { font-size: clamp(17px, 4.8vw, 19px); white-space: nowrap; }
 /* The tagline only shows where it fits at a readable 13px. On phones it had
    to shrink to 8.5px to clear the search and Menu buttons, well under the
-   13px floor for uppercase labels. The link's aria-label carries the full
+   14px floor for text people read. The link's aria-label carries the full
    name, and the hero and footer spell it out, so phones get the shield and
    wordmark alone. */
 .navbar-brand-sub { display: none; }
@@ -1029,8 +1036,9 @@ summary:focus-visible,
   .navbar-brand-name { font-size: 18px; }
   .navbar-brand-sub {
     display: block;
-    font-size: 13px;
-    letter-spacing: 0.1em;
+    margin-top: 2px;
+    font-size: 14px;
+    letter-spacing: 0;
     white-space: nowrap;
   }
 }
