@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { getSiteConfig, localizedHref } from '@/lib/i18n';
 import { useLocale } from '@/components/ui/LocaleProvider';
 import Logo from '@/components/ui/Logo';
-import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import PostalAddress from '@/components/ui/PostalAddress';
 
 /* inline-block + vertical padding so each footer link is a >=24px tall tap
@@ -233,17 +233,6 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
-              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label={`Facebook ${t.newTab}`} className="theme-toggle">
-                <Facebook size={16} aria-hidden="true" />
-              </a>
-              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${t.newTab}`} className="theme-toggle">
-                <Instagram size={16} aria-hidden="true" />
-              </a>
-              <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn ${t.newTab}`} className="theme-toggle">
-                <Linkedin size={16} aria-hidden="true" />
-              </a>
-            </div>
           </div>
         </div>
 

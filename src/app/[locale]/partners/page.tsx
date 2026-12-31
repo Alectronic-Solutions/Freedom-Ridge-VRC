@@ -15,16 +15,13 @@ const copy = {
     title: 'Partner With Us',
     description:
       'Employers, landlords, congregations, and service providers: join the Freedom Ridge partner network and open doors for Sacramento-area veterans.',
-    heroLabel: 'Partners',
     heroTitle: 'The programs only work because other people say yes',
     heroIntro: 'We do not build housing or create jobs. We connect veterans to the people who do. That network is the actual product, and it is built one commitment at a time.',
     home: 'Home',
     getInvolved: 'Get Involved',
     partners: 'Partners',
-    typesLabel: 'Ways to partner',
     typesHeading: 'What we ask, and what you get',
     whatWeAsk: 'What we ask',
-    networkLabel: 'Our network',
     networkHeading: 'Organizations standing with us',
     groups: { employer: 'Employers', housing: 'Housing partners', community: 'Community and service partners' } as Record<PartnerKind, string>,
     fictionNote: 'These partner organizations are fictional, part of this demonstration site.',
@@ -37,16 +34,13 @@ const copy = {
     title: 'Sea Nuestro Aliado',
     description:
       'Empleadores, propietarios, congregaciones y proveedores de servicios: únase a la red de aliados de Freedom Ridge y abra puertas para los veteranos del área de Sacramento.',
-    heroLabel: 'Aliados',
     heroTitle: 'Los programas funcionan porque otras personas dicen que sí',
     heroIntro: 'No construimos viviendas ni creamos empleos. Conectamos a los veteranos con quienes sí lo hacen. Esa red es el verdadero producto, y se construye un compromiso a la vez.',
     home: 'Inicio',
     getInvolved: 'Participa',
     partners: 'Aliados',
-    typesLabel: 'Formas de aliarse',
     typesHeading: 'Lo que pedimos, y lo que usted recibe',
     whatWeAsk: 'Lo que pedimos',
-    networkLabel: 'Nuestra red',
     networkHeading: 'Organizaciones que nos acompañan',
     groups: { employer: 'Empleadores', housing: 'Aliados de vivienda', community: 'Aliados comunitarios y de servicios' } as Record<PartnerKind, string>,
     fictionNote: 'Estas organizaciones aliadas son ficticias, parte de este sitio de demostración.',
@@ -78,7 +72,6 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
     <PageShell locale={locale} source="src/app/[locale]/partners/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[
@@ -94,7 +87,6 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
       <section aria-labelledby="types-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div className="section-inner">
           <div style={{ maxWidth: 620, marginBottom: 28 }}>
-            <p className="section-label">{t.typesLabel}</p>
             <h2 id="types-heading" style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.2rem)', fontWeight: 800, margin: 0 }}>
               {t.typesHeading}
             </h2>
@@ -107,7 +99,7 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
                 </div>
                 <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>{p.title}</h3>
                 <p style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 16 }}>{p.text}</p>
-                <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 8px' }}>
+                <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', margin: '0 0 8px' }}>
                   {t.whatWeAsk}
                 </p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
@@ -133,7 +125,6 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
       <section aria-labelledby="network-heading" className="section-tight" style={{ background: 'var(--bg-secondary)' }}>
         <div className="section-inner">
           <div style={{ maxWidth: 620, marginBottom: 28 }}>
-            <p className="section-label">{t.networkLabel}</p>
             <h2 id="network-heading" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 800, margin: 0 }}>
               {t.networkHeading}
             </h2>
@@ -141,7 +132,7 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
             {kinds.map((kind) => (
               <div key={kind}>
-                <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--accent-500)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 12 }}>
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--accent-500)', marginBottom: 12 }}>
                   {t.groups[kind]}
                 </h3>
                 <ul className="partner-roster">

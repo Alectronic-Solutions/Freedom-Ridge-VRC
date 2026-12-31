@@ -29,7 +29,7 @@ export const siteConfigEs: SiteConfig = {
 
   url: 'https://alectronic-solutions.github.io/Freedom-Ridge-VRC',
 
-  email: 'connect@freedomridgevrc.org',
+  email: 'connect@freedomridgevrc.example',
   phone: '(916) 555-0142',
   phoneHref: '+19165550142',
   address: {
@@ -144,11 +144,6 @@ export const siteConfigEs: SiteConfig = {
         'Beneficios para sobrevivientes y dependientes (DIC)',
         'Solicitudes de expedientes y recopilación de evidencia',
       ],
-      outcomes: [
-        { stat: '3,900+', label: 'reclamos presentados desde 2009' },
-        { stat: '92%', label: 'tasa de aprobación en el primer intento' },
-        { stat: '$0', label: 'de costo para cada veterano' },
-      ],
       subPrograms: [
         {
           name: 'Compensación por Discapacidad',
@@ -184,11 +179,6 @@ export const siteConfigEs: SiteConfig = {
         'Alcance comunitario a personas sin hogar',
         'Referencias y coordinación con HUD-VASH y SSVF',
         'Mediación con propietarios y prevención de desalojos',
-      ],
-      outcomes: [
-        { stat: '640+', label: 'veteranos con vivienda cada año' },
-        { stat: '24 hrs', label: 'de respuesta promedio en emergencias' },
-        { stat: '88%', label: 'siguen con vivienda a los 12 meses' },
       ],
       subPrograms: [
         {
@@ -226,11 +216,6 @@ export const siteConfigEs: SiteConfig = {
         'Ferias de empleo mensuales',
         'Orientación para pequeños negocios y emprendimiento',
       ],
-      outcomes: [
-        { stat: '1,200+', label: 'veteranos colocados en empleos' },
-        { stat: '80+', label: 'empleadores aliados listos para veteranos' },
-        { stat: '$54k', label: 'salario inicial promedio' },
-      ],
       subPrograms: [
         {
           name: 'Asesoría de Carrera',
@@ -267,11 +252,6 @@ export const siteConfigEs: SiteConfig = {
         'Conexión directa con la Línea de Crisis para Veteranos',
         'Programas de bienestar, atención plena y ejercicio adaptativo',
       ],
-      outcomes: [
-        { stat: '5,100+', label: 'sesiones de consejería al año' },
-        { stat: '30+', label: 'grupos de apoyo dirigidos por pares' },
-        { stat: '100%', label: 'confidencial y sin juzgar' },
-      ],
       subPrograms: [
         {
           name: 'Consejería Individual',
@@ -294,10 +274,10 @@ export const siteConfigEs: SiteConfig = {
   ],
 
   stats: [
-    { value: '18,000+', label: 'Veteranos atendidos desde 2009' },
-    { value: '$26M', label: 'En beneficios obtenidos para veteranos' },
-    { value: '640+', label: 'Veteranos con vivienda cada año' },
-    { value: '1,200+', label: 'Carreras iniciadas' },
+    { value: 'Gratis', label: 'Todos los servicios, para todos los veteranos' },
+    { value: 'Un solo navegador', label: 'La misma persona desde su primera llamada hasta que todo esté estable' },
+    { value: 'Cuatro servicios', label: 'Beneficios, vivienda, trabajo y salud mental en un solo lugar' },
+    { value: 'Inglés y español', label: 'Por teléfono, en persona y en este sitio' },
   ],
 
   process: [
@@ -327,44 +307,6 @@ export const siteConfigEs: SiteConfig = {
   // de `role`: ninguna expresión regular en inglés reconoce "Ejército" ni
   // "Fuerza Aérea", así que deducirlo del texto degradaba tres de cada cuatro
   // insignias en español al emblema genérico.
-  testimonials: [
-    {
-      name: 'Ramona D.',
-      branch: 'army',
-      role: 'Veterana del Ejército de EE. UU.',
-      text: 'Encontraron beneficios que ni sabía que me correspondían y presentaron mi reclamo en una semana. Por fin me sentí escuchada.',
-    },
-    {
-      name: 'Marcus H.',
-      branch: 'usmc',
-      role: 'Veterano del Cuerpo de Marines de EE. UU.',
-      text: 'Estaba a dos días de perder mi apartamento. Mi navegador de vivienda tenía un plan esa misma tarde. Sigo en mi hogar.',
-    },
-    {
-      name: 'Trevor P.',
-      branch: 'navy',
-      role: 'Veterano de la Marina de EE. UU.',
-      text: 'El equipo de carreras me ayudó a convertir mi experiencia en logística en un empleo real. Nuevo salario, nuevo comienzo.',
-    },
-    {
-      name: 'Alicia G.',
-      branch: 'usaf',
-      role: 'Veterana de la Fuerza Aérea de EE. UU.',
-      text: 'El grupo de pares me dio personas que entienden. Por primera vez en años no me sentí sola.',
-    },
-    {
-      name: 'Dana W.',
-      branch: 'uscg',
-      role: 'Veterana de la Guardia Costera de EE. UU.',
-      text: 'Entré por ayuda con un solo formulario y salí con una consejera, un reclamo y un plan. Nadie me pasó de una oficina a otra.',
-    },
-    {
-      name: 'Curtis L.',
-      branch: 'guard',
-      role: 'Veterano de la Guardia Nacional de California',
-      text: 'Mi esposa vino conmigo y la trataron como parte de la misión. Eso importó más de lo que esperaba.',
-    },
-  ],
 
   // Las reglas de recurrencia deben ser idénticas a las de siteConfig.ts.
   events: [
@@ -460,7 +402,7 @@ export const siteConfigEs: SiteConfig = {
       category: 'Empleo',
       title: 'Doce nuevos empleadores aliados se suman a la red de contratación',
       excerpt:
-        'Nuestra red de empleadores superó los 80 aliados este trimestre, sumando oficios, logística y salud, todos entrevistando veteranos en la feria de empleo mensual.',
+        'Nuestra red de empleadores creció este trimestre, sumando oficios, logística y salud, todos entrevistando veteranos en la feria de empleo mensual.',
       author: 'Sam Reyes, Director de Programas de Empleo',
       readMinutes: 3,
       image: '/images/employment-hero-training.webp',
@@ -905,9 +847,4 @@ export const siteConfigEs: SiteConfig = {
     },
   ],
 
-  social: {
-    facebook: 'https://facebook.com/freedomridgevrc',
-    instagram: 'https://instagram.com/freedomridgevrc',
-    linkedin: 'https://linkedin.com/company/freedomridgevrc',
-  },
 };

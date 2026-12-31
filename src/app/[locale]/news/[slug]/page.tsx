@@ -95,7 +95,6 @@ export default async function NewsArticlePage({ params }: { params: Promise<Para
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd) }} />
       <PageHero
         locale={locale}
-        label={story.category}
         title={story.title}
         breadcrumb={[
           { label: t.home, href: `/${locale}/` },

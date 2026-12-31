@@ -13,13 +13,11 @@ const copy = {
     title: 'Financials and Governance',
     description:
       'Freedom Ridge Veterans Resource Center publishes its board roster, annual spending breakdown, audit practice, and public meeting schedule.',
-    heroLabel: 'Transparency',
     heroTitle: 'Look at the books',
     heroIntro: 'We ask people to fund free services on trust. The least we can do is show exactly where the money goes and who decides.',
     home: 'Home',
     about: 'About',
     transparency: 'Transparency',
-    moneyLabel: 'The money',
     moneyHeading: 'How the last fiscal year broke down',
     revenue: 'Total revenue',
     expenses: 'Total expenses',
@@ -27,7 +25,6 @@ const copy = {
     programHeading: 'Inside program spending',
     ofSpending: 'of total spending',
     ofProgram: 'of program spending',
-    boardLabel: 'Governance',
     boardHeading: 'Board of directors',
     boardIntro: 'The board sets policy, approves the budget, and meets quarterly in public session. Agendas are posted before each meeting and approved minutes after.',
     meetingsNote: 'Board meeting agendas and approved minutes',
@@ -43,13 +40,11 @@ const copy = {
     title: 'Finanzas y Gobernanza',
     description:
       'Freedom Ridge Veterans Resource Center publica la lista de su junta directiva, el desglose anual de gastos, su práctica de auditoría y el calendario de reuniones públicas.',
-    heroLabel: 'Transparencia',
     heroTitle: 'Revise las cuentas',
     heroIntro: 'Pedimos a la gente que financie servicios gratuitos por confianza. Lo mínimo que podemos hacer es mostrar con exactitud a dónde va el dinero y quién decide.',
     home: 'Inicio',
     about: 'Nosotros',
     transparency: 'Transparencia',
-    moneyLabel: 'El dinero',
     moneyHeading: 'Cómo se distribuyó el último año fiscal',
     revenue: 'Ingresos totales',
     expenses: 'Gastos totales',
@@ -57,7 +52,6 @@ const copy = {
     programHeading: 'Dentro del gasto en programas',
     ofSpending: 'del gasto total',
     ofProgram: 'del gasto en programas',
-    boardLabel: 'Gobernanza',
     boardHeading: 'Junta directiva',
     boardIntro: 'La junta establece las políticas, aprueba el presupuesto y se reúne cada trimestre en sesión pública. Las agendas se publican antes de cada reunión y las minutas aprobadas después.',
     meetingsNote: 'Las agendas y minutas aprobadas de la junta',
@@ -107,7 +101,6 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
     <PageShell locale={locale} source="src/app/[locale]/transparency/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[
@@ -123,7 +116,6 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
       <section aria-labelledby="money-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div className="section-inner">
           <div style={{ maxWidth: 640, marginBottom: 28 }}>
-            <p className="section-label">{t.moneyLabel}</p>
             <h2 id="money-heading" style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.2rem)', fontWeight: 800, margin: 0 }}>
               {t.moneyHeading}
             </h2>
@@ -174,7 +166,6 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
       <section aria-labelledby="board-heading" className="section-tight" style={{ background: 'var(--bg-secondary)' }}>
         <div className="section-inner">
           <div style={{ maxWidth: 640, marginBottom: 24 }}>
-            <p className="section-label">{t.boardLabel}</p>
             <h2 id="board-heading" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 800, margin: '0 0 12px' }}>
               {t.boardHeading}
             </h2>
@@ -186,7 +177,7 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
                 <Users size={18} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0, marginTop: 3 }} />
                 <div style={{ minWidth: 0 }}>
                   <p style={{ fontSize: 16, fontWeight: 700, margin: '0 0 2px', fontFamily: 'var(--font-heading)' }}>{m.name}</p>
-                  <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-500)', margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-500)', margin: '0 0 4px' }}>
                     {m.role}
                   </p>
                   <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{m.affiliation}</p>

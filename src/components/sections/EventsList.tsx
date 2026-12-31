@@ -87,7 +87,7 @@ export default function EventsList({ events, locale }: { events: ResolvedEvent[]
                     <div className="event-date-day">{day}</div>
                   </div>
                   <div className="event-card-body">
-                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{e.category}</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)' }}>{e.category}</span>
                     <h3 style={{ fontSize: 'clamp(18px, 4vw, 21px)', fontWeight: 800, margin: '4px 0 10px' }}>{e.title}</h3>
                     <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 14 }}>{e.description}</p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 20px', fontSize: 14, color: 'var(--text-secondary)' }}>

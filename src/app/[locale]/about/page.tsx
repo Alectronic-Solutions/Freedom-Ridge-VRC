@@ -13,44 +13,38 @@ const copy = {
     title: 'About Us',
     description:
       'Freedom Ridge Veterans Resource Center is a veteran-led 501(c)(3) nonprofit serving the Sacramento region since 2009. Meet our mission, values, and team.',
-    heroLabel: 'About us',
     heroTitle: 'Veteran-led, community-funded, built to serve',
     heroIntro: (founded: number) =>
-      `Since ${founded}, we have helped more than 18,000 veterans and families find benefits, homes, careers, and care in the Sacramento region.`,
+      `Since ${founded}, we have helped veterans and families in the Sacramento region find benefits, homes, careers, and care.`,
     home: 'Home',
     about: 'About',
-    missionLabel: 'Our mission',
     missionHeading: 'No veteran should have to fight the system alone',
     story1:
       'Freedom Ridge began in a single donated office with two volunteer service officers and a simple promise: if a veteran walks through the door, we help. Today our team of navigators, clinicians, and peer specialists carries that same promise across four connected programs so no one falls through the cracks between them.',
     story2:
       'We are an independent nonprofit, funded by grants and neighbors who believe those who served deserve a community that shows up for them in return.',
-    byTheNumbers: 'By the numbers',
+    byTheNumbers: 'At a glance',
     transparencyNote: 'We publish our board roster, spending breakdown, and audit practice in full.',
     transparencyLink: 'See financials and governance',
-    teamLabel: 'Our team',
     teamHeading: 'People who have walked the path',
   },
   es: {
     title: 'Nosotros',
     description:
       'Freedom Ridge Veterans Resource Center es una organización sin fines de lucro 501(c)(3) dirigida por veteranos que atiende la región de Sacramento desde 2009. Conozca nuestra misión, valores y equipo.',
-    heroLabel: 'Nosotros',
     heroTitle: 'Dirigidos por veteranos, financiados por la comunidad, hechos para servir',
     heroIntro: (founded: number) =>
-      `Desde ${founded}, hemos ayudado a más de 18,000 veteranos y familias a encontrar beneficios, vivienda, carreras y atención en la región de Sacramento.`,
+      `Desde ${founded}, hemos ayudado a veteranos y familias de la región de Sacramento a encontrar beneficios, vivienda, carreras y atención.`,
     home: 'Inicio',
     about: 'Nosotros',
-    missionLabel: 'Nuestra misión',
     missionHeading: 'Ningún veterano debería enfrentar el sistema solo',
     story1:
       'Freedom Ridge comenzó en una sola oficina donada con dos oficiales de servicio voluntarios y una promesa sencilla: si un veterano cruza la puerta, lo ayudamos. Hoy, nuestro equipo de navegadores, clínicos y especialistas en apoyo entre pares mantiene esa misma promesa a través de cuatro programas conectados para que nadie quede sin atención entre ellos.',
     story2:
       'Somos una organización independiente sin fines de lucro, financiada por subvenciones y vecinos que creen que quienes sirvieron merecen una comunidad que también los respalde.',
-    byTheNumbers: 'En números',
+    byTheNumbers: 'En pocas palabras',
     transparencyNote: 'Publicamos completa la lista de nuestra junta, el desglose de gastos y nuestra práctica de auditoría.',
     transparencyLink: 'Vea las finanzas y la gobernanza',
-    teamLabel: 'Nuestro equipo',
     teamHeading: 'Personas que han recorrido el mismo camino',
   },
 } as const;
@@ -74,7 +68,6 @@ export default async function AboutPage({ params }: { params: Promise<Params> })
     <PageShell locale={locale} source="src/app/[locale]/about/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro(siteConfig.founded)}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.about, href: `/${locale}/about/` }]}
@@ -86,7 +79,6 @@ export default async function AboutPage({ params }: { params: Promise<Params> })
       <section aria-labelledby="mission-heading" className="section" style={{ background: 'var(--bg-primary)' }}>
         <div style={{ display: 'grid', gap: 'clamp(28px, 4vw, 40px)', gridTemplateColumns: '1.4fr 1fr' }} className="about-cols section-inner">
           <div>
-            <p className="section-label">{t.missionLabel}</p>
             <h2 id="mission-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)', fontWeight: 800, marginBottom: 16 }}>
               {t.missionHeading}
             </h2>
@@ -127,7 +119,6 @@ export default async function AboutPage({ params }: { params: Promise<Params> })
       <section aria-labelledby="team-heading" className="section" style={{ background: 'var(--bg-secondary)' }}>
         <div className="section-inner">
           <div style={{ marginBottom: 36, maxWidth: 620 }}>
-            <p className="section-label">{t.teamLabel}</p>
             <h2 id="team-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.4rem)', fontWeight: 800, margin: 0 }}>
               {t.teamHeading}
             </h2>

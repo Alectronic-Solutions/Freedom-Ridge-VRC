@@ -252,15 +252,6 @@ summary:focus-visible,
   background: linear-gradient(to bottom, var(--flag-red) 0 3px, var(--flag-navy) 3px 5px);
 }
 
-/* Star row accent (SVG stars are placed in markup; this just spaces them). */
-.stars-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--flag-red);
-}
-.dark .stars-row { color: var(--accent-400); }
-
 /* Heritage section label: red chevron tick + uppercase slab. */
 .section-label {
   display: inline-flex;
@@ -268,11 +259,9 @@ summary:focus-visible,
   gap: 10px;
   font-size: 13.5px;
   color: var(--accent-500);
-  letter-spacing: 0.18em;
   font-weight: 700;
   margin-bottom: 16px;
   font-family: var(--font-heading);
-  text-transform: uppercase;
 }
 /* Label sitting on a photo behind a navy scrim. The scrim is translucent, so
    the effective backdrop depends on the photo: the red #EA6A5C we use on flat
@@ -360,66 +349,70 @@ summary:focus-visible,
   color: #F4EFE3;
 }
 
-/* Hero video background: three clips crossfading behind the hero copy.
-   Sits above the .field-navy fill (z 0) and below the hero content (z 1). */
-.hero-video-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-/* Oversized inner layer that translates on scroll for the parallax effect.
-   Extends 25% above (top -25%, height 150%) so the JS can shift the clips
-   down by up to 25% of the hero height without exposing a gap at the edges. */
-.hero-video-parallax {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -25%;
-  height: 150%;
-  will-change: transform;
-}
-.hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 1.2s ease;
-  will-change: opacity;
-}
-/* Cinematic scrim: full navy wash so cream text stays readable, deepened
-   toward the left/bottom text column by an overlaid gradient. */
-.hero-video-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(23, 35, 63, 0.86) 0%,
-      rgba(23, 35, 63, 0.7) 42%,
-      rgba(23, 35, 63, 0.5) 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(23, 35, 63, 0.78) 0%,
-      rgba(23, 35, 63, 0.4) 55%,
-      rgba(23, 35, 63, 0.55) 100%
-    );
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-video { transition: none; }
-}
-
-/* Process section: faded parallax photo behind the "how we help" cards.
-   Same oversized-layer trick as .hero-video-parallax so the JS-driven
-   translate never exposes an edge; background-size: cover + center keeps
-   the crop correct at every viewport width, including narrow mobile. */
-.process-section-wrap {
+/* Homepage hero: one still picture of the ridge at night. Words sit left of it
+   from 768px. On phones the picture follows the buttons. The navy matches the
+   edge of the picture, so there is no seam. */
+.hero {
   position: relative;
   overflow: hidden;
+  background: #030b1c;
+  color: #F4EFE3;
+  display: flex;
+  flex-direction: column;
 }
+.hero-pic { order: 1; }
+.hero-pic img { display: block; width: 100%; height: auto; }
+.hero-words { position: relative; width: 100%; padding: 44px var(--gutter) 8px; }
+.hero-words h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); font-weight: 700; line-height: 1.05; color: #F4EFE3; margin: 0 0 20px; max-width: 12em; }
+.hero-words > p { font-size: clamp(17px, 2vw, 19px); line-height: 1.6; color: #D3DAE8; margin: 0 0 30px; max-width: 33em; }
+@media (max-width: 767px) {
+  .hero-pic { margin-top: -6%; }
+  .hero-words { z-index: 1; }
+}
+@media (min-width: 768px) {
+  .hero { min-height: clamp(520px, 74vh, 760px); justify-content: center; }
+  .hero-pic { position: absolute; inset: 0; }
+  .hero-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+  .hero-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #030b1c 22%, rgba(3, 11, 28, 0.84) 42%, rgba(3, 11, 28, 0) 64%); }
+  .hero-words { padding-top: 64px; padding-bottom: 64px; }
+  .hero-words h1, .hero-words > p { max-width: min(33rem, 52%); }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .hero-words h1 { font-size: clamp(2.3rem, 4.6vw, 3rem); }
+}
+
+/* The trail: how getting help works, as a walk up the ridge. Always on the
+   parchment of the pictures, in both themes, so its inks are fixed too. */
+.trail { background: #ded5c6; color: #1B2A48; }
+.trail-head { padding: clamp(52px, 8vw, 92px) var(--gutter) clamp(28px, 4vw, 44px); }
+.trail-head h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; margin: 0 0 12px; color: inherit; max-width: 16em; }
+.trail-head p { font-size: clamp(17px, 2vw, 19px); margin: 0; max-width: 34em; color: #33425f; }
+.trail-stage { display: none; }
+.trail-stops { list-style: none; margin: 0; padding: 0; }
+.trail-stop img { display: block; width: 100%; height: auto; }
+.trail-stop .section-inner { padding: 0 var(--gutter); }
+.trail-words { padding: 22px 0 44px; }
+.trail-words h3 { font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.12; margin: 0 0 10px; color: #1B2A48; display: flex; gap: 0.5em; align-items: baseline; }
+.trail-num { color: #9A2327; }
+.trail-words p { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; margin: 0; color: #2b3a57; max-width: 30em; }
+@media (min-width: 600px) {
+  .trail-stop { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .trail-stop:nth-child(even) img { order: 1; }
+}
+@media (min-width: 900px) {
+  .trail[data-live] .trail-walk { position: relative; }
+  .trail[data-live] .trail-stage { display: block; position: sticky; top: 76px; height: calc(100vh - 76px); overflow: hidden; }
+  .trail[data-live] .trail-stage canvas { display: block; width: 100%; height: 100%; }
+  /* Parchment behind the words: solid where they sit, gone before the stop. */
+  .trail[data-live] .trail-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #ded5c6 0, rgba(222, 213, 198, 0) 90px), linear-gradient(90deg, rgba(222, 213, 198, 0.97) 30%, rgba(222, 213, 198, 0.8) 41%, rgba(222, 213, 198, 0) 56%); }
+  .trail[data-live] .trail-stops { position: relative; margin-top: calc(-100vh + 76px); }
+  .trail[data-live] .trail-stop { display: flex; align-items: center; min-height: 100vh; }
+  .trail[data-live] .trail-stop:not(:last-child) { margin-bottom: 30vh; }
+  .trail[data-live] .trail-stop img { display: none; }
+  .trail[data-live] .trail-stop .section-inner { width: 100%; }
+  .trail[data-live] .trail-words { max-width: min(25rem, 36vw); padding: 0; }
+}
+
 /* ParallaxPhoto: one set of rules for every faded photo backdrop (process
    band, closing CTA, events preview, page headers). The layer is oversized by
    20% top and bottom so the JS-driven translate never exposes an edge, and the
@@ -449,10 +442,6 @@ summary:focus-visible,
 .pp-scrim {
   position: absolute;
   inset: 0;
-}
-.process-section-content {
-  position: relative;
-  z-index: 1;
 }
 
 /* ============================================================
@@ -679,8 +668,7 @@ summary:focus-visible,
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
 .svc-rail-num {
-  font-family: var(--font-heading); font-size: 13px; font-weight: 800;
-  letter-spacing: 0.14em; font-variant-numeric: tabular-nums;
+  font-family: var(--font-heading); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
   color: var(--text-faint); transition: color 0.22s ease;
 }
 .svc-rail-label {
@@ -899,7 +887,7 @@ summary:focus-visible,
 
 /* Back to top */
 .back-to-top {
-  position: fixed; bottom: 24px; right: 24px;
+  position: fixed; bottom: 94px; right: 24px;
   width: 46px; height: 46px; border-radius: 6px;
   background: var(--flag-navy); border: 1px solid var(--border-strong);
   color: #F4EFE3; cursor: pointer;
@@ -1114,99 +1102,6 @@ summary:focus-visible,
    (a bare minmax(280px,...) overflows once the column is < 280px wide). */
 .auto-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
 
-/* Hero stat row: red vertical ticks between stats. Reflows 4-up -> 2-up
-   without leaving an orphan tick/indent on the first stat of a wrapped row. */
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  max-width: 820px;
-  margin: 0;
-  border-top: 1px solid rgba(244, 239, 227, 0.18);
-  padding-top: 26px;
-}
-.hero-stats > div { padding-left: 20px; border-left: 2px solid #EA6A5C; }
-.hero-stats > div:nth-child(2n + 1) { padding-left: 0; border-left: none; } /* first of 2-up rows */
-@media (min-width: 700px) {
-  .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .hero-stats > div:nth-child(2n + 1) { padding-left: 20px; border-left: 2px solid #EA6A5C; } /* restore */
-  .hero-stats > div:nth-child(4n + 1) { padding-left: 0; border-left: none; } /* first of 4-up row */
-}
-
-/* Hero video pause control. Bottom-right of the hero, above the scrim, cream
-   on a translucent navy chip so it reads over any frame of the footage. */
-.hero-video-toggle {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 16px;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(244, 239, 227, 0.45);
-  background: rgba(14, 24, 48, 0.55);
-  color: #F4EFE3;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-.hero-video-toggle:hover {
-  background: rgba(14, 24, 48, 0.85);
-  border-color: #F4EFE3;
-}
-
-/* Testimonial carousel. Slides share one grid cell, so the container is sized
-   by the tallest quote and never resizes mid-fade. */
-.tc { max-width: 640px; margin: 0 auto; }
-.tc-stack { display: grid; }
-.tc-slide {
-  grid-area: 1 / 1;
-  margin: 0;
-  padding: clamp(20px, 5vw, 32px) clamp(18px, 5vw, 30px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.9s ease;
-}
-.tc-slide[data-active='true'] { opacity: 1; pointer-events: auto; }
-/* The stacked slides overlap, so the resting card lift would fire for whichever
-   one happens to be on top rather than the visible one. */
-.tc-slide:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--border-subtle); }
-.tc-slide:hover::before { opacity: 0; }
-
-.tc-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin-top: 8px;
-}
-/* 10px dot, 44px target: the visual stays discreet while the hit area clears
-   WCAG 2.5.8 and the practical touch minimum. */
-.tc-dot {
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.tc-dot > span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1px solid var(--accent-500);
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-.tc-dot[aria-current='true'] > span { background: var(--accent-500); transform: scale(1.2); }
-.tc-dot:hover > span { background: var(--accent-500); }
-.tc-play { width: 36px; height: 36px; margin-left: 6px; }
-
 /* Service page sidebar. Sticky only while the two-column layout is live: once
    .service-cols collapses, the card is full width and pinning it would cover
    the content the visitor is scrolling toward. */
@@ -1280,7 +1175,7 @@ summary:focus-visible,
   border: 1px solid var(--border-mid);
   border-radius: 12px;
 }
-.event-date-month { font-size: 13px; font-weight: 700; color: var(--accent-500); letter-spacing: 0.08em; }
+.event-date-month { font-size: 13px; font-weight: 700; color: var(--accent-500); }
 .event-date-day { font-family: var(--font-heading); font-size: 30px; font-weight: 800; line-height: 1.3; color: var(--text-primary); }
 .event-card-sm { gap: 16px; padding: 22px; }
 .event-card-sm .event-date { width: 56px; padding: 8px 4px; border-radius: 10px; }
@@ -1327,8 +1222,6 @@ summary:focus-visible,
 .news-cat {
   font-weight: 700;
   color: var(--accent-500);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   font-size: 13px;
 }
 .news-lead {
@@ -1360,8 +1253,6 @@ summary:focus-visible,
   flex-shrink: 0;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--accent-500);
   border: 1px solid var(--border-mid);
   border-radius: 4px;
@@ -1724,8 +1615,6 @@ summary:focus-visible,
   font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--accent-500);
 }
 .nav-mobile-group-label[data-current='true'] { box-shadow: inset 3px 0 0 var(--flag-red); padding-left: 12px; }
@@ -1833,8 +1722,6 @@ summary:focus-visible,
 .on-this-page-heading {
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   margin: 0 0 8px;
   color: var(--text-primary);
 }
@@ -1887,8 +1774,6 @@ summary:focus-visible,
 .footer-heading {
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--accent-500);
   margin-bottom: 14px;
 }
@@ -2069,7 +1954,6 @@ textarea.field { resize: vertical; }
   .flag-rule,
   .nav-mobile-panel,
   .event-filter,
-  .tc-controls,
   .newsletter-form,
   .back-to-top,
   .skip-link,
@@ -2102,13 +1986,6 @@ textarea.field { resize: vertical; }
   }
 
   /* A carousel prints as one slide unless every slide is shown. */
-  .tc-stack { display: block !important; }
-  .tc-slide {
-    position: static !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    margin-bottom: 12px;
-  }
 
   /* Spell out where a link actually goes. Internal hrefs are relative and
      would print as noise, so only absolute URLs are expanded. */
@@ -2146,10 +2023,6 @@ textarea.field { resize: vertical; }
   .svc-rail::after,
   .values-rail-line::after,
   .share-fill,
-  .tc-dot[aria-current='true'] > span {
-    forced-color-adjust: none;
-    background: Highlight;
-  }
   .btn-primary,
   .btn-secondary,
   .btn-danger,
@@ -2177,6 +2050,5 @@ textarea.field { resize: vertical; }
   textarea:focus-visible,
   summary:focus-visible,
   [tabindex]:focus-visible { outline-color: Highlight; }
-  .hero-video-scrim,
   .pp-scrim { display: none; }
 }

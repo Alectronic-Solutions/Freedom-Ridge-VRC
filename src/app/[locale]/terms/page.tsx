@@ -11,7 +11,6 @@ const copy = {
   en: {
     title: 'Terms of Use',
     description: 'The terms that govern use of the Freedom Ridge Veterans Resource Center website.',
-    heroLabel: 'Terms',
     heroTitle: 'Terms of use',
     heroIntro: 'The basics of using this website. Plain language, no fine-print traps.',
     home: 'Home',
@@ -37,7 +36,6 @@ const copy = {
   es: {
     title: 'Términos de Uso',
     description: 'Los términos que rigen el uso del sitio web de Freedom Ridge Veterans Resource Center.',
-    heroLabel: 'Términos',
     heroTitle: 'Términos de uso',
     heroIntro: 'Lo esencial para usar este sitio web. Lenguaje claro, sin trampas en la letra pequeña.',
     home: 'Inicio',
@@ -81,7 +79,6 @@ export default async function TermsPage({ params }: { params: Promise<Params> })
     <PageShell locale={locale} source="src/app/[locale]/terms/page.tsx" usesConfig={false}>
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.terms, href: `/${locale}/terms/` }]}

@@ -15,14 +15,12 @@ const copy = {
     title: 'Veteran Resource Directory',
     description:
       'A curated directory of trusted veteran resources: crisis lines, VA benefits, housing programs, employment and education, and mental health support.',
-    heroLabel: 'Resources',
     heroTitle: 'Trusted resources, all in one place',
     heroIntro: 'We vet these links so you do not have to. If you cannot find what you need, call us and we will point you to the right door.',
     home: 'Home',
     resources: 'Resources',
     opensNewTab: '(opens in a new tab)',
     faqHeading: 'Common questions',
-    faqLabel: 'Good to know',
     needForm: 'Looking for a downloadable form instead of a link?',
     browseForms: 'Browse our forms library',
   },
@@ -30,14 +28,12 @@ const copy = {
     title: 'Directorio de Recursos para Veteranos',
     description:
       'Un directorio verificado de recursos confiables para veteranos: líneas de crisis, beneficios del VA, programas de vivienda, empleo y educación, y apoyo de salud mental.',
-    heroLabel: 'Recursos',
     heroTitle: 'Recursos confiables, todos en un solo lugar',
     heroIntro: 'Verificamos estos enlaces para que usted no tenga que hacerlo. Si no encuentra lo que necesita, llámenos y le indicaremos la puerta correcta.',
     home: 'Inicio',
     resources: 'Recursos',
     opensNewTab: '(se abre en una pestaña nueva)',
     faqHeading: 'Preguntas comunes',
-    faqLabel: 'Bueno saberlo',
     needForm: '¿Busca un formulario descargable en lugar de un enlace?',
     browseForms: 'Explore nuestra biblioteca de formularios',
   },
@@ -73,7 +69,6 @@ export default async function ResourcesPage({ params }: { params: Promise<Params
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }} />
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.resources, href: `/${locale}/resources/` }]}
@@ -115,7 +110,7 @@ export default async function ResourcesPage({ params }: { params: Promise<Params
         </div>
       </section>
 
-      <FAQ locale={locale} heading={t.faqHeading} label={t.faqLabel} />
+      <FAQ locale={locale} heading={t.faqHeading} />
       <CTASection locale={locale} />
     </PageShell>
   );

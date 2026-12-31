@@ -13,17 +13,14 @@ const copy = {
     title: 'Volunteer',
     description:
       'Volunteer with Freedom Ridge Veterans Resource Center in Sacramento: peer mentoring, front desk, event crew, career coaching, driving, and pro bono professional work.',
-    heroLabel: 'Volunteer',
     heroTitle: 'Bring what you have. We will find where it fits.',
     heroIntro: 'Some roles ask for four hours a month, some ask for an afternoon. All of them put you in the same room as the veterans we serve.',
     home: 'Home',
     getInvolved: 'Get Involved',
     volunteer: 'Volunteer',
-    rolesLabel: 'Open roles',
     rolesHeading: 'Where we need people',
     veteranOnly: 'Veterans only',
     commitment: 'Commitment',
-    stepsLabel: 'Getting started',
     stepsHeading: 'How it works',
     steps: [
       { n: '01', title: 'Send the application', text: 'Fill out the volunteer application on screen and print it, or just call us and we will go through it together.' },
@@ -40,17 +37,14 @@ const copy = {
     title: 'Voluntariado',
     description:
       'Sea voluntario en Freedom Ridge Veterans Resource Center en Sacramento: mentoría entre pares, recepción, equipo de eventos, asesoría de carrera, transporte y trabajo profesional pro bono.',
-    heroLabel: 'Voluntariado',
     heroTitle: 'Traiga lo que tenga. Nosotros encontramos dónde encaja.',
     heroIntro: 'Algunos roles piden cuatro horas al mes, otros piden una tarde. Todos lo ponen en la misma sala que los veteranos a quienes servimos.',
     home: 'Inicio',
     getInvolved: 'Participa',
     volunteer: 'Voluntariado',
-    rolesLabel: 'Roles disponibles',
     rolesHeading: 'Dónde necesitamos gente',
     veteranOnly: 'Solo veteranos',
     commitment: 'Compromiso',
-    stepsLabel: 'Para comenzar',
     stepsHeading: 'Cómo funciona',
     steps: [
       { n: '01', title: 'Envíe la solicitud', text: 'Llene la solicitud de voluntariado en pantalla e imprímala, o simplemente llámenos y la revisamos juntos.' },
@@ -85,7 +79,6 @@ export default async function VolunteerPage({ params }: { params: Promise<Params
     <PageShell locale={locale} source="src/app/[locale]/volunteer/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[
@@ -101,7 +94,6 @@ export default async function VolunteerPage({ params }: { params: Promise<Params
       <section aria-labelledby="roles-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div className="section-inner">
           <div style={{ maxWidth: 620, marginBottom: 28 }}>
-            <p className="section-label">{t.rolesLabel}</p>
             <h2 id="roles-heading" style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.2rem)', fontWeight: 800, margin: 0 }}>
               {t.rolesHeading}
             </h2>
@@ -132,7 +124,6 @@ export default async function VolunteerPage({ params }: { params: Promise<Params
       <section aria-labelledby="steps-heading" className="section-tight" style={{ background: 'var(--bg-secondary)' }}>
         <div className="section-inner">
           <div style={{ maxWidth: 620, marginBottom: 28 }}>
-            <p className="section-label">{t.stepsLabel}</p>
             <h2 id="steps-heading" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 800, margin: 0 }}>
               {t.stepsHeading}
             </h2>

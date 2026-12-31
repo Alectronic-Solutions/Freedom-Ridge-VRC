@@ -11,7 +11,6 @@ const copy = {
   en: {
     title: 'Nondiscrimination Notice',
     description: 'Freedom Ridge Veterans Resource Center does not discriminate. Read our nondiscrimination policy and how to file a complaint.',
-    heroLabel: 'Required notice',
     heroTitle: 'Nondiscrimination notice',
     heroIntro: 'Everyone who comes to us is treated fairly and with respect.',
     home: 'Home',
@@ -43,7 +42,6 @@ const copy = {
   es: {
     title: 'Aviso de No Discriminación',
     description: 'Freedom Ridge Veterans Resource Center no discrimina. Lea nuestra política de no discriminación y cómo presentar una queja.',
-    heroLabel: 'Aviso obligatorio',
     heroTitle: 'Aviso de no discriminación',
     heroIntro: 'Todas las personas que acuden a nosotros reciben un trato justo y respetuoso.',
     home: 'Inicio',
@@ -96,7 +94,6 @@ export default async function NondiscriminationPage({ params }: { params: Promis
     <PageShell locale={locale} source="src/app/[locale]/nondiscrimination/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.title, href: `/${locale}/nondiscrimination/` }]}

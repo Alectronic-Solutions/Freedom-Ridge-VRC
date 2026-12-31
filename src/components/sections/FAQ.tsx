@@ -5,29 +5,25 @@ import { ChevronDown } from 'lucide-react';
 import { getSiteConfig, type Locale } from '@/lib/i18n';
 
 const defaults = {
-  en: { heading: 'Frequently asked questions', label: 'Questions' },
-  es: { heading: 'Preguntas frecuentes', label: 'Preguntas' },
+  en: { heading: 'Frequently asked questions' },
+  es: { heading: 'Preguntas frecuentes' },
 } as const;
 
 export default function FAQ({
   locale,
   heading,
-  label,
 }: {
   locale: Locale;
   heading?: string;
-  label?: string;
 }) {
   const siteConfig = getSiteConfig(locale);
   const resolvedHeading = heading ?? defaults[locale].heading;
-  const resolvedLabel = label ?? defaults[locale].label;
   const [open, setOpen] = useState<number | null>(0);
 
   return (
     <section aria-labelledby="faq-heading" className="section" style={{ background: 'var(--bg-primary)' }}>
       <div style={{ maxWidth: 820, margin: '0 auto' }}>
         <div style={{ marginBottom: 32 }}>
-          <p className="section-label">{resolvedLabel}</p>
           <h2 id="faq-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: 0 }}>
             {resolvedHeading}
           </h2>

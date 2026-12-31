@@ -22,7 +22,6 @@ const copy = {
     services: 'Services',
     whatWeCanDo: 'What we can do for you',
     programsUnder: 'Programs under this service',
-    difference: 'The difference it makes',
     howToStart: 'How to get started',
     readyToStart: 'Ready to start?',
     readyBody: 'This service is free and confidential. Reach out and a navigator will follow up within one business day.',
@@ -39,7 +38,6 @@ const copy = {
     services: 'Servicios',
     whatWeCanDo: 'Lo que podemos hacer por usted',
     programsUnder: 'Programas bajo este servicio',
-    difference: 'La diferencia que esto hace',
     howToStart: 'Cómo comenzar',
     readyToStart: '¿Listo para comenzar?',
     readyBody: 'Este servicio es gratuito y confidencial. Comuníquese y un navegador le dará seguimiento dentro de un día hábil.',
@@ -106,7 +104,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(serviceJsonLd) }} />
       <PageHero
         locale={locale}
-        label={t.label}
         title={service.title}
         intro={service.description}
         breadcrumb={[
@@ -127,7 +124,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
               items={[
                 { id: 'offer-heading', label: t.whatWeCanDo },
                 ...(service.subPrograms?.length ? [{ id: 'programs-heading', label: t.programsUnder }] : []),
-                { id: 'difference-heading', label: t.difference },
                 { id: 'start-heading', label: t.howToStart },
               ]}
             />
@@ -173,17 +169,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                 </div>
               </>
             )}
-
-            {/* Outcomes */}
-            <h2 id="difference-heading" style={{ fontSize: 'clamp(20px, 4vw, 24px)', fontWeight: 700, margin: '40px 0 16px' }}>{t.difference}</h2>
-            <dl style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))', margin: 0 }}>
-              {service.outcomes.map((o) => (
-                <div key={o.label} className="card" style={{ padding: '20px 18px' }}>
-                  <dt style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(23px, 5vw, 28px)', fontWeight: 800, color: 'var(--accent-500)' }}>{o.stat}</dt>
-                  <dd style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{o.label}</dd>
-                </div>
-              ))}
-            </dl>
 
             <h2 id="start-heading" style={{ fontSize: 'clamp(20px, 4vw, 24px)', fontWeight: 700, margin: '40px 0 20px' }}>{t.howToStart}</h2>
             <StepList steps={siteConfig.process.map((p) => ({ title: p.title, body: p.description }))} />

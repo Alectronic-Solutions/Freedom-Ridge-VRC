@@ -15,14 +15,12 @@ const copy = {
     title: 'Get Involved: Donate, Volunteer, Partner',
     description:
       'Support Sacramento-area veterans. Donate to fund free services, volunteer your time or skills, or partner as an employer or landlord with Freedom Ridge VRC.',
-    heroLabel: 'Get involved',
     heroTitle: 'Stand with those who stood for us',
     heroIntro: 'Every service we offer is free because of people like you. Give, volunteer, or open a door. It all comes back to a veteran finding their footing.',
     home: 'Home',
     getInvolved: 'Get Involved',
     waysHeading: 'Ways to get involved',
     learnMore: 'Learn more',
-    impactLabel: 'Your impact',
     impactHeading: 'Where your gift goes',
     donationTiers: [
       { amount: '$50', impact: 'Covers document and records fees for a veteran filing a claim.' },
@@ -40,14 +38,12 @@ const copy = {
     title: 'Participa: Dona, Sé Voluntario, Sé Aliado',
     description:
       'Apoye a los veteranos del área de Sacramento. Done para financiar servicios gratuitos, sea voluntario con su tiempo o habilidades, o sea aliado como empleador o propietario con Freedom Ridge VRC.',
-    heroLabel: 'Participa',
     heroTitle: 'Acompañe a quienes nos acompañaron',
     heroIntro: 'Cada servicio que ofrecemos es gratuito gracias a personas como usted. Done, sea voluntario, o abra una puerta. Todo regresa a un veterano encontrando su camino.',
     home: 'Inicio',
     getInvolved: 'Participa',
     waysHeading: 'Formas de participar',
     learnMore: 'Conozca más',
-    impactLabel: 'Su impacto',
     impactHeading: 'A dónde va su donación',
     donationTiers: [
       { amount: '$50', impact: 'Cubre los costos de documentos y expedientes para un veterano que presenta un reclamo.' },
@@ -82,7 +78,6 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
     <PageShell locale={locale} source="src/app/[locale]/get-involved/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.getInvolved, href: `/${locale}/get-involved/` }]}
@@ -122,7 +117,6 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
       <section aria-labelledby="give-heading" style={{ padding: 'clamp(16px, 3vw, 24px) var(--gutter) clamp(48px, 7vw, 64px)', background: 'var(--bg-secondary)' }}>
         <div className="section-inner" style={{ paddingTop: 'clamp(28px, 5vw, 40px)' }}>
           <div style={{ maxWidth: 620, marginBottom: 32 }}>
-            <p className="section-label">{t.impactLabel}</p>
             <h2 id="give-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.3rem)', fontWeight: 800, margin: 0 }}>
               {t.impactHeading}
             </h2>

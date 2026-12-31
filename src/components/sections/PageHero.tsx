@@ -10,7 +10,6 @@ const breadcrumbLabel = { en: 'Breadcrumb', es: 'Ruta de navegación' } as const
 /** Standard inner-page header. Renders the page's single <h1>. */
 export default function PageHero({
   locale = 'en',
-  label,
   title,
   intro,
   breadcrumb,
@@ -18,7 +17,6 @@ export default function PageHero({
   imagePosition,
 }: {
   locale?: Locale;
-  label: string;
   title: string;
   intro?: string;
   breadcrumb?: { label: string; href: string }[];
@@ -90,7 +88,6 @@ export default function PageHero({
             </ol>
           </nav>
         )}
-        <p className={image ? 'section-label on-photo' : 'section-label'}>{label}</p>
         <h1 style={{ fontSize: 'clamp(2.1rem, 4.6vw, 3.2rem)', fontWeight: 700, lineHeight: 1.08, marginBottom: 18, maxWidth: 800, color: image ? '#F4EFE3' : undefined }}>
           {title}
         </h1>

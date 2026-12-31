@@ -30,7 +30,8 @@ Put the mouse away.
 - [ ] Submit the contact form empty. Focus moves to the error summary, and each link in it moves focus to its field.
 - [ ] Event filter chips toggle with Enter and Space.
 - [ ] FAQ questions open and close with Enter.
-- [ ] The testimonial carousel and hero video can be paused with the keyboard.
+- [ ] On the homepage, every link in the four trail stops can be reached while the map is pinned, and the focused stop is on screen.
+- [ ] Open the chat, ask a question and close it with Escape. Focus goes back to the button.
 
 ## 2. Screen readers
 
@@ -71,8 +72,8 @@ Use at least two of these combinations:
 
 ## 5. Motion
 
-- [ ] Turn on "reduce motion" in the operating system. The hero video does not play, nothing slides or fades, and the carousel does not rotate.
-- [ ] With reduced motion off, the hero video and the carousel each have a working pause button.
+- [ ] Turn on "reduce motion" in the operating system. The trail map is four still pictures beside their text, and nothing slides or fades.
+- [ ] With reduced motion off, nothing moves unless you scroll or press something.
 
 ## 6. Content
 

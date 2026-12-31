@@ -19,7 +19,6 @@ const copy = {
     title: 'News and Stories',
     description:
       'Veteran stories, program updates, and practical guidance from the team at Freedom Ridge Veterans Resource Center in Sacramento.',
-    heroLabel: 'News',
     heroTitle: 'What is happening, and what it means for you',
     heroIntro: 'Stories from veterans we have stood beside, updates from our programs, and plain-language guidance from the people who do this work every day.',
     home: 'Home',
@@ -33,7 +32,6 @@ const copy = {
     title: 'Noticias e Historias',
     description:
       'Historias de veteranos, actualizaciones de programas y orientación práctica del equipo de Freedom Ridge Veterans Resource Center en Sacramento.',
-    heroLabel: 'Noticias',
     heroTitle: 'Qué está pasando, y qué significa para usted',
     heroIntro: 'Historias de veteranos a quienes hemos acompañado, novedades de nuestros programas y orientación en lenguaje claro de quienes hacen este trabajo todos los días.',
     home: 'Inicio',
@@ -87,7 +85,6 @@ export default async function NewsPage({ params }: { params: Promise<Params> }) 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(listJsonLd) }} />
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.news, href: `/${locale}/news/` }]}
@@ -97,7 +94,6 @@ export default async function NewsPage({ params }: { params: Promise<Params> }) 
 
       <section aria-labelledby="lead-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div className="section-inner">
-          <p className="section-label">{t.latest}</p>
           <article className="card news-lead">
             <div className="news-lead-media">
               <ParallaxPhoto {...responsiveImage(lead.image)} scrimOpacity={0} factor={0.12} priority />

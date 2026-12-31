@@ -12,7 +12,6 @@ const copy = {
   en: {
     title: 'Accessibility Conformance Report',
     description: 'Accessibility Conformance Report (VPAT 2.5, WCAG edition) for the Freedom Ridge Veterans Resource Center website, covering WCAG 2.2 Level A and AA.',
-    heroLabel: 'Accessibility',
     heroTitle: 'Accessibility Conformance Report',
     heroIntro: 'Based on the VPAT 2.5 WCAG edition. This report lists every WCAG 2.2 Level A and AA success criterion and how this website meets it.',
     home: 'Home',
@@ -48,7 +47,6 @@ const copy = {
   es: {
     title: 'Informe de Conformidad de Accesibilidad',
     description: 'Informe de conformidad de accesibilidad (VPAT 2.5, edición WCAG) del sitio web de Freedom Ridge Veterans Resource Center, que cubre WCAG 2.2 niveles A y AA.',
-    heroLabel: 'Accesibilidad',
     heroTitle: 'Informe de conformidad de accesibilidad',
     heroIntro: 'Basado en el VPAT 2.5, edición WCAG. Este informe enumera cada criterio de conformidad de WCAG 2.2 de nivel A y AA y cómo lo cumple este sitio web.',
     home: 'Inicio',
@@ -146,7 +144,6 @@ export default async function ConformanceReportPage({ params }: { params: Promis
     <PageShell locale={locale} source="src/app/[locale]/accessibility/conformance-report/page.tsx" usesConfig={false}>
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[

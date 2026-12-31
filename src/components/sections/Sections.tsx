@@ -1,92 +1,24 @@
-import { Fragment } from 'react';
 import Link from 'next/link';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { upcomingEvents } from '@/lib/content';
 import { eventDateParts } from '@/lib/format';
-import { ArrowRight, Star, CalendarDays, MapPin, Clock, Phone } from 'lucide-react';
-import { TestimonialCarousel } from './TestimonialCarousel';
+import { ArrowRight, CalendarDays, MapPin, Clock, Phone } from 'lucide-react';
 import ParallaxPhoto from './ParallaxPhoto';
 import ValuesTimeline from './ValuesTimeline';
 import { responsiveImage } from '@/lib/images';
 
 const copy = {
   en: {
-    process: { label: 'The process', heading: 'Getting help is simple', intro: 'No red tape to get started. Here is what to expect from your first contact.' },
-    testimonials: { label: 'Veteran voices', heading: 'Neighbors we have stood beside' },
-    events: { label: 'What is coming up', heading: 'Events and clinics', viewAll: 'View all events' },
-    values: { label: 'What guides us', heading: 'Our values' },
-    cta: { heading: 'You served. Now let us serve you.', intro: 'Call or send a message today. Getting started is free and private, and there is no waitlist.', button: 'Get help now', note: 'Same-week intake · Walk-ins welcome' },
+    events: { heading: 'Events and clinics', viewAll: 'View all events' },
+    values: { heading: 'Our values' },
+    cta: { heading: 'You served. Now let us serve you.', intro: 'Call or send a message today. Getting started is free and private, and there is no waitlist.', button: 'Get help now', note: 'Same-week intake. Walk-ins welcome.' },
   },
   es: {
-    process: { label: 'El proceso', heading: 'Recibir ayuda es sencillo', intro: 'Sin trámites para comenzar. Esto es lo que puede esperar desde su primer contacto.' },
-    testimonials: { label: 'Voces de veteranos', heading: 'Vecinos a quienes hemos acompañado' },
-    events: { label: 'Próximamente', heading: 'Eventos y clínicas', viewAll: 'Ver todos los eventos' },
-    values: { label: 'Lo que nos guía', heading: 'Nuestros valores' },
-    cta: { heading: 'Usted sirvió. Ahora déjenos servirle a usted.', intro: 'Llame o envíe un mensaje hoy. Comenzar es gratis y privado, y no hay lista de espera.', button: 'Obtener ayuda ahora', note: 'Admisión en la misma semana · Se aceptan visitas sin cita' },
+    events: { heading: 'Eventos y clínicas', viewAll: 'Ver todos los eventos' },
+    values: { heading: 'Nuestros valores' },
+    cta: { heading: 'Usted sirvió. Ahora déjenos servirle a usted.', intro: 'Llame o envíe un mensaje hoy. Comenzar es gratis y privado, y no hay lista de espera.', button: 'Obtener ayuda ahora', note: 'Admisión en la misma semana. Se aceptan visitas sin cita.' },
   },
 } as const;
-
-/* ── How we help / process ──────────────────────────────── */
-export function HowWeHelp({ locale }: { locale: Locale }) {
-  const siteConfig = getSiteConfig(locale);
-  const t = copy[locale].process;
-  return (
-    <section aria-labelledby="process-heading" className="process-section-wrap section">
-      <ParallaxPhoto
-        {...responsiveImage('/images/process-fistbump.webp')}
-        position="45% 90%"
-        scrim="var(--bg-secondary)"
-        scrimOpacity={0.88}
-        factor={0.25}
-      />
-      <div className="process-section-content section-inner">
-        <div style={{ marginBottom: 40, maxWidth: 620 }}>
-          <p className="section-label">{t.label}</p>
-          <h2 id="process-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, marginBottom: 12 }}>
-            {t.heading}
-          </h2>
-          <p style={{ fontSize: 17, color: 'var(--text-muted)', margin: 0 }}>
-            {t.intro}
-          </p>
-        </div>
-        <ol style={{ listStyle: 'none', padding: 0, margin: 0 }} className="process-row">
-          {siteConfig.process.map((p, i) => (
-            <Fragment key={p.step}>
-              <li className="card fade-section process-step">
-                <span className="process-badge" aria-hidden="true">{p.step}</span>
-                <h3 className="process-step-title">{p.title}</h3>
-                <p className="process-step-body">{p.description}</p>
-              </li>
-              {i < siteConfig.process.length - 1 && (
-                <span className="process-connector" aria-hidden="true">
-                  <ArrowRight size={20} />
-                </span>
-              )}
-            </Fragment>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ── Testimonials ───────────────────────────────────────── */
-export function Testimonials({ locale }: { locale: Locale }) {
-  const t = copy[locale].testimonials;
-  return (
-    <section aria-labelledby="voices-heading" className="section" style={{ background: 'var(--bg-primary)' }}>
-      <div className="section-inner">
-        <div style={{ marginBottom: 40, maxWidth: 620 }}>
-          <p className="section-label">{t.label}</p>
-          <h2 id="voices-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: 0 }}>
-            {t.heading}
-          </h2>
-        </div>
-        <TestimonialCarousel locale={locale} />
-      </div>
-    </section>
-  );
-}
 
 /* ── Events preview (homepage) ──────────────────────────── */
 export function EventsPreview({ locale, limit = 3 }: { locale: Locale; limit?: number }) {
@@ -104,7 +36,6 @@ export function EventsPreview({ locale, limit = 3 }: { locale: Locale; limit?: n
       <div className="section-inner" style={{ position: 'relative', zIndex: 1 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', alignItems: 'end', marginBottom: 32 }}>
           <div style={{ maxWidth: 560 }}>
-            <p className="section-label on-photo">{t.label}</p>
             <h2 id="events-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: 0, color: '#F4EFE3' }}>
               {t.heading}
             </h2>
@@ -123,7 +54,7 @@ export function EventsPreview({ locale, limit = 3 }: { locale: Locale; limit?: n
                   <div className="event-date-day">{day}</div>
                 </div>
                 <div className="event-card-body">
-                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{e.category}</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)' }}>{e.category}</span>
                   <h3 style={{ fontSize: 17, fontWeight: 700, margin: '4px 0 8px' }}>{e.title}</h3>
                   <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0, display: 'flex', alignItems: 'flex-start', gap: 6 }}>
                     <Clock size={13} aria-hidden="true" style={{ flexShrink: 0, marginTop: 5 }} /> {e.time}
@@ -148,7 +79,6 @@ export function ValuesGrid({ locale }: { locale: Locale }) {
     <section aria-labelledby="values-heading" className="section" style={{ background: 'var(--bg-primary)' }}>
       <div className="section-inner-narrow">
         <div style={{ marginBottom: 8, maxWidth: 620 }}>
-          <p className="section-label">{t.label}</p>
           <h2 id="values-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: 0 }}>
             {t.heading}
           </h2>
@@ -170,13 +100,6 @@ export function CTASection({ locale }: { locale: Locale }) {
         <div style={{ position: 'relative', zIndex: 1 }}>
           <div className="flag-rule" aria-hidden="true" />
           <div style={{ padding: 'clamp(22px, 5vw, 60px)', textAlign: 'center' }}>
-            <span className="stars-row" style={{ color: '#EA6A5C', marginBottom: 16 }} aria-hidden="true">
-              <Star size={16} fill="currentColor" />
-              <Star size={16} fill="currentColor" />
-              <Star size={16} fill="currentColor" />
-              <Star size={16} fill="currentColor" />
-              <Star size={16} fill="currentColor" />
-            </span>
             <h2 id="cta-heading" style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.7rem)', fontWeight: 700, margin: '10px 0 14px', color: '#F4EFE3' }}>
               {t.heading}
             </h2>

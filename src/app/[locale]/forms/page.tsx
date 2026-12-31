@@ -14,7 +14,6 @@ const copy = {
   en: {
     title: 'Forms Library',
     description: 'Downloadable intake, authorization, and partnership forms for Freedom Ridge Veterans Resource Center.',
-    heroLabel: 'Forms',
     heroTitle: 'Forms library',
     heroIntro: 'Download and bring these forms to your visit, or mail them to our office. Looking for a public notice or meeting agenda instead? Visit our notices page.',
     home: 'Home',
@@ -31,7 +30,6 @@ const copy = {
   es: {
     title: 'Biblioteca de Formularios',
     description: 'Formularios descargables de admisión, autorización y alianzas para Freedom Ridge Veterans Resource Center.',
-    heroLabel: 'Formularios',
     heroTitle: 'Biblioteca de formularios',
     heroIntro: 'Descargue y traiga estos formularios a su visita, o envíelos por correo a nuestra oficina. ¿Busca un aviso público o una agenda de reunión? Visite nuestra página de avisos.',
     home: 'Inicio',
@@ -66,7 +64,6 @@ export default async function FormsPage({ params }: { params: Promise<Params> })
     <PageShell locale={locale} source="src/app/[locale]/forms/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.forms, href: `/${locale}/forms/` }]}

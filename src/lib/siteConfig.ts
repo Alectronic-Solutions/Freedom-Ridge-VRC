@@ -23,15 +23,6 @@ import type { Recurrence } from './schedule';
  * `SiteConfig['events'][number]` came out as a union of six near-identical
  * shapes and nothing downstream could add a resolved `date` to it.
  */
-export type BranchKey = 'army' | 'usmc' | 'navy' | 'usaf' | 'ussf' | 'uscg' | 'guard' | 'default';
-
-export type Testimonial = {
-  name: string;
-  branch: BranchKey;
-  role: string;
-  text: string;
-};
-
 export type SiteEvent = {
   id: string;
   schedule: Recurrence;
@@ -92,7 +83,7 @@ export const siteConfig = {
   url: 'https://alectronic-solutions.github.io/Freedom-Ridge-VRC',
 
   // Contact / NAP (fictional)
-  email: 'connect@freedomridgevrc.org',
+  email: 'connect@freedomridgevrc.example',
   phone: '(916) 555-0142',
   phoneHref: '+19165550142',
   address: {
@@ -102,8 +93,7 @@ export const siteConfig = {
     postalCode: '95814',
     full: '1450 Sample Address Drive, Suite 200, Sacramento, CA 95814',
   },
-  // Approximate downtown Sacramento coordinates, matching the map embed on the
-  // contact page. Feeds the geo block in the NGO schema.
+  // Approximate downtown Sacramento coordinates. Feeds the geo block in the NGO schema.
   geo: { latitude: 38.5816, longitude: -121.4944 },
   // Times use \u00A0 ("8:00\u00A0AM") so a line never ends on "8:00" with
   // "AM" on the next. Keep it when editing any time below.
@@ -118,7 +108,7 @@ export const siteConfig = {
   serviceArea:
     'Serving veterans in Sacramento, Elk Grove, Roseville, Folsom, Rancho Cordova, Citrus Heights, and across the greater Sacramento region.',
 
-  // REAL public crisis resource — keep accurate.
+  // REAL public crisis resource, keep accurate.
   crisisLine: {
     label: 'Veterans Crisis Line',
     call: '988',
@@ -221,11 +211,6 @@ export const siteConfig = {
         'Survivor and dependent benefits (DIC)',
         'Records requests and evidence gathering',
       ],
-      outcomes: [
-        { stat: '3,900+', label: 'claims filed since 2009' },
-        { stat: '92%', label: 'first-time approval rate' },
-        { stat: '$0', label: 'cost to every veteran' },
-      ],
       subPrograms: [
         {
           name: 'Disability Compensation',
@@ -261,11 +246,6 @@ export const siteConfig = {
         'Homeless outreach and street engagement',
         'HUD-VASH and SSVF referrals and coordination',
         'Landlord mediation and eviction prevention',
-      ],
-      outcomes: [
-        { stat: '640+', label: 'veterans housed each year' },
-        { stat: '24 hrs', label: 'average emergency response' },
-        { stat: '88%', label: 'still housed after 12 months' },
       ],
       subPrograms: [
         {
@@ -303,11 +283,6 @@ export const siteConfig = {
         'Monthly hiring events and career fairs',
         'Small business and entrepreneurship guidance',
       ],
-      outcomes: [
-        { stat: '1,200+', label: 'veterans placed in jobs' },
-        { stat: '80+', label: 'veteran-ready employer partners' },
-        { stat: '$54k', label: 'average starting salary' },
-      ],
       subPrograms: [
         {
           name: 'Career Coaching',
@@ -344,11 +319,6 @@ export const siteConfig = {
         'Warm handoff to the Veterans Crisis Line',
         'Wellness, mindfulness, and adaptive fitness programs',
       ],
-      outcomes: [
-        { stat: '5,100+', label: 'counseling sessions a year' },
-        { stat: '30+', label: 'peer-led support groups' },
-        { stat: '100%', label: 'confidential and judgment-free' },
-      ],
       subPrograms: [
         {
           name: 'Individual Counseling',
@@ -370,12 +340,12 @@ export const siteConfig = {
     },
   ],
 
-  // ── Impact stats (homepage) ───────────────────────────
+  // ── At a glance (about page) ───────────────────────────
   stats: [
-    { value: '18,000+', label: 'Veterans served since 2009' },
-    { value: '$26M', label: 'In benefits secured for veterans' },
-    { value: '640+', label: 'Veterans housed every year' },
-    { value: '1,200+', label: 'Careers launched' },
+    { value: 'Free', label: 'Every service, for every veteran' },
+    { value: 'One navigator', label: 'The same person from your first call until things are stable' },
+    { value: 'Four services', label: 'Benefits, housing, work, and mental health in one place' },
+    { value: 'English and Spanish', label: 'On the phone, in person, and on this site' },
   ],
 
   // ── How we help (process) ─────────────────────────────
@@ -402,49 +372,6 @@ export const siteConfig = {
     },
   ],
 
-  // ── Testimonials (fictional veteran voices) ───────────
-  // `branch` is an explicit key rather than something BranchBadge greps out of
-  // `role`: the Spanish roles read "Ejército" and "Fuerza Aérea", which no
-  // English regex will ever match, so pattern-matching the prose silently
-  // downgraded three of four Spanish badges to the generic emblem.
-  testimonials: ([
-    {
-      name: 'Ramona D.',
-      branch: 'army',
-      role: 'U.S. Army veteran',
-      text: 'They found benefits I did not even know I qualified for and filed my claim in a week. I finally felt heard.',
-    },
-    {
-      name: 'Marcus H.',
-      branch: 'usmc',
-      role: 'U.S. Marine Corps veteran',
-      text: 'I was two days from losing my apartment. My housing navigator had a plan the same afternoon. I am still in my home.',
-    },
-    {
-      name: 'Trevor P.',
-      branch: 'navy',
-      role: 'U.S. Navy veteran',
-      text: 'The career team helped me turn my logistics experience into a real job. New salary, new start.',
-    },
-    {
-      name: 'Alicia G.',
-      branch: 'usaf',
-      role: 'U.S. Air Force veteran',
-      text: 'The peer group gave me people who get it. For the first time in years I did not feel alone.',
-    },
-    {
-      name: 'Dana W.',
-      branch: 'uscg',
-      role: 'U.S. Coast Guard veteran',
-      text: 'I walked in for help with one form and walked out with a counselor, a claim, and a plan. Nobody handed me off.',
-    },
-    {
-      name: 'Curtis L.',
-      branch: 'guard',
-      role: 'California National Guard veteran',
-      text: 'My wife came with me and they treated her like part of the mission. That mattered more than I expected.',
-    },
-  ] as Testimonial[]),
 
   // ── Recurring events ──────────────────────────────────
   // No literal dates: each event states the rule it repeats on, and
@@ -459,7 +386,7 @@ export const siteConfig = {
       location: 'Freedom Ridge Community Hall, Sacramento',
       category: 'Employment',
       registration: 'walk-in',
-      description: 'Meet 40+ veteran-ready employers hiring on the spot. Bring your resume, or build one with us on site.',
+      description: 'Meet local employers who are hiring. Bring your resume, or build one with us on site.',
     },
     {
       id: 'benefits-clinic',
@@ -545,7 +472,7 @@ export const siteConfig = {
       category: 'Employment',
       title: 'Twelve new employer partners join the hiring network',
       excerpt:
-        'Our employer network crossed 80 partners this quarter, adding trades, logistics, and healthcare employers who interview veterans on site at the monthly job fair.',
+        'Our employer network grew this quarter, adding trades, logistics, and healthcare employers who interview veterans on site at the monthly job fair.',
       author: 'Sam Reyes, Director of Employment Programs',
       readMinutes: 3,
       image: '/images/employment-hero-training.webp',
@@ -1005,11 +932,6 @@ export const siteConfig = {
     },
   ],
 
-  social: {
-    facebook: 'https://facebook.com/freedomridgevrc',
-    instagram: 'https://instagram.com/freedomridgevrc',
-    linkedin: 'https://linkedin.com/company/freedomridgevrc',
-  },
 };
 
 export type SiteConfig = typeof siteConfig;

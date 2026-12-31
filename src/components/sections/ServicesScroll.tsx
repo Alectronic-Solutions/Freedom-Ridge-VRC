@@ -10,7 +10,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
 const copy = {
   en: {
-    label: 'How we help',
     headingCompact: 'The four ways we help',
     heading: 'Four ways forward, one team',
     intro: 'Whatever you are facing, start anywhere. We connect the pieces so you never have to navigate the system alone.',
@@ -19,7 +18,6 @@ const copy = {
     learnMoreSr: (title: string) => ` about ${title}`,
   },
   es: {
-    label: 'Cómo ayudamos',
     headingCompact: 'Las cuatro formas en que ayudamos',
     heading: 'Cuatro caminos hacia adelante, un solo equipo',
     intro: 'Sea cual sea su situación, comience por donde quiera. Conectamos cada pieza para que nunca tenga que navegar el sistema solo.',
@@ -34,7 +32,7 @@ const copy = {
  * 01-04 rail pin on the left while the cards scroll past on the right, each one
  * taking over as the active card and lifting its offerings into view.
  *
- * `compact` is for /services, where PageHero already supplies the label, title,
+ * `compact` is for /services, where PageHero already supplies the title
  * and intro. The h2 still renders (screen-reader only) so `aria-labelledby`
  * resolves and heading order stays h1 -> h2 -> h3 on both pages.
  */
@@ -57,7 +55,6 @@ export default function ServicesScroll({ locale, compact = false }: { locale: Lo
     >
       <div className="svc-cols" data-compact={compact ? 'true' : 'false'}>
         <div className="svc-sticky">
-          {!compact && <p className="section-label">{t.label}</p>}
           <h2
             id="services-heading"
             className={compact ? 'sr-only' : undefined}

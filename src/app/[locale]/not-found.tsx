@@ -19,7 +19,6 @@ export default function LocaleNotFound() {
     <PageShell>
       <section style={{ padding: 'clamp(80px, 14vw, 120px) var(--gutter)', background: 'var(--bg-primary)', textAlign: 'center' }}>
         <div style={{ maxWidth: 560, margin: '0 auto' }}>
-          <p className="section-label" style={{ display: 'inline-block' }}>Page not found</p>
           <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800, margin: '10px 0 14px' }}>
             We could not find that page
           </h1>

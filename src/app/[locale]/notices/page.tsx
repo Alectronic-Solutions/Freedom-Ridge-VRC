@@ -15,7 +15,6 @@ const copy = {
   en: {
     title: 'Public Notices and Meeting Agendas',
     description: 'Public notices, board meeting agendas, and meeting minutes for Freedom Ridge Veterans Resource Center.',
-    heroLabel: 'Notices',
     heroTitle: 'Public notices and meeting agendas',
     heroIntro: 'Board meeting agendas, minutes, and required public notices, published as they become available. Looking for a downloadable form instead? Visit our forms library.',
     home: 'Home',
@@ -28,7 +27,6 @@ const copy = {
   es: {
     title: 'Avisos Públicos y Agendas de Reuniones',
     description: 'Avisos públicos, agendas de reuniones de la junta directiva y minutas para Freedom Ridge Veterans Resource Center.',
-    heroLabel: 'Avisos',
     heroTitle: 'Avisos públicos y agendas de reuniones',
     heroIntro: 'Agendas de reuniones de la junta directiva, minutas y avisos públicos requeridos, publicados conforme están disponibles. ¿Busca un formulario descargable? Visite nuestra biblioteca de formularios.',
     home: 'Inicio',
@@ -71,7 +69,6 @@ export default async function NoticesPage({ params }: { params: Promise<Params> 
     <PageShell locale={locale} source="src/app/[locale]/notices/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.notices, href: `/${locale}/notices/` }]}

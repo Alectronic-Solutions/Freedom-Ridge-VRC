@@ -20,7 +20,6 @@ const copy = {
     title: 'Events, Clinics, and Job Fairs',
     description:
       'Upcoming events at Freedom Ridge Veterans Resource Center: job fairs, VA benefits and claims clinics, wellness days, and housing workshops. All free and open to veterans.',
-    heroLabel: 'Events',
     heroTitle: 'Show up. Connect. Move forward.',
     heroIntro: 'Our events are free and open to veterans and families. Most repeat every month, so if you miss one the next is never far off.',
     home: 'Home',
@@ -36,7 +35,6 @@ const copy = {
     title: 'Eventos, Clínicas y Ferias de Empleo',
     description:
       'Próximos eventos en Freedom Ridge Veterans Resource Center: ferias de empleo, clínicas de beneficios y reclamos del VA, días de bienestar y talleres de vivienda. Todos gratuitos y abiertos a veteranos.',
-    heroLabel: 'Eventos',
     heroTitle: 'Venga. Conéctese. Avance.',
     heroIntro: 'Nuestros eventos son gratuitos y abiertos a veteranos y familias. Casi todos se repiten cada mes, así que si pierde uno el siguiente nunca está lejos.',
     home: 'Inicio',
@@ -100,7 +98,6 @@ export default async function EventsPage({ params }: { params: Promise<Params> }
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(eventsJsonLd) }} />
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.events, href: `/${locale}/events/` }]}

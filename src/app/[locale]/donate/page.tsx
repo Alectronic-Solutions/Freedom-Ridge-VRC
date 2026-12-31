@@ -14,13 +14,11 @@ const copy = {
     title: 'Donate',
     description:
       'Fund free VA benefits help, emergency housing, and counseling for Sacramento-area veterans. Every dollar stays local, and 84 cents of each one goes straight to programs.',
-    heroLabel: 'Donate',
     heroTitle: 'Every dollar stays local',
     heroIntro: 'We charge veterans nothing, which only works because neighbors, employers, and congregations cover the cost. Here is exactly what your gift buys.',
     home: 'Home',
     getInvolved: 'Get Involved',
     donate: 'Donate',
-    impactLabel: 'Your impact',
     impactHeading: 'Where your gift goes',
     tiers: [
       { amount: '$50', impact: 'Covers document and records fees for a veteran filing a claim.' },
@@ -28,9 +26,7 @@ const copy = {
       { amount: '$500', impact: 'Sponsors a month of peer-led counseling support groups.' },
       { amount: '$1,500', impact: 'Covers a deposit and first month of rent, the difference between a lease and a shelter bed.' },
     ],
-    waysLabel: 'Ways to give',
     waysHeading: 'More than one way to help',
-    demoLabel: 'Demo site',
     demoBody:
       'This is a demonstration site with no payment processing. On a live site the button below would open a secure donation form. For now, the pledge form and our team are the way to start.',
     pledge: 'Get the pledge form',
@@ -46,13 +42,11 @@ const copy = {
     title: 'Donar',
     description:
       'Financie ayuda gratuita con beneficios del VA, vivienda de emergencia y consejería para veteranos del área de Sacramento. Cada dólar se queda en la comunidad, y 84 centavos de cada uno van directo a los programas.',
-    heroLabel: 'Donar',
     heroTitle: 'Cada dólar se queda en la comunidad',
     heroIntro: 'No cobramos nada a los veteranos, y eso solo funciona porque vecinos, empleadores y congregaciones cubren el costo. Esto es exactamente lo que compra su donación.',
     home: 'Inicio',
     getInvolved: 'Participa',
     donate: 'Donar',
-    impactLabel: 'Su impacto',
     impactHeading: 'A dónde va su donación',
     tiers: [
       { amount: '$50', impact: 'Cubre los costos de documentos y expedientes para un veterano que presenta un reclamo.' },
@@ -60,9 +54,7 @@ const copy = {
       { amount: '$500', impact: 'Patrocina un mes de grupos de apoyo de consejería dirigidos por pares.' },
       { amount: '$1,500', impact: 'Cubre un depósito y el primer mes de renta, la diferencia entre un contrato y una cama en un refugio.' },
     ],
-    waysLabel: 'Formas de donar',
     waysHeading: 'Hay más de una manera de ayudar',
-    demoLabel: 'Sitio de demostración',
     demoBody:
       'Este es un sitio de demostración sin procesamiento de pagos. En un sitio real, el botón de abajo abriría un formulario seguro de donación. Por ahora, el formulario de compromiso y nuestro equipo son la manera de comenzar.',
     pledge: 'Obtener el formulario de compromiso',
@@ -96,7 +88,6 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
     <PageShell locale={locale} source="src/app/[locale]/donate/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[
@@ -112,7 +103,6 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
       <section aria-labelledby="impact-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div className="section-inner">
           <div style={{ maxWidth: 620, marginBottom: 28 }}>
-            <p className="section-label">{t.impactLabel}</p>
             <h2 id="impact-heading" style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.2rem)', fontWeight: 800, margin: 0 }}>
               {t.impactHeading}
             </h2>
@@ -134,7 +124,6 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
       <section aria-labelledby="ways-heading" className="section-tight" style={{ background: 'var(--bg-secondary)' }}>
         <div className="section-inner">
           <div style={{ maxWidth: 620, marginBottom: 28 }}>
-            <p className="section-label">{t.waysLabel}</p>
             <h2 id="ways-heading" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 800, margin: 0 }}>
               {t.waysHeading}
             </h2>
@@ -157,7 +146,6 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
       <section aria-labelledby="give-now-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
           <div className="card" style={{ padding: 'clamp(22px, 5vw, 32px)' }}>
-            <p className="section-label">{t.demoLabel}</p>
             <h2 id="give-now-heading" style={{ fontSize: 'clamp(1.3rem, 2.6vw, 1.7rem)', fontWeight: 800, margin: '0 0 12px' }}>
               {t.heroTitle}
             </h2>

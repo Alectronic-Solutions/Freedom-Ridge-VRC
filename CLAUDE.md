@@ -32,11 +32,18 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Heading font: Zilla Slab (slab serif). Body font: Public Sans. Loaded via Google Fonts in layout.tsx.
 - Use `fontFamily: 'var(--font-heading)'` / `'var(--font-body)'` — never hardcode font names inline.
 - No em dashes anywhere in copy. Use "and", commas, or periods instead.
-- The homepage hero is `.field-navy on-navy` with the full-bleed crossfading video
-  (`HeroVideoBackground.tsx`) behind the copy; the video's own navy scrim keeps cream text readable
-  over any frame of the footage. The headline is a plain, static statement. It used to end in a
-  rotating phrase with no pause control (a WCAG 2.2.2 failure); do not bring that back. The
-  video only loads when motion is allowed and the connection is not slow or on Data Saver.
+- The homepage hero is `.field-navy on-navy` with a still picture of the ridge at night, rendered
+  so its navy matches the block. The headline is a plain, static statement. Do not bring back
+  rotating text, a background video or invented numbers.
+- `src/components/trail/` is the site's one big scroll moment: a 3D model of a ridge made of
+  stacked boards, with the route in red thread and a brass pin at each of the four steps. On wide
+  screens the camera follows the thread as you scroll. Below 900px, with reduced motion, or
+  without JavaScript, it is four still pictures beside the same text. Pictures are rendered ahead
+  of time into `public/images/trail/` and `assets/images/trail-*.webp`, so no 3D library ships.
+- The AI chat (`src/components/chat/`) loads after the page. It reads `public/chat-profile.json`,
+  which has to be rebuilt after hours, services or phones change. Messages about suicide or
+  self-harm get a fixed Veterans Crisis Line reply from the server, never one written by the AI.
+- No testimonials, outcome totals or social accounts: a made-up organization cannot have real ones.
 - Directly under the hero, `TopTasks.tsx` lists what people come to do (VA.gov pattern). Keep the
   homepage task-first.
 - Inner-page `PageHero` photos do not move (`factor={0}`). Parallax is kept for a few homepage
@@ -52,9 +59,9 @@ This folder IS the project root. Do not create subdirectories named after the pr
 ## Motifs (defined in globals.css, keep them intentional, never AI-generic)
 - `.flag-rule` — red-over-navy service ribbon; used under the navbar and atop the footer/CTA.
 - `.field-navy` + `.on-navy` — navy block with faint diagonal service-stripe texture; cream text and
-  cream-outline secondary buttons. Used for the hero (behind the crossfading video) and the closing
+  cream-outline secondary buttons. Used for the hero (over the night picture) and the closing
   CTA banner.
-- `.section-label` — uppercase slab label with a red service-chevron tick (no gold pill).
+- `.section-label` — slab label with a red service-chevron tick. Never above a heading, never uppercase.
 - `.chevron-bullet` / `.stars-row` — rank-chevron list markers and star accents.
 - Emblem: `Logo.tsx` shield + three service stripes + star. Do not swap for a generic mark.
 - Avoid radial "glow" gradients; prefer flat fields with stripe/star motifs.
@@ -137,7 +144,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - `@media (forced-colors: active)` at the end of globals.css keeps buttons, the focus ring, the
   current menu item and the flag motifs visible in Windows High Contrast. New filled shapes
   that carry meaning need a rule there.
-- Minimum text size is 14px for anything people read (13px only for uppercase eyebrow labels).
+- Minimum text size is 14px for anything people read.
 - Every download link says the file type and size (`documentInfo()` in `src/lib/documentInfo.ts`).
 - The PDFs are hand-drawn and untagged. Every form has a web version; do not add a PDF without
   one, or list it under Known limitations.
@@ -176,7 +183,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Step list: `<StepList steps={[...]}/>`, the USWDS numbered process list, a real `<ol>`.
 - Primary button: `className="btn-primary"` (solid Old Glory red, white text, ~5.9:1 AA)
 - Secondary button: `className="btn-secondary"` (navy outline; add `.on-navy` wrapper on navy fields)
-- Section label: `className="section-label"` (red chevron tick + uppercase slab)
+- Section label: `className="section-label"` (red chevron tick, sentence case, never above a heading)
 - Card: `className="card"` (red top-accent rule on hover)
 - Section fade-in: `className="fade-section"` + `useFadeIn()` hook (mount `<FadeInit />`)
 - Scroll-activated card stack: `.svc-*` classes + `useServicesScroll()` (see `ServicesScroll.tsx`).
@@ -191,7 +198,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
   on a #1B2A48 card, about 1.3:1, and the emblems disappeared.
 - `@media print` at the end of globals.css repaints to white, drops chrome and parallax layers,
   un-hides the fade/scroll-reveal sections (they sit at opacity 0 without JS), expands every
-  slide of the carousel, and prints absolute link targets. People print the eligibility
+  stop of the trail, and prints absolute link targets. People print the eligibility
   checklist and our hours to take to an appointment.
 
 ## Build scripts
@@ -222,7 +229,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - `@playwright/test` and `@axe-core/playwright` are devDependencies for `tests/`, the
   automated WCAG 2.2 AA check that gates every deploy. Test-only, never shipped.
 - Scroll animation is hand-rolled (rAF + CSS custom properties) to keep the client bundle
-  small on the static export. See `useServicesScroll.ts` and `HeroVideoBackground.tsx`.
+  small on the static export. See `useServicesScroll.ts` and `trailScroll.ts`.
 - Do NOT add packages without updating this file first.
 
 ## Responsive rules

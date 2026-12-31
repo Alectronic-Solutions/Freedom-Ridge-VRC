@@ -15,7 +15,6 @@ const copy = {
     title: 'Accessibility Statement',
     description:
       'How the Freedom Ridge Veterans Resource Center website meets WCAG 2.2 AA, Section 508, and the ADA, how we test it, what we still need to fix, and how to report a problem.',
-    heroLabel: 'Accessibility',
     heroTitle: 'Accessibility statement',
     heroIntro: 'Every veteran should be able to use this website, including people who use a screen reader, a keyboard, magnification, or voice control.',
     home: 'Home',
@@ -64,11 +63,6 @@ const copy = {
         link: { label: 'Go to forms', href: '/forms/' },
       },
       {
-        issue: 'The map on our contact page comes from OpenStreetMap, which we do not control.',
-        workaround: 'Our full address and hours are written out as text next to the map.',
-        link: { label: 'Go to contact', href: '/contact/' },
-      },
-      {
         issue: 'The Veterans Crisis Line chat is an outside service and is in English only.',
         workaround: 'Call 988 and press\u00A01 to reach a responder, or text\u00A0838255.',
         link: null,
@@ -92,7 +86,6 @@ const copy = {
     title: 'Declaración de Accesibilidad',
     description:
       'Cómo el sitio web de Freedom Ridge Veterans Resource Center cumple WCAG 2.2 AA, la Sección 508 y la ADA, cómo lo probamos, qué falta corregir y cómo reportar un problema.',
-    heroLabel: 'Accesibilidad',
     heroTitle: 'Declaración de accesibilidad',
     heroIntro: 'Todo veterano debe poder usar este sitio web, incluidas las personas que usan un lector de pantalla, el teclado, ampliación o control por voz.',
     home: 'Inicio',
@@ -141,11 +134,6 @@ const copy = {
         link: { label: 'Ir a formularios', href: '/forms/' },
       },
       {
-        issue: 'El mapa de nuestra página de contacto viene de OpenStreetMap, que no controlamos.',
-        workaround: 'Nuestra dirección completa y nuestro horario están escritos como texto junto al mapa.',
-        link: { label: 'Ir a contacto', href: '/contact/' },
-      },
-      {
         issue: 'El chat de la Línea de Crisis para Veteranos es un servicio externo y solo está en inglés.',
         workaround: 'Llame al 988 y oprima\u00A01 para hablar con alguien, o envíe un texto al\u00A0838255.',
         link: null,
@@ -186,7 +174,6 @@ export default async function AccessibilityPage({ params }: { params: Promise<Pa
     <PageShell locale={locale} source="src/app/[locale]/accessibility/page.tsx" usesConfig={false}>
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.accessibility, href: `/${locale}/accessibility/` }]}

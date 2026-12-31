@@ -139,16 +139,6 @@
       1920
     ]
   },
-  "/images/process-fistbump.webp": {
-    "width": 1920,
-    "height": 1280,
-    "widths": [
-      640,
-      1024,
-      1600,
-      1920
-    ]
-  },
   "/images/resources-hero-medals.webp": {
     "width": 1920,
     "height": 1280,
@@ -162,6 +152,56 @@
   "/images/services-hero-road.webp": {
     "width": 1920,
     "height": 1280,
+    "widths": [
+      640,
+      1024,
+      1600,
+      1920
+    ]
+  },
+  "/images/trail-1.webp": {
+    "width": 800,
+    "height": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/trail-2.webp": {
+    "width": 800,
+    "height": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/trail-3.webp": {
+    "width": 800,
+    "height": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/trail-4.webp": {
+    "width": 800,
+    "height": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/trail-night-phone.webp": {
+    "width": 900,
+    "height": 760,
+    "widths": [
+      640,
+      900
+    ]
+  },
+  "/images/trail-night.webp": {
+    "width": 1920,
+    "height": 960,
     "widths": [
       640,
       1024,

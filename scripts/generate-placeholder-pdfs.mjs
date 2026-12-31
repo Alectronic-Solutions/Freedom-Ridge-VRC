@@ -23,7 +23,7 @@ const ORG = {
   name: 'Freedom Ridge Veterans Resource Center',
   address: '1450 Sample Address Drive, Suite 200, Sacramento, CA 95814',
   phone: '(916) 555-0142',
-  email: 'connect@freedomridgevrc.org',
+  email: 'connect@freedomridgevrc.example',
   ein: 'EIN 87-0000000',
 };
 

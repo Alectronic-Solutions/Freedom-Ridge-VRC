@@ -73,7 +73,7 @@ export default function RootLocalePage() {
             {siteConfig.name}
           </h1>
           <p style={{ fontSize: 16, color: 'var(--text-muted)', margin: '0 0 32px' }}>
-            Choose a language <span aria-hidden="true">·</span> Elija un idioma
+            Choose a language. <span lang="es">Elija un idioma.</span>
           </p>
 
           <div className="btn-row btn-row-center">

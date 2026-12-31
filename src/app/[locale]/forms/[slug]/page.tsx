@@ -139,7 +139,6 @@ export default async function FormPage({ params }: { params: Promise<Params> }) 
     <PageShell locale={locale} source="src/app/[locale]/forms/[slug]/page.tsx">
       <PageHero
         locale={locale}
-        label={t.label}
         title={def.title}
         intro={def.subtitle}
         breadcrumb={[

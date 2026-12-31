@@ -17,12 +17,10 @@ const copy = {
     title: 'Who We Serve and Eligibility',
     description:
       'Find out who qualifies for free help at Freedom Ridge Veterans Resource Center, what to bring to your first visit, and how to get started. No wrong door.',
-    heroLabel: 'Eligibility',
     heroTitle: 'If you served, or love someone who did, you belong here',
     heroIntro: 'We keep the door wide open on purpose. Most services are available regardless of discharge status, and family members are welcome too.',
     home: 'Home',
     eligibility: 'Eligibility',
-    whoWeServeLabel: 'Who we serve',
     whoWeServeHeading: 'You do not have to prove you are worthy of help',
     whoWeServe: [
       'Veterans of every era and branch of service',
@@ -35,7 +33,6 @@ const copy = {
     notSure: 'Not sure if you qualify for a specific VA benefit? That is exactly what our accredited service officers are for.',
     reachOut: 'Reach out',
     andFigure: 'and we will figure it out together.',
-    firstVisitLabel: 'Your first visit',
     firstVisitHeading: 'What to bring',
     firstVisitIntro: 'Bring what you have. If you are missing something, come anyway. We can help you gather the rest.',
     whatToBring: [
@@ -51,21 +48,17 @@ const copy = {
       { stat: 'No wrong door', label: 'We connect you even if it is not our program' },
     ],
     startIntake: 'Start your intake',
-    stepsLabel: 'Getting started',
     stepsHeading: 'How to get started',
     faqHeading: 'Common questions',
-    faqLabel: 'Good to know',
   },
   es: {
     title: 'A Quién Atendemos y Elegibilidad',
     description:
       'Descubra quién califica para ayuda gratuita en Freedom Ridge Veterans Resource Center, qué traer a su primera visita y cómo comenzar. Sin puerta equivocada.',
-    heroLabel: 'Elegibilidad',
     heroTitle: 'Si usted sirvió, o ama a alguien que lo hizo, aquí tiene un lugar',
     heroIntro: 'Mantenemos la puerta bien abierta a propósito. La mayoría de los servicios están disponibles sin importar el tipo de baja, y los familiares también son bienvenidos.',
     home: 'Inicio',
     eligibility: 'Elegibilidad',
-    whoWeServeLabel: 'A quién atendemos',
     whoWeServeHeading: 'No tiene que demostrar que merece ayuda',
     whoWeServe: [
       'Veteranos de toda época y rama del servicio',
@@ -78,7 +71,6 @@ const copy = {
     notSure: '¿No está seguro si califica para un beneficio específico del VA? Para eso están nuestros oficiales de servicio acreditados.',
     reachOut: 'Comuníquese',
     andFigure: 'y lo resolveremos juntos.',
-    firstVisitLabel: 'Su primera visita',
     firstVisitHeading: 'Qué traer',
     firstVisitIntro: 'Traiga lo que tenga. Si le falta algo, venga de todos modos. Podemos ayudarle a reunir el resto.',
     whatToBring: [
@@ -94,10 +86,8 @@ const copy = {
       { stat: 'Sin puerta equivocada', label: 'Lo conectamos aunque no sea nuestro programa' },
     ],
     startIntake: 'Comience su admisión',
-    stepsLabel: 'Para comenzar',
     stepsHeading: 'Cómo comenzar',
     faqHeading: 'Preguntas comunes',
-    faqLabel: 'Bueno saberlo',
   },
 } as const;
 
@@ -131,7 +121,6 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }} />
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.eligibility, href: `/${locale}/eligibility/` }]}
@@ -152,7 +141,6 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
         </div>
         <div style={{ display: 'grid', gap: 'clamp(28px, 4vw, 40px)', gridTemplateColumns: '1fr 1fr' }} className="about-cols section-inner">
           <div>
-            <p className="section-label">{t.whoWeServeLabel}</p>
             <h2 id="who-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, marginBottom: 16 }}>
               {t.whoWeServeHeading}
             </h2>
@@ -175,7 +163,6 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
           </div>
 
           <div>
-            <p className="section-label">{t.firstVisitLabel}</p>
             <h2 id="bring-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, marginBottom: 16 }}>
               {t.firstVisitHeading}
             </h2>
@@ -199,7 +186,6 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
 
       <section aria-labelledby="start-heading" className="section-tight" style={{ background: 'var(--bg-primary)', borderTop: '1px solid var(--border-subtle)' }}>
         <div className="section-inner-narrow">
-          <p className="section-label">{t.stepsLabel}</p>
           <h2 id="start-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, marginBottom: 24 }}>
             {t.stepsHeading}
           </h2>
@@ -226,7 +212,7 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
         </div>
       </section>
 
-      <FAQ locale={locale} heading={t.faqHeading} label={t.faqLabel} />
+      <FAQ locale={locale} heading={t.faqHeading} />
       <CTASection locale={locale} />
     </PageShell>
   );

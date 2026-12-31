@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import SkipToContent from '@/components/layout/SkipToContent';
 import BackToTop from '@/components/ui/BackToTop';
+import ChatLoader from '@/components/chat/ChatLoader';
 
 type Params = { locale: string };
 
@@ -92,6 +93,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <SkipToContent locale={locale} />
         {children}
         <BackToTop />
+        <ChatLoader />
       </ThemeProvider>
     </LocaleProvider>
   );
