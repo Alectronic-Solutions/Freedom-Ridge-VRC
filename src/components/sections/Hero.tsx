@@ -25,6 +25,9 @@ export default function Hero({ locale }: { locale: Locale }) {
 
   return (
     <section className="hero on-navy" aria-labelledby="hero-heading">
+      {/* Moved into <head>, so the picture starts downloading with the page. */}
+      <link rel="preload" as="image" media="(max-width: 767px)" imageSrcSet={phone.srcSet} imageSizes="100vw" fetchPriority="high" />
+      <link rel="preload" as="image" media="(min-width: 768px)" imageSrcSet={wide.srcSet} imageSizes="100vw" fetchPriority="high" />
       <picture className="hero-pic">
         <source media="(max-width: 767px)" srcSet={phone.srcSet} sizes="100vw" />
         <img src={wide.src} srcSet={wide.srcSet} sizes="100vw" width={wide.width} height={wide.height} alt="" fetchPriority="high" decoding="async" />

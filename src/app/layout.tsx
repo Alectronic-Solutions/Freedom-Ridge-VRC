@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Zilla_Slab, Public_Sans, Black_Ops_One } from 'next/font/google';
+import { Zilla_Slab, Public_Sans } from 'next/font/google';
 import '../styles/globals.css';
 import { siteConfig } from '@/lib/siteConfig';
 
@@ -8,22 +8,13 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const zillaSlab = Zilla_Slab({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+  weight: ['600', '700'],
   variable: '--font-zilla-slab',
   display: 'swap',
 });
 const publicSans = Public_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
   variable: '--font-public-sans',
-  display: 'swap',
-});
-const blackOpsOne = Black_Ops_One({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-black-ops-one',
   display: 'swap',
 });
 
@@ -59,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${zillaSlab.variable} ${publicSans.variable} ${blackOpsOne.variable}`}
+      className={`${zillaSlab.variable} ${publicSans.variable}`}
     >
       <head>
         {/* Content Security Policy. GitHub Pages cannot send response headers,
