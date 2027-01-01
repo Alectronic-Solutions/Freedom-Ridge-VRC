@@ -422,7 +422,7 @@ export const siteConfigEs: SiteConfig = {
         'Esperar una decisión es la parte más difícil de un reclamo del VA. Nuestros oficiales acreditados explican qué hace avanzar un expediente y qué lo detiene en silencio.',
       author: 'Carlos Marrero, Director de Beneficios',
       readMinutes: 5,
-      image: '/images/trail-board.webp',
+      image: '/images/trail-trailhead.webp',
       body: [
         'La pregunta más común en nuestra clínica de beneficios es alguna versión de "¿por qué está tardando tanto?". La respuesta honesta es que la mayoría de las demoras se deben a la evidencia y no al lugar en la fila, y la evidencia es la parte que usted y su oficial de servicio todavía pueden influir después de presentar el reclamo.',
         'Tres cosas detienen un expediente de forma constante. Expedientes médicos privados faltantes, porque el VA los solicita pero no los persigue indefinidamente. Una cita de examen a la que no se asiste, que puede cerrar un reclamo por completo. Y un nexo que se da por implícito en lugar de declararse, cuando el expediente muestra una condición pero nada la conecta con el servicio.',
@@ -439,7 +439,7 @@ export const siteConfigEs: SiteConfig = {
         'La demanda superó el espacio. Los grupos dirigidos por veteranos ahora se reúnen de lunes a jueves, con un círculo mensual para mujeres veteranas y un grupo nuevo para cuidadores.',
       author: 'Wayne Foster, Especialista Principal de Apoyo entre Pares',
       readMinutes: 3,
-      image: '/images/trail-bridge.webp',
+      image: '/images/trail-lanterns.webp',
       body: [
         'Durante casi todo el año pasado nuestros grupos se reunían dos veces por semana y la sala estaba llena. La gente se sentaba en el radiador. Ese es un buen problema y también uno real, porque un grupo que se siente apretado deja de sentirse seguro, y un grupo que no se siente seguro deja de funcionar.',
         'Los grupos ahora se reúnen de lunes a jueves. Los lunes, los miércoles y casi todos los jueves son grupos abiertos, es decir que cualquiera puede llegar sin avisarnos antes. El martes es el grupo de cuidadores, que es nuevo, y que existe porque la persona que lleva a un veterano a sus citas también está cargando algo. El cuarto jueves de cada mes es el círculo de mujeres veteranas.',

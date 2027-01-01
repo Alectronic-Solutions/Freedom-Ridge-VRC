@@ -32,14 +32,18 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Heading font: Zilla Slab (slab serif). Body font: Public Sans. Loaded via Google Fonts in layout.tsx.
 - Use `fontFamily: 'var(--font-heading)'` / `'var(--font-body)'` — never hardcode font names inline.
 - No em dashes anywhere in copy. Use "and", commas, or periods instead.
-- The homepage hero is `.field-navy on-navy` with a still picture of the ridge at night, rendered
-  so its navy matches the block. The headline is a plain, static statement. Do not bring back
+- The homepage hero is `.field-navy on-navy` with a still picture of the ridge at
+  dusk behind a dark fade on the left. The headline is a plain, static statement. Do not bring back
   rotating text, a background video or invented numbers.
-- `src/components/trail/` is the site's one big scroll moment: a 3D model of a ridge made of
-  stacked boards, with the route in red thread and a brass pin at each of the four steps. On wide
-  screens the camera follows the thread as you scroll. Below 900px, with reduced motion, or
-  without JavaScript, it is four still pictures beside the same text. Pictures are rendered ahead
-  of time into `public/images/trail/` and `assets/images/trail-*.webp`, so no 3D library ships.
+- `src/components/trail/` is the site's one big scroll moment: a walk up a ridge at dusk, along a
+  lantern-lit path past a cabin to the top. It is one very large picture (made with an AI image
+  tool, not a photo of a real place). On wide screens a camera moves across it as you scroll and a
+  sharp close-up fades in at each of the four steps. Below 900px, with reduced motion, or without
+  JavaScript, it is four still crops beside the same text. Pictures live in `public/images/trail/`
+  and `assets/images/trail-*.webp`, so no 3D library ships. The section is dark in both themes: it
+  is the one allowed exception to the two-navy-blocks rule below.
+- `SampleBar.tsx` is the thin bar above the utility bar. Visitors can close it, so it never
+  replaces the "Sample website" line or the footer notice.
 - The AI chat (`src/components/chat/`) loads after the page. It reads `public/chat-profile.json`,
   which has to be rebuilt after hours, services or phones change. Messages about suicide or
   self-harm get a fixed Veterans Crisis Line reply from the server, never one written by the AI.

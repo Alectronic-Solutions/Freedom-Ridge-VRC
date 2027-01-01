@@ -9,9 +9,9 @@ const copy = {
 } as const;
 
 /**
- * The hero is one still picture: a board map of a ridge at night, with the way
- * up marked in red thread and a light on in the hut halfway. The Trail section
- * further down walks the same model step by step. The picture is decorative
+ * The hero is one still picture: a ridge at dusk, with a lantern-lit path to the top
+ * and a cabin halfway with its lights on. The Trail section further down walks the
+ * same picture step by step. The picture is decorative
  * (the words say everything), and it is the LCP image, so it loads eagerly.
  *
  * Phones get their own crop below the buttons, so the two ways to reach us are

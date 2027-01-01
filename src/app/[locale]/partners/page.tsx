@@ -79,7 +79,7 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
           { label: t.getInvolved, href: `/${locale}/get-involved/` },
           { label: t.partners, href: `/${locale}/partners/` },
         ]}
-        image="/images/trail-bridge.webp"
+        image="/images/trail-lanterns.webp"
         imagePosition="72% center"
       />
 

@@ -1,3 +1,4 @@
+import SampleBar from './SampleBar';
 import UtilityBar from '@/components/layout/UtilityBar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -55,6 +56,7 @@ export default function PageShell({
 
   return (
     <>
+      <SampleBar locale={locale} />
       <UtilityBar />
       <Navbar />
       {/* tabIndex={-1} so the skip link actually moves focus here. Without it,

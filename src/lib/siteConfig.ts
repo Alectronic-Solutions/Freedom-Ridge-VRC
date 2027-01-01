@@ -492,7 +492,7 @@ export const siteConfig = {
         'Waiting on a decision is the hardest part of a VA claim. Our accredited officers explain what actually moves a file forward, and what quietly stalls one.',
       author: 'Carlos Marrero, Director of Benefits',
       readMinutes: 5,
-      image: '/images/trail-board.webp',
+      image: '/images/trail-trailhead.webp',
       body: [
         'The most common question at our benefits clinic is some version of "why is this taking so long?" The honest answer is that most delays trace back to evidence rather than queue position, and evidence is the part you and your service officer can still influence after a claim is filed.',
         'Three things reliably stall a file. Missing private medical records, because the VA will request them but will not chase them indefinitely. A missed examination appointment, which can close a claim outright. And a nexus that is implied rather than stated, where the record shows a condition but nothing connects it to service.',
@@ -509,7 +509,7 @@ export const siteConfig = {
         'Demand outgrew the room. Veteran-led groups now run Monday through Thursday, with a monthly women veterans circle and a new group for caregivers.',
       author: 'Wayne Foster, Lead Peer Support Specialist',
       readMinutes: 3,
-      image: '/images/trail-bridge.webp',
+      image: '/images/trail-lanterns.webp',
       body: [
         'For most of last year our peer groups met twice a week and the room was full. People were sitting on the radiator. That is a good problem and a real one, because a group that feels crowded stops feeling safe, and a group that does not feel safe stops working.',
         'Groups now run Monday through Thursday. Monday, Wednesday, and most Thursdays are open groups, meaning anyone can walk in without contacting us first. Tuesday is the caregivers group, which is new, and which exists because the person driving a veteran to appointments is carrying something too. The fourth Thursday of each month is the women veterans circle.',

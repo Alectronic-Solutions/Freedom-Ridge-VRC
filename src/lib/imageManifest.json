@@ -151,27 +151,17 @@
       800
     ]
   },
-  "/images/trail-board.webp": {
-    "width": 1920,
-    "height": 860,
-    "widths": [
-      640,
-      1024,
-      1600,
-      1920
-    ]
-  },
-  "/images/trail-bridge.webp": {
-    "width": 1920,
-    "height": 860,
-    "widths": [
-      640,
-      1024,
-      1600,
-      1920
-    ]
-  },
   "/images/trail-cabin.webp": {
+    "width": 1920,
+    "height": 861,
+    "widths": [
+      640,
+      1024,
+      1600,
+      1920
+    ]
+  },
+  "/images/trail-lanterns.webp": {
     "width": 1920,
     "height": 860,
     "widths": [
@@ -191,7 +181,7 @@
   },
   "/images/trail-night.webp": {
     "width": 1920,
-    "height": 960,
+    "height": 1079,
     "widths": [
       640,
       1024,
@@ -202,6 +192,16 @@
   "/images/trail-summit.webp": {
     "width": 1920,
     "height": 1000,
+    "widths": [
+      640,
+      1024,
+      1600,
+      1920
+    ]
+  },
+  "/images/trail-trailhead.webp": {
+    "width": 1920,
+    "height": 860,
     "widths": [
       640,
       1024,

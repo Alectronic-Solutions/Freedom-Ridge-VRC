@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Zilla_Slab, Public_Sans } from 'next/font/google';
 import '../styles/globals.css';
+import '@/styles/sample-bar.css';
 import { siteConfig } from '@/lib/siteConfig';
 
 // Icon hrefs are emitted verbatim, so they need the project-site prefix themselves.

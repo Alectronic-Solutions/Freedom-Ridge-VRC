@@ -12,7 +12,7 @@ const stills = ['/images/trail-1.webp', '/images/trail-2.webp', '/images/trail-3
 
 /**
  * How getting help works, told as a walk up the ridge. From 900px one picture
- * is pinned and the red thread climbs from stop to stop as the page scrolls.
+ * is pinned and the camera climbs the lit path from stop to stop as the page scrolls.
  * Phones and small tablets get one still above each step, and no scroll script.
  * With no script or with reduced motion, every step still has its own picture.
  */
