@@ -53,9 +53,8 @@ export default function PageHero({
       )}
       {image && (
         /* Above the fold on every inner page, so this is the LCP element:
-           eager + high priority rather than lazy. factor 0: inner pages are
-           task pages and stay still, the way .gov hub pages do. Parallax is
-           kept for a few homepage bands only. */
+           eager + high priority rather than lazy. factor 0 turns the script
+           off: the drift here is CSS alone (`.page-header-photo .pp-img`). */
         <ParallaxPhoto
           {...responsiveImage(image)}
           position={imagePosition}
@@ -89,11 +88,11 @@ export default function PageHero({
             </ol>
           </nav>
         )}
-        <h1 style={{ fontSize: 'clamp(2.1rem, 4.6vw, 3.2rem)', fontWeight: 700, lineHeight: 1.08, marginBottom: 18, maxWidth: 800, color: image ? '#F4EFE3' : undefined }}>
+        <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', fontWeight: 700, lineHeight: 1.04, marginBottom: 20, maxWidth: 800, color: image ? '#F4EFE3' : undefined }}>
           {title}
         </h1>
         {intro && (
-          <p style={{ fontSize: 18, color: image ? 'rgba(244,239,227,0.88)' : 'var(--text-muted)', maxWidth: 640, margin: 0, lineHeight: 1.6 }}>{intro}</p>
+          <p style={{ fontSize: 'clamp(18px, 1.6vw, 21px)', color: image ? 'rgba(244,239,227,0.88)' : 'var(--text-muted)', maxWidth: 640, margin: 0, lineHeight: 1.6 }}>{intro}</p>
         )}
       </div>
     </section>

@@ -141,9 +141,9 @@ export default async function AboutPage({ params }: { params: Promise<Params> })
                   />
                 </div>
                 <div style={{ paddingTop: 14 }}>
-                  <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 2px', fontFamily: 'var(--font-heading)' }}>{m.name}</p>
-                  <p style={{ fontSize: 14, color: 'var(--accent-500)', margin: '0 0 10px', fontWeight: 600 }}>{m.role}</p>
-                  <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0, lineHeight: 1.6 }}>{m.bio}</p>
+                  <p style={{ fontSize: 20, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 2px', fontFamily: 'var(--font-heading)' }}>{m.name}</p>
+                  <p style={{ fontSize: 15, color: 'var(--accent-500)', margin: '0 0 10px', fontWeight: 600 }}>{m.role}</p>
+                  <p style={{ fontSize: 16, color: 'var(--text-muted)', margin: 0, lineHeight: 1.6 }}>{m.bio}</p>
                 </div>
               </li>
             ))}

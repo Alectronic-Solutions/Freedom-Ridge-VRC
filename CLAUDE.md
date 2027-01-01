@@ -39,9 +39,10 @@ This folder IS the project root. Do not create subdirectories named after the pr
   `src/components/living/` redraws two photographs on a canvas laid over them. `ridge` (the hero and the
   trail) makes the lanterns flicker and the valley cloud drift; `flag` (the closing call) waves the flag.
   It starts 2.4 seconds after load (4 on phones), runs only on screen, never under reduced motion, and
-  "Pause motion" (`StillButton`, beside each one) stops it on every page. The task content itself stays
-  still: lists only draw the rule above each item as it scrolls in, in CSS alone. Never hide text and
-  fade it in.
+  "Pause motion" (`StillButton`, beside each one) stops it on every page. Everything else
+  follows the scroll in CSS alone (end of globals.css): rules draw in, headings and photographs slide and
+  sharpen into place. Alec asked for these reveals on 2026-12-31. They use position, blur and clipping,
+  never opacity, whatever has keyboard focus is in place, and the "Need help?" block never moves.
 - `src/components/trail/` is the site's one big scroll moment: a walk up a ridge at dusk, along a
   lantern-lit path past a cabin to the top. It is one very large picture (made with an AI image
   tool, not a photo of a real place). On wide screens a camera moves across it as you scroll and a
@@ -57,7 +58,10 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - No testimonials, outcome totals or social accounts: a made-up organization cannot have real ones.
 - Directly under the hero, `TopTasks.tsx` lists what people come to do (VA.gov pattern). Keep the
   homepage task-first.
-- Inner-page `PageHero` photos do not move (`factor={0}`). The closing flag call (`CTASection`) is the other
+- Inner-page `PageHero` photos drift a little with the scroll in CSS (`.page-header-photo .pp-img`); the
+  script version stays off (`factor={0}`). `/services/` shows a photograph beside each program
+  (`ServicesList` `photos`), and `/eligibility/` has `BringList`, a checklist people can tick off. It
+  saves nothing. The closing flag call (`CTASection`) is the other
   deliberately-heavy full navy block on a page. Do not add a THIRD full-bleed navy section on the same page.
 
 ## Theme

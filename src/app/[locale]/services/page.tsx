@@ -3,9 +3,18 @@ import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import ServicesList from '@/components/sections/ServicesList';
 import { CTASection } from '@/components/sections/Sections';
+import { responsiveImage } from '@/lib/images';
 import type { Locale } from '@/lib/i18n';
 
 type Params = { locale: string };
+
+/* One stop on the ridge trail for each service, the same four the homepage walks past. */
+const SERVICE_PHOTOS = {
+  'benefits-claims': responsiveImage('/images/trail-trailhead.webp'),
+  housing: responsiveImage('/images/trail-cabin.webp'),
+  employment: responsiveImage('/images/trail-summit.webp'),
+  'mental-health': responsiveImage('/images/trail-lanterns.webp'),
+};
 
 const copy = {
   en: {
@@ -51,7 +60,7 @@ export default async function ServicesPage({ params }: { params: Promise<Params>
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.services, href: `/${locale}/services/` }]}
         image="/images/services-hero-road.webp"
       />
-      <ServicesList locale={locale} compact />
+      <ServicesList locale={locale} compact photos={SERVICE_PHOTOS} />
       <CTASection locale={locale} />
     </PageShell>
   );

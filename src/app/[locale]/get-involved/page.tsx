@@ -118,7 +118,7 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
           <div style={{ display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))' }}>
             {t.donationTiers.map((tier) => (
               <div key={tier.amount} className="entry">
-                <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(27px, 6vw, 34px)', fontWeight: 800, color: 'var(--accent-500)', margin: '0 0 10px' }}>{tier.amount}</p>
+                <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.4rem, 5vw, 4rem)', lineHeight: 1, fontWeight: 800, color: 'var(--accent-500)', margin: '0 0 10px' }}>{tier.amount}</p>
                 <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0, textWrap: 'balance' }}>{tier.impact}</p>
               </div>
             ))}

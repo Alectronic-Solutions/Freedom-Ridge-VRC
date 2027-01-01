@@ -27,7 +27,12 @@ const copy = {
  * and intro. The h2 still renders (screen-reader only) so `aria-labelledby`
  * resolves and heading order stays h1 -> h2 -> h3 on both pages.
  */
-export default function ServicesList({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
+export default function ServicesList({ locale, compact = false, photos }: {
+  locale: Locale;
+  compact?: boolean;
+  /** /services shows a photograph beside each service. Keyed by slug. */
+  photos?: Record<string, { src: string; srcSet?: string; width?: number; height?: number }>;
+}) {
   const services = getSiteConfig(locale).services;
   const t = copy[locale];
 
@@ -44,7 +49,7 @@ export default function ServicesList({ locale, compact = false }: { locale: Loca
         )}
         <ul className="svc-list" role="list">
           {services.map((s) => (
-            <li key={s.slug} id={`svc-${s.slug}`} className="entry svc-row">
+            <li key={s.slug} id={`svc-${s.slug}`} className={photos ? 'entry svc-row svc-row-photo' : 'entry svc-row'}>
               <h3>{s.title}</h3>
               <div>
                 <p>{s.description}</p>
@@ -61,6 +66,12 @@ export default function ServicesList({ locale, compact = false }: { locale: Loca
                   <ArrowRight size={18} aria-hidden="true" />
                 </Link>
               </div>
+              {photos?.[s.slug] && (
+                <div className="svc-photo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img {...photos[s.slug]} sizes="(min-width: 760px) 75vw, 170vw" alt="" loading="lazy" decoding="async" />
+                </div>
+              )}
             </li>
           ))}
         </ul>

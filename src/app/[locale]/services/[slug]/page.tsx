@@ -4,7 +4,6 @@ import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import { CTASection } from '@/components/sections/Sections';
-import { Icon } from '@/components/ui/iconMap';
 import { getSiteConfig, localizedHref, locales, type Locale } from '@/lib/i18n';
 import { siteConfig as siteConfigEn } from '@/lib/siteConfig';
 import { jsonLd } from '@/lib/jsonLd';
@@ -127,20 +126,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                 { id: 'start-heading', label: t.howToStart },
               ]}
             />
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20 }}>
-              <div
-                style={{
-                  width: 52, height: 52, borderRadius: 12,
-                  background: 'rgba(178,34,52,0.12)', border: '1px solid var(--border-mid)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-500)',
-                }}
-              >
-                <Icon name={service.icon} size={26} />
-              </div>
-              <p style={{ fontSize: 18, color: 'var(--text-secondary)', margin: 0, fontWeight: 500 }}>{service.detail}</p>
-            </div>
+            <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.35rem, 2.2vw, 1.75rem)', lineHeight: 1.35, color: 'var(--text-primary)', margin: '0 0 20px', maxWidth: '30em' }}>{service.detail}</p>
 
-            <h2 id="offer-heading" style={{ fontSize: 'clamp(20px, 4vw, 24px)', fontWeight: 700, margin: '32px 0 16px' }}>{t.whatWeCanDo}</h2>
+            <h2 id="offer-heading" style={{ fontSize: 'clamp(1.7rem, 3.2vw, 2.4rem)', lineHeight: 1.1, fontWeight: 700, margin: '48px 0 24px' }}>{t.whatWeCanDo}</h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}>
               {service.offerings.map((o) => (
                 <li key={o} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
@@ -150,7 +138,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                   >
                     <Check size={15} />
                   </span>
-                  <span style={{ fontSize: 16, color: 'var(--text-secondary)' }}>{o}</span>
+                  <span style={{ fontSize: 18, color: 'var(--text-secondary)' }}>{o}</span>
                 </li>
               ))}
             </ul>
@@ -158,19 +146,19 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             {/* Sub-programs (directory depth within this service) */}
             {service.subPrograms && service.subPrograms.length > 0 && (
               <>
-                <h2 id="programs-heading" style={{ fontSize: 'clamp(20px, 4vw, 24px)', fontWeight: 700, margin: '40px 0 16px' }}>{t.programsUnder}</h2>
+                <h2 id="programs-heading" style={{ fontSize: 'clamp(1.7rem, 3.2vw, 2.4rem)', lineHeight: 1.1, fontWeight: 700, margin: '64px 0 24px' }}>{t.programsUnder}</h2>
                 <div className="auto-grid">
                   {service.subPrograms.map((p) => (
                     <div key={p.name} className="entry">
-                      <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 6 }}>{p.name}</h3>
-                      <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{p.description}</p>
+                      <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{p.name}</h3>
+                      <p style={{ fontSize: 16, color: 'var(--text-muted)', margin: 0 }}>{p.description}</p>
                     </div>
                   ))}
                 </div>
               </>
             )}
 
-            <h2 id="start-heading" style={{ fontSize: 'clamp(20px, 4vw, 24px)', fontWeight: 700, margin: '40px 0 20px' }}>{t.howToStart}</h2>
+            <h2 id="start-heading" style={{ fontSize: 'clamp(1.7rem, 3.2vw, 2.4rem)', lineHeight: 1.1, fontWeight: 700, margin: '64px 0 28px' }}>{t.howToStart}</h2>
             <StepList steps={siteConfig.process.map((p) => ({ title: p.title, body: p.description }))} />
           </div>
 
@@ -200,7 +188,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       {/* Other services */}
       <section aria-labelledby="other-services" style={{ padding: 'clamp(16px, 3vw, 24px) var(--gutter) clamp(56px, 8vw, 72px)', background: 'var(--bg-secondary)' }}>
         <div className="section-inner">
-          <h2 id="other-services" style={{ fontSize: 20, fontWeight: 700, marginBottom: 20, paddingTop: 'clamp(28px, 5vw, 40px)' }}>
+          <h2 id="other-services" style={{ fontSize: 'clamp(1.7rem, 3.2vw, 2.4rem)', lineHeight: 1.1, fontWeight: 700, marginBottom: 20, paddingTop: 'clamp(28px, 5vw, 40px)' }}>
             {t.otherServices}
           </h2>
           <div className="auto-grid">
@@ -211,8 +199,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                 className="entry"
                 style={{ display: 'block' }}
               >
-                <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>{s.title}</h3>
-                <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{s.short}</p>
+                <h3 style={{ fontSize: 'clamp(1.3rem, 2vw, 1.6rem)', fontWeight: 700, marginBottom: 8 }}>{s.title}</h3>
+                <p style={{ fontSize: 16, color: 'var(--text-muted)', margin: 0 }}>{s.short}</p>
               </Link>
             ))}
           </div>

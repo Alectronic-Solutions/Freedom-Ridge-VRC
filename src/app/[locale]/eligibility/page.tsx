@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
+import BringList from '@/components/sections/BringList';
 import FAQ from '@/components/sections/FAQ';
 import { CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { jsonLd } from '@/lib/jsonLd';
 import OnThisPage from '@/components/ui/OnThisPage';
 import StepList from '@/components/ui/StepList';
-import { Check, FileText, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 
 type Params = { locale: string };
 
@@ -141,7 +142,7 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
         </div>
         <div style={{ display: 'grid', gap: 'clamp(28px, 4vw, 40px)', gridTemplateColumns: '1fr 1fr' }} className="about-cols section-inner">
           <div>
-            <h2 id="who-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, marginBottom: 16 }}>
+            <h2 id="who-heading" style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.7rem)', lineHeight: 1.1, fontWeight: 800, marginBottom: 16 }}>
               {t.whoWeServeHeading}
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -150,7 +151,7 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
                   <span aria-hidden="true" style={{ flexShrink: 0, width: 24, height: 24, borderRadius: 999, background: 'rgba(178,34,52,0.15)', color: 'var(--accent-500)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 1 }}>
                     <Check size={15} />
                   </span>
-                  <span style={{ fontSize: 16, color: 'var(--text-secondary)' }}>{w}</span>
+                  <span style={{ fontSize: 18, color: 'var(--text-secondary)' }}>{w}</span>
                 </li>
               ))}
             </ul>
@@ -163,30 +164,20 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
           </div>
 
           <div>
-            <h2 id="bring-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, marginBottom: 16 }}>
+            <h2 id="bring-heading" style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.7rem)', lineHeight: 1.1, fontWeight: 800, marginBottom: 16 }}>
               {t.firstVisitHeading}
             </h2>
-            <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 20 }}>
+            <p style={{ fontSize: 17, color: 'var(--text-muted)', marginBottom: 20 }}>
               {t.firstVisitIntro}
             </p>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {t.whatToBring.map((b) => (
-                <li key={b.item} className="entry" style={{ display: 'flex', gap: 12 }}>
-                  <FileText size={20} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--accent-500)', marginTop: 2 }} />
-                  <div>
-                    <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 2px', fontFamily: 'var(--font-heading)' }}>{b.item}</p>
-                    <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{b.note}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <BringList locale={locale} items={t.whatToBring} />
           </div>
         </div>
       </section>
 
       <section aria-labelledby="start-heading" className="section-tight" style={{ background: 'var(--bg-primary)', borderTop: '1px solid var(--border-subtle)' }}>
         <div className="section-inner-narrow">
-          <h2 id="start-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800, marginBottom: 24 }}>
+          <h2 id="start-heading" style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.7rem)', lineHeight: 1.1, fontWeight: 800, marginBottom: 24 }}>
             {t.stepsHeading}
           </h2>
           <StepList steps={siteConfig.process.map((p) => ({ title: p.title, body: p.description }))} />
@@ -198,7 +189,7 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
         <div className="section-inner" style={{ paddingTop: 'clamp(28px, 5vw, 40px)', display: 'grid', gap: 20, gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))' }}>
           {t.costStats.map((c) => (
             <div key={c.label} className="entry">
-              <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(24px, 5.5vw, 30px)', fontWeight: 800, color: 'var(--accent-500)', margin: '0 0 6px' }}>
+              <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2rem, 4.4vw, 3.4rem)', lineHeight: 1.05, fontWeight: 800, color: 'var(--accent-500)', margin: '0 0 6px' }}>
                 {c.stat}
               </p>
               <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>{c.label}</p>

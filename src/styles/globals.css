@@ -495,6 +495,27 @@ a.entry:hover :is(h3, span:first-child) { text-decoration: underline; text-under
   .svc-row { display: grid; grid-template-columns: 5fr 7fr; column-gap: clamp(28px, 5vw, 72px); }
 }
 
+/* On /services each one has a photograph to the right, which drifts inside its frame. */
+.svc-photo { overflow: hidden; aspect-ratio: 4 / 3; margin-top: 24px; background: var(--flag-navy); }
+.svc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; display: block; transform: scale(1.18); }
+@media (min-width: 760px) {
+  .svc-row-photo { grid-template: auto 1fr / 5fr 7fr; padding-top: clamp(28px, 4vw, 48px); }
+  .svc-row-photo > .svc-photo { grid-area: 1 / 2 / 3 / 3; margin: 0; align-self: start; }
+  .svc-row-photo h3 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+}
+
+/* What to bring: a list to check off (BringList.tsx). */
+.bring-status { margin-bottom: 20px; }
+.bring-status p { margin: 10px 0 0; font-size: 16px; font-weight: 600; color: var(--text-primary); }
+.bring-track { height: 10px; background: var(--border-mid); overflow: hidden; }
+.bring-track span { display: block; height: 100%; background: var(--flag-red); transform-origin: left; transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.bring-item { padding: 0; }
+.bring-item label { display: grid; grid-template-columns: 28px 1fr; gap: 16px; padding: 20px 0 24px; cursor: pointer; }
+.bring-item input { width: 28px; height: 28px; margin: 0; accent-color: var(--flag-red); cursor: pointer; }
+.bring-item strong { display: block; font-family: var(--font-heading); font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.2; color: var(--text-primary); }
+.bring-item label span span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.55; color: var(--text-muted); }
+.bring-item label:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+
 /* Our values. */
 .values-list { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; display: grid; column-gap: clamp(28px, 5vw, 64px); }
 .values-list h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; margin: 0 0 8px; }
@@ -556,15 +577,30 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .still-button { display: none; } }
 
 /* Movement that follows the scroll, in CSS alone. Without support for it, or with
-   reduced motion, everything is simply in place. Text never fades or hides. */
-@media (prefers-reduced-motion: no-preference) {
+   reduced motion, everything is simply in place. Headings march in from the left and
+   sharpen, lists step in behind them. Opacity is never used, so text is never missing,
+   and the "Need help?" block and the Crisis Line button hold still. */
+@media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .entry::before { animation: rule-in linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
     .entry .chevron-bullet { animation: chevron-in linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    main section:not(.need-help) h2:not(.sr-only) { animation: march linear both; animation-timeline: view(); animation-range: entry 0% entry 220%; }
+    main .entry > *, main section:not(.need-help) li:not(.entry, .entry *, nav *, .person) { --from: -28px; --soft: 5px; animation: march linear both; animation-timeline: view(); animation-range: entry 0% cover 18%; }
+    main .entry:focus-within > *, main li:focus-within { animation: none; }
+    .entry:nth-child(even) > * { animation-range: entry 15% cover 22%; }
+    .page-header-photo .pp-img { animation: header-drift linear both; animation-timeline: scroll(); animation-range: 0 90vh; }
+    .svc-row-photo > .svc-photo { animation: gate linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .svc-photo img { animation: svc-drift linear both; animation-timeline: view(); }
+    .person img { animation: recall linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
     .share-fill { transform-origin: left; animation: rule-in linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
   }
 }
 @keyframes rule-in { from { transform: scaleX(0); } }
+@keyframes march { from { filter: blur(var(--soft, 12px)); translate: var(--from, -72px) 0; } }
+@keyframes header-drift { to { transform: translateY(13%) scale(1.08); } }
+@keyframes gate { from { clip-path: inset(0 0 0 64%); } to { clip-path: inset(0); } }
+@keyframes svc-drift { from { transform: scale(1.18) translateY(-7%); } to { transform: scale(1.18) translateY(7%); } }
+@keyframes recall { from { filter: grayscale(1) contrast(0.85); scale: 1.18; } }
 @keyframes chevron-in { from { transform: translateX(-14px); } }
 
 /* Numbered steps in a row. */

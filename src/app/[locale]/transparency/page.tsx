@@ -124,13 +124,13 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
           <dl style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', margin: '0 0 32px' }}>
             <div className="entry">
               <dt style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 4 }}>{t.revenue}</dt>
-              <dd style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(26px, 5vw, 32px)', fontWeight: 800, color: 'var(--accent-500)', margin: 0 }}>
+              <dd style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.4rem, 5vw, 4rem)', lineHeight: 1.05, fontWeight: 800, color: 'var(--accent-500)', margin: 0 }}>
                 {financials.revenue}
               </dd>
             </div>
             <div className="entry">
               <dt style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 4 }}>{t.expenses}</dt>
-              <dd style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(26px, 5vw, 32px)', fontWeight: 800, color: 'var(--accent-500)', margin: 0 }}>
+              <dd style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.4rem, 5vw, 4rem)', lineHeight: 1.05, fontWeight: 800, color: 'var(--accent-500)', margin: 0 }}>
                 {financials.expenses}
               </dd>
             </div>
