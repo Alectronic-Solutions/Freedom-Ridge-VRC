@@ -3,7 +3,6 @@ import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import { CTASection } from '@/components/sections/Sections';
-import { Icon } from '@/components/ui/iconMap';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import type { PartnerKind } from '@/lib/siteConfig';
 import { ArrowRight, FileText, Check } from 'lucide-react';
@@ -93,10 +92,7 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
           </div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 20, gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))' }}>
             {siteConfig.partnerTypes.map((p) => (
-              <li key={p.title} className="card fade-section" style={{ padding: 'clamp(20px, 4vw, 26px)' }}>
-                <div style={{ color: 'var(--accent-500)', marginBottom: 12 }}>
-                  <Icon name={p.icon} size={24} />
-                </div>
+              <li key={p.title} className="entry">
                 <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>{p.title}</h3>
                 <p style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 16 }}>{p.text}</p>
                 <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', margin: '0 0 8px' }}>
@@ -150,7 +146,7 @@ export default async function PartnersPage({ params }: { params: Promise<Params>
       {/* Start */}
       <section aria-labelledby="start-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
-          <div className="card" style={{ padding: 'clamp(22px, 5vw, 32px)' }}>
+          <div className="entry">
             <h2 id="start-heading" style={{ fontSize: 'clamp(1.3rem, 2.6vw, 1.7rem)', fontWeight: 800, margin: '0 0 12px' }}>
               {t.startHeading}
             </h2>

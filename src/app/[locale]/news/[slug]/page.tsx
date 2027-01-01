@@ -148,8 +148,8 @@ export default async function NewsArticlePage({ params }: { params: Promise<Para
               <li key={n.slug}>
                 <Link
                   href={localizedHref(locale, `/news/${n.slug}/`)}
-                  className="card"
-                  style={{ display: 'block', height: '100%', padding: 'clamp(16px, 4vw, 20px)', textDecoration: 'none' }}
+                  className="entry"
+                  style={{ display: 'block', height: '100%' }}
                 >
                   <p className="news-meta">
                     <span className="news-cat">{n.category}</span>

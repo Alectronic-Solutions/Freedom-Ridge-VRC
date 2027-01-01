@@ -1,11 +1,13 @@
 import { asset } from '@/lib/asset';
+import { createLife, type Life } from '@/components/living/living';
 
 /*
  * The walk up the ridge. The picture is one very large image. This moves a
  * window across it, like a camera, and lays a sharp close-up over the window
  * when it comes to rest at a step. The section only gets its pinned layout
  * (data-live) once the whole picture is ready, so a slow connection keeps the
- * plain stack of stills.
+ * plain stack of stills. While the camera rests, living.ts takes over the same
+ * view, so the lanterns flicker and the cloud drifts.
  */
 
 /** One row for each step: left, top, width and height, as fractions of the picture's width. */
@@ -22,6 +24,7 @@ export function startTrail(root: HTMLElement): () => void {
   const stage = root.querySelector<HTMLElement>('[data-trail-stage]');
   const canvas = stage?.querySelector('canvas');
   const ctx = canvas?.getContext('2d');
+  const top = stage?.querySelector<HTMLCanvasElement>('canvas[data-living]');
   if (!stage || !canvas || !ctx) return () => {};
   const stops = Array.from(root.querySelectorAll<HTMLElement>('[data-trail-stop]'));
   const close: (HTMLImageElement | undefined)[] = [];
@@ -31,6 +34,8 @@ export function startTrail(root: HTMLElement): () => void {
   let shown = -1;
   let raf = 0;
   let live = true;
+  let life: Life | undefined;
+  let rest = 0;
 
   const wake = () => {
     if (!raf && live) raf = requestAnimationFrame(draw);
@@ -55,6 +60,7 @@ export function startTrail(root: HTMLElement): () => void {
     root.dataset.live = 'true';
     if (before.bottom < 0) window.scrollBy({ top: root.getBoundingClientRect().height - before.height, behavior: 'instant' });
     measure();
+    if (top) life = createLife(top, 'ridge');
     for (let i = 0; i < VIEWS.length && live; i += 1) {
       close[i] = await load(`stop-${i + 1}`);
       shown = -1;
@@ -120,8 +126,11 @@ export function startTrail(root: HTMLElement): () => void {
     const d = g - at;
     at = at < 0 || Math.abs(d) < 0.0015 ? g : at + d * 0.18;
     if (Math.abs(at - shown) > 0.0005) {
+      life?.hide();
       paint();
       shown = at;
+      clearTimeout(rest);
+      rest = window.setTimeout(() => life?.show(canvas!), 260);
     }
     if (at !== g) wake();
   }
@@ -134,6 +143,8 @@ export function startTrail(root: HTMLElement): () => void {
   return () => {
     live = false;
     cancelAnimationFrame(raf);
+    clearTimeout(rest);
+    life?.stop();
     delete root.dataset.live;
     window.removeEventListener('scroll', wake);
     resized.disconnect();

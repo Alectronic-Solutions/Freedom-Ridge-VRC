@@ -35,6 +35,13 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - The homepage hero is `.field-navy on-navy` with a still picture of the ridge at
   dusk behind a dark fade on the left. The headline is a plain, static statement. Do not bring back
   rotating text, a background video or invented numbers.
+- Movement (Alec asked for it on 2026-12-31, so this replaces the older "nothing moves" rules):
+  `src/components/living/` redraws two photographs on a canvas laid over them. `ridge` (the hero and the
+  trail) makes the lanterns flicker and the valley cloud drift; `flag` (the closing call) waves the flag.
+  It starts 2.4 seconds after load (4 on phones), runs only on screen, never under reduced motion, and
+  "Pause motion" (`StillButton`, beside each one) stops it on every page. The task content itself stays
+  still: lists only draw the rule above each item as it scrolls in, in CSS alone. Never hide text and
+  fade it in.
 - `src/components/trail/` is the site's one big scroll moment: a walk up a ridge at dusk, along a
   lantern-lit path past a cabin to the top. It is one very large picture (made with an AI image
   tool, not a photo of a real place). On wide screens a camera moves across it as you scroll and a
@@ -50,10 +57,8 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - No testimonials, outcome totals or social accounts: a made-up organization cannot have real ones.
 - Directly under the hero, `TopTasks.tsx` lists what people come to do (VA.gov pattern). Keep the
   homepage task-first.
-- Inner-page `PageHero` photos do not move (`factor={0}`). Parallax is kept for a few homepage
-  bands only. Government task pages stay still. The closing CTA banner is the other deliberately-heavy full navy
-  block on a page. Do not add a THIRD full-bleed navy/video section on the same page without a
-  specific reason.
+- Inner-page `PageHero` photos do not move (`factor={0}`). The closing flag call (`CTASection`) is the other
+  deliberately-heavy full navy block on a page. Do not add a THIRD full-bleed navy section on the same page.
 
 ## Theme
 - Light (parchment) is the DEFAULT. `:root` = light; the `.dark` class repaints to a navy field.
@@ -61,10 +66,9 @@ This folder IS the project root. Do not create subdirectories named after the pr
   always light (we do not follow OS dark preference), so the brand's parchment look lands first.
 
 ## Motifs (defined in globals.css, keep them intentional, never AI-generic)
-- `.flag-rule` — red-over-navy service ribbon; used under the navbar and atop the footer/CTA.
+- `.flag-rule` — red-over-navy service ribbon; used under the navbar and atop the footer.
 - `.field-navy` + `.on-navy` — navy block with faint diagonal service-stripe texture; cream text and
-  cream-outline secondary buttons. Used for the hero (over the night picture) and the closing
-  CTA banner.
+  cream-outline secondary buttons. Used for the hero (over the night picture) and the closing call.
 - `.section-label` — slab label with a red service-chevron tick. Never above a heading, never uppercase.
 - `.chevron-bullet` / `.stars-row` — rank-chevron list markers and star accents.
 - Emblem: `Logo.tsx` shield + three service stripes + star. Do not swap for a generic mark.
@@ -188,11 +192,9 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Primary button: `className="btn-primary"` (solid Old Glory red, white text, ~5.9:1 AA)
 - Secondary button: `className="btn-secondary"` (navy outline; add `.on-navy` wrapper on navy fields)
 - Section label: `className="section-label"` (red chevron tick, sentence case, never above a heading)
-- Card: `className="card"` (red top-accent rule on hover)
-- Section fade-in: `className="fade-section"` + `useFadeIn()` hook (mount `<FadeInit />`)
-- Scroll-activated card stack: `.svc-*` classes + `useServicesScroll()` (see `ServicesScroll.tsx`).
-  JS writes only `--svc-progress` and `data-active`; every transition lives in CSS. Cards
-  deliberately do NOT use `.card`, whose `:hover` transform would fight the resting transform.
+- No card boxes. List item: `className="entry"`, a dark rule on top that draws in, nothing else. Form or fact
+  panel: `className="panel"`, flat with a square edge. Band heading: `.band-heading` in a `.band-head`.
+- The four services are `.svc-row` rows (`ServicesList.tsx`), name left, details right.
 - Event category filter: `.event-filter` + `.event-chip`. Selected state keys off
   `[aria-pressed='true']` so the visual can never drift from what a screen reader is told.
 - News: `.news-lead` / `.news-lead-media` / `.news-lead-body`, `.news-meta`, `.news-cat`.
@@ -201,8 +203,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - `--branch-ink` is the BranchBadge medallion ink. NOT `--flag-navy`: on dark that is #0E1830
   on a #1B2A48 card, about 1.3:1, and the emblems disappeared.
 - `@media print` at the end of globals.css repaints to white, drops chrome and parallax layers,
-  un-hides the fade/scroll-reveal sections (they sit at opacity 0 without JS), expands every
-  stop of the trail, and prints absolute link targets. People print the eligibility
+  expands every stop of the trail, and prints absolute link targets. People print the eligibility
   checklist and our hours to take to an appointment.
 
 ## Build scripts
@@ -233,7 +234,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - `@playwright/test` and `@axe-core/playwright` are devDependencies for `tests/`, the
   automated WCAG 2.2 AA check that gates every deploy. Test-only, never shipped.
 - Scroll animation is hand-rolled (rAF + CSS custom properties) to keep the client bundle
-  small on the static export. See `useServicesScroll.ts` and `trailScroll.ts`.
+  small on the static export. See `trailScroll.ts` and `src/components/living/living.ts`.
 - Do NOT add packages without updating this file first.
 
 ## Responsive rules

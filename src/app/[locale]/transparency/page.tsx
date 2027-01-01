@@ -4,7 +4,7 @@ import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import { CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
-import { ArrowRight, ShieldCheck, Users, FileText } from 'lucide-react';
+import { ArrowRight, ShieldCheck, FileText } from 'lucide-react';
 
 type Params = { locale: string };
 
@@ -122,13 +122,13 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
           </div>
 
           <dl style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', margin: '0 0 32px' }}>
-            <div className="card" style={{ padding: '20px 22px' }}>
+            <div className="entry">
               <dt style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 4 }}>{t.revenue}</dt>
               <dd style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(26px, 5vw, 32px)', fontWeight: 800, color: 'var(--accent-500)', margin: 0 }}>
                 {financials.revenue}
               </dd>
             </div>
-            <div className="card" style={{ padding: '20px 22px' }}>
+            <div className="entry">
               <dt style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 4 }}>{t.expenses}</dt>
               <dd style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(26px, 5vw, 32px)', fontWeight: 800, color: 'var(--accent-500)', margin: 0 }}>
                 {financials.expenses}
@@ -173,8 +173,7 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
           </div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}>
             {siteConfig.board.map((m) => (
-              <li key={m.name} className="card fade-section" style={{ padding: '18px 20px', display: 'flex', gap: 12 }}>
-                <Users size={18} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0, marginTop: 3 }} />
+              <li key={m.name} className="entry" style={{ display: 'flex', gap: 12 }}>
                 <div style={{ minWidth: 0 }}>
                   <p style={{ fontSize: 16, fontWeight: 700, margin: '0 0 2px', fontFamily: 'var(--font-heading)' }}>{m.name}</p>
                   <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-500)', margin: '0 0 4px' }}>
@@ -195,7 +194,7 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
       {/* Documents */}
       <section aria-labelledby="docs-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
-          <div className="card" style={{ padding: 'clamp(22px, 5vw, 30px)' }}>
+          <div className="entry">
             <h2 id="docs-heading" style={{ fontSize: 'clamp(1.2rem, 2.4vw, 1.5rem)', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
               <FileText size={20} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0 }} />
               {t.docsHeading}

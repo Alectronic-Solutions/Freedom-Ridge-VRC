@@ -56,7 +56,7 @@ export default function NewsletterSignup({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="card" style={{ padding: 'clamp(22px, 5vw, 32px) clamp(20px, 5vw, 28px)' }}>
+    <div className="panel" style={{ padding: 'clamp(22px, 5vw, 32px) clamp(20px, 5vw, 28px)' }}>
       {done ? (
         <div role="status" style={{ textAlign: 'center' }}>
           <CheckCircle2 size={36} aria-hidden="true" style={{ color: 'var(--accent-500)', marginBottom: 10 }} />

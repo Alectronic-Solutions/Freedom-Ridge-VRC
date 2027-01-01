@@ -124,8 +124,7 @@ export default async function EventsPage({ params }: { params: Promise<Params> }
               {past.map((e) => (
                 <li
                   key={`${e.id}-${e.date}`}
-                  className="card"
-                  style={{ padding: '16px 18px' }}
+                  className="entry"
                 >
                   <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: '0 0 4px' }}>
                     {formatEventDate(e.date, locale)}

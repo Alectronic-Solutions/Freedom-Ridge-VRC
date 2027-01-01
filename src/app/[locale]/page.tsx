@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import PageShell from '@/components/layout/PageShell';
 import Hero from '@/components/sections/Hero';
 import FAQ from '@/components/sections/FAQ';
-import ServicesScroll from '@/components/sections/ServicesScroll';
+import ServicesList from '@/components/sections/ServicesList';
 import TopTasks from '@/components/sections/TopTasks';
 import Trail from '@/components/trail/Trail';
 import { EventsPreview, CTASection } from '@/components/sections/Sections';
@@ -49,7 +49,7 @@ export default async function HomePage({ params }: { params: Promise<Params> }) 
       <Hero locale={locale} />
       <TopTasks locale={locale} />
       <Trail locale={locale} />
-      <ServicesScroll locale={locale} />
+      <ServicesList locale={locale} />
       <EventsPreview locale={locale} />
       <FAQ locale={locale} />
       <CTASection locale={locale} />

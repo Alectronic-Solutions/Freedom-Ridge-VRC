@@ -3,7 +3,6 @@ import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import { CTASection } from '@/components/sections/Sections';
-import { Icon } from '@/components/ui/iconMap';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
 
@@ -109,7 +108,7 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
           </div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))' }}>
             {t.tiers.map((tier) => (
-              <li key={tier.amount} className="card fade-section" style={{ padding: 'clamp(20px, 5vw, 26px) clamp(18px, 5vw, 24px)' }}>
+              <li key={tier.amount} className="entry">
                 <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(27px, 6vw, 34px)', fontWeight: 800, color: 'var(--accent-500)', margin: '0 0 10px' }}>
                   {tier.amount}
                 </p>
@@ -130,10 +129,7 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
           </div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0 }} className="auto-grid">
             {siteConfig.givingWays.map((w) => (
-              <li key={w.title} className="card fade-section" style={{ padding: 'clamp(20px, 4vw, 24px)' }}>
-                <div style={{ color: 'var(--accent-500)', marginBottom: 12 }}>
-                  <Icon name={w.icon} size={22} />
-                </div>
+              <li key={w.title} className="entry">
                 <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>{w.title}</h3>
                 <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{w.text}</p>
               </li>
@@ -145,7 +141,7 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
       {/* How to give, stated plainly for a site with no payment processing */}
       <section aria-labelledby="give-now-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
-          <div className="card" style={{ padding: 'clamp(22px, 5vw, 32px)' }}>
+          <div className="entry">
             <h2 id="give-now-heading" style={{ fontSize: 'clamp(1.3rem, 2.6vw, 1.7rem)', fontWeight: 800, margin: '0 0 12px' }}>
               {t.heroTitle}
             </h2>
@@ -165,7 +161,7 @@ export default async function DonatePage({ params }: { params: Promise<Params> }
             </p>
           </div>
 
-          <div className="card" style={{ padding: 'clamp(20px, 4vw, 26px)', marginTop: 20 }}>
+          <div className="entry" style={{ marginTop: 20 }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 9 }}>
               <ShieldCheck size={19} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0 }} />
               {t.accountabilityHeading}

@@ -4,9 +4,6 @@ import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { ArrowRight } from 'lucide-react';
-import { Icon } from '@/components/ui/iconMap';
-import ParallaxPhoto from '@/components/sections/ParallaxPhoto';
-import { responsiveImage } from '@/lib/images';
 
 type Params = { locale: string };
 
@@ -96,12 +93,9 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
               <Link
                 key={w.title}
                 href={localizedHref(locale, w.href)}
-                className="card fade-section"
-                style={{ padding: 'clamp(22px, 5vw, 28px) clamp(18px, 5vw, 26px)', textAlign: 'center', textDecoration: 'none', display: 'block' }}
+                className="entry"
+                style={{ display: 'block' }}
               >
-                <div style={{ color: 'var(--accent-500)', marginBottom: 12, display: 'flex', justifyContent: 'center' }}>
-                  <Icon name={w.icon} size={26} />
-                </div>
                 <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 10, color: 'var(--text-primary)' }}>{w.title}</h3>
                 <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '0 0 14px' }}>{w.text}</p>
                 <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-500)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -123,40 +117,25 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
           </div>
           <div style={{ display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))' }}>
             {t.donationTiers.map((tier) => (
-              <div key={tier.amount} className="card fade-section" style={{ padding: 'clamp(20px, 5vw, 26px) clamp(18px, 5vw, 24px)' }}>
+              <div key={tier.amount} className="entry">
                 <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(27px, 6vw, 34px)', fontWeight: 800, color: 'var(--accent-500)', margin: '0 0 10px' }}>{tier.amount}</p>
                 <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0, textWrap: 'balance' }}>{tier.impact}</p>
               </div>
             ))}
           </div>
 
-          <div
-            className="field-navy on-navy"
-            style={{ position: 'relative', marginTop: 28, borderRadius: 8, overflow: 'hidden' }}
-          >
-            <ParallaxPhoto {...responsiveImage('/images/cta-flag.webp')} scrimOpacity={0.82} />
-            <div style={{ position: 'relative', zIndex: 1 }}>
-              <div className="flag-rule" aria-hidden="true" />
-              <div style={{ padding: 'clamp(22px, 4vw, 40px)', textAlign: 'center' }}>
-                <h3 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 800, marginBottom: 10, color: '#F4EFE3' }}>
-                  {t.ready}
-                </h3>
-                <p style={{ fontSize: 16, color: '#C3CDDF', maxWidth: 520, margin: '0 auto 24px' }}>
-                  {t.readyBody}
-                </p>
-                <div className="btn-row btn-row-center">
-                  <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
-                    {t.getInTouch} <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
-                  <a href={`mailto:${siteConfig.email}`} className="btn-secondary">
-                    {t.emailUs}
-                  </a>
-                </div>
-                <p style={{ fontSize: 14, color: 'var(--text-faint-on-navy)', marginTop: 18 }}>
-                  {t.nonprofitNote(siteConfig.name, siteConfig.ein)}
-                </p>
-              </div>
+          <div className="entry ready">
+            <h3>{t.ready}</h3>
+            <p>{t.readyBody}</p>
+            <div className="btn-row">
+              <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
+                {t.getInTouch} <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <a href={`mailto:${siteConfig.email}`} className="btn-secondary">
+                {t.emailUs}
+              </a>
             </div>
+            <p className="ready-note">{t.nonprofitNote(siteConfig.name, siteConfig.ein)}</p>
           </div>
         </div>
       </section>

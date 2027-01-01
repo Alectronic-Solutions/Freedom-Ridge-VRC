@@ -92,7 +92,7 @@ export default async function FormsPage({ params }: { params: Promise<Params> })
               const meta = `${form.fileType}, ${info.size}, ${t.pages(info.pages)}`;
               return (
                 <li key={form.slug} className="forms-card-item">
-                  <div className="card forms-card">
+                  <div className="entry forms-card">
                     <h2 className="forms-card-title">{form.name}</h2>
                     <p className="forms-card-desc">{form.description}</p>
                     <ul className="forms-card-links">

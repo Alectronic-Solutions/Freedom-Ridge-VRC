@@ -59,8 +59,8 @@ export default function PageHero({
         <ParallaxPhoto
           {...responsiveImage(image)}
           position={imagePosition}
-          scrim={image.startsWith('/images/trail-') ? 'var(--model-scrim)' : undefined}
-          scrimOpacity={image.startsWith('/images/trail-') ? 1 : 0.8}
+          scrim="var(--header-scrim)"
+          scrimOpacity={1}
           factor={0}
           priority
         />
@@ -92,7 +92,6 @@ export default function PageHero({
         <h1 style={{ fontSize: 'clamp(2.1rem, 4.6vw, 3.2rem)', fontWeight: 700, lineHeight: 1.08, marginBottom: 18, maxWidth: 800, color: image ? '#F4EFE3' : undefined }}>
           {title}
         </h1>
-        <div aria-hidden="true" style={{ width: 72, height: 4, background: 'var(--flag-red)', marginBottom: intro ? 20 : 0 }} />
         {intro && (
           <p style={{ fontSize: 18, color: image ? 'rgba(244,239,227,0.88)' : 'var(--text-muted)', maxWidth: 640, margin: 0, lineHeight: 1.6 }}>{intro}</p>
         )}

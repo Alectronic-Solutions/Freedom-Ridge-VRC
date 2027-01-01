@@ -22,60 +22,23 @@ export default function FAQ({
 
   return (
     <section aria-labelledby="faq-heading" className="section" style={{ background: 'var(--bg-primary)' }}>
-      <div style={{ maxWidth: 820, margin: '0 auto' }}>
-        <div style={{ marginBottom: 32 }}>
-          <h2 id="faq-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: 0 }}>
-            {resolvedHeading}
-          </h2>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="section-inner faq-cols">
+        <h2 id="faq-heading" className="band-heading">{resolvedHeading}</h2>
+        <div>
           {siteConfig.faqs.map((f, i) => {
             const isOpen = open === i;
             const panelId = `faq-panel-${i}`;
             const btnId = `faq-button-${i}`;
             return (
-              <div key={f.question} className="card" style={{ overflow: 'hidden' }}>
-                <h3 style={{ margin: 0 }}>
-                  <button
-                    type="button"
-                    id={btnId}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    style={{
-                      width: '100%',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 16,
-                      textAlign: 'left',
-                      background: 'transparent',
-                      border: 'none',
-                      cursor: 'pointer',
-                      padding: '20px 22px',
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: 17,
-                      fontWeight: 700,
-                      color: 'var(--text-primary)',
-                    }}
-                  >
+              <div key={f.question} className="entry faq-item">
+                <h3>
+                  <button type="button" id={btnId} aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpen(isOpen ? null : i)}>
                     {f.question}
-                    <ChevronDown
-                      size={20}
-                      aria-hidden="true"
-                      style={{ flexShrink: 0, color: 'var(--accent-500)', transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease' }}
-                    />
+                    <ChevronDown size={22} aria-hidden="true" />
                   </button>
                 </h3>
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={btnId}
-                  hidden={!isOpen}
-                  style={{ padding: '0 22px 22px' }}
-                >
-                  <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>{f.answer}</p>
+                <div id={panelId} role="region" aria-labelledby={btnId} hidden={!isOpen}>
+                  <p>{f.answer}</p>
                 </div>
               </div>
             );

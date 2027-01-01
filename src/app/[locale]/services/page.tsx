@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
-import ServicesScroll from '@/components/sections/ServicesScroll';
+import ServicesList from '@/components/sections/ServicesList';
 import { CTASection } from '@/components/sections/Sections';
 import type { Locale } from '@/lib/i18n';
 
@@ -51,7 +51,7 @@ export default async function ServicesPage({ params }: { params: Promise<Params>
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.services, href: `/${locale}/services/` }]}
         image="/images/services-hero-road.webp"
       />
-      <ServicesScroll locale={locale} compact />
+      <ServicesList locale={locale} compact />
       <CTASection locale={locale} />
     </PageShell>
   );

@@ -161,7 +161,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                 <h2 id="programs-heading" style={{ fontSize: 'clamp(20px, 4vw, 24px)', fontWeight: 700, margin: '40px 0 16px' }}>{t.programsUnder}</h2>
                 <div className="auto-grid">
                   {service.subPrograms.map((p) => (
-                    <div key={p.name} className="card" style={{ padding: 'clamp(18px, 4vw, 22px) clamp(16px, 4vw, 20px)' }}>
+                    <div key={p.name} className="entry">
                       <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 6 }}>{p.name}</h3>
                       <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{p.description}</p>
                     </div>
@@ -176,7 +176,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
 
           {/* Sidebar */}
           <aside>
-            <div className="card sidebar-sticky" style={{ padding: 'clamp(20px, 5vw, 26px) clamp(18px, 5vw, 24px)' }}>
+            <div className="panel sidebar-sticky" style={{ padding: 'clamp(20px, 5vw, 26px) clamp(18px, 5vw, 24px)' }}>
               <h2 style={{ fontSize: 19, fontWeight: 700, marginBottom: 10 }}>{t.readyToStart}</h2>
               <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 18 }}>
                 {t.readyBody}
@@ -208,12 +208,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
               <Link
                 key={s.slug}
                 href={localizedHref(locale, `/services/${s.slug}/`)}
-                className="card"
-                style={{ padding: 'clamp(18px, 4vw, 22px) clamp(16px, 4vw, 20px)', textDecoration: 'none', display: 'block' }}
+                className="entry"
+                style={{ display: 'block' }}
               >
-                <div style={{ color: 'var(--accent-500)', marginBottom: 12 }}>
-                  <Icon name={s.icon} size={24} />
-                </div>
                 <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>{s.title}</h3>
                 <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0 }}>{s.short}</p>
               </Link>

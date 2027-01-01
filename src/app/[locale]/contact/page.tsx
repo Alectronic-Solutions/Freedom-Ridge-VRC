@@ -117,7 +117,7 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
             </ul>
 
             {/* Hours */}
-            <div className="card" style={{ padding: '22px 22px', marginTop: 26 }}>
+            <div className="entry" style={{ marginTop: 26 }}>
               <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Clock size={18} aria-hidden="true" style={{ color: 'var(--accent-500)' }} /> {t.hours}
               </h3>

@@ -23,10 +23,10 @@ const copy = {
     commitment: 'Commitment',
     stepsHeading: 'How it works',
     steps: [
-      { n: '01', title: 'Send the application', text: 'Fill out the volunteer application on screen and print it, or just call us and we will go through it together.' },
-      { n: '02', title: 'Talk it through', text: 'A short conversation about your time, your skills, and what you actually want out of this.' },
-      { n: '03', title: 'Screening and training', text: 'A background check for roles working directly with veterans, plus role-specific training.' },
-      { n: '04', title: 'Start your first shift', text: 'You are paired with an experienced volunteer for the first one. Nobody starts alone.' },
+      { n: '1', title: 'Send the application', text: 'Fill out the volunteer application on screen and print it, or just call us and we will go through it together.' },
+      { n: '2', title: 'Talk it through', text: 'A short conversation about your time, your skills, and what you actually want out of this.' },
+      { n: '3', title: 'Screening and training', text: 'A background check for roles working directly with veterans, plus role-specific training.' },
+      { n: '4', title: 'Start your first shift', text: 'You are paired with an experienced volunteer for the first one. Nobody starts alone.' },
     ],
     apply: 'Get the volunteer application',
     questions: 'Questions first? Talk to us',
@@ -47,10 +47,10 @@ const copy = {
     commitment: 'Compromiso',
     stepsHeading: 'Cómo funciona',
     steps: [
-      { n: '01', title: 'Envíe la solicitud', text: 'Llene la solicitud de voluntariado en pantalla e imprímala, o simplemente llámenos y la revisamos juntos.' },
-      { n: '02', title: 'Conversemos', text: 'Una charla breve sobre su tiempo, sus habilidades y lo que realmente quiere obtener de esto.' },
-      { n: '03', title: 'Verificación y capacitación', text: 'Una verificación de antecedentes para los roles que trabajan directamente con veteranos, más capacitación según el rol.' },
-      { n: '04', title: 'Su primer turno', text: 'Lo emparejamos con un voluntario con experiencia para el primero. Nadie empieza solo.' },
+      { n: '1', title: 'Envíe la solicitud', text: 'Llene la solicitud de voluntariado en pantalla e imprímala, o simplemente llámenos y la revisamos juntos.' },
+      { n: '2', title: 'Conversemos', text: 'Una charla breve sobre su tiempo, sus habilidades y lo que realmente quiere obtener de esto.' },
+      { n: '3', title: 'Verificación y capacitación', text: 'Una verificación de antecedentes para los roles que trabajan directamente con veteranos, más capacitación según el rol.' },
+      { n: '4', title: 'Su primer turno', text: 'Lo emparejamos con un voluntario con experiencia para el primero. Nadie empieza solo.' },
     ],
     apply: 'Obtener la solicitud de voluntariado',
     questions: '¿Tiene preguntas primero? Hable con nosotros',
@@ -100,7 +100,7 @@ export default async function VolunteerPage({ params }: { params: Promise<Params
           </div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0 }} className="auto-grid">
             {siteConfig.volunteerRoles.map((r) => (
-              <li key={r.title} className="card fade-section" style={{ padding: 'clamp(20px, 4vw, 24px)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <li key={r.title} className="entry" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
                   {/* minWidth: 0 so the title can shrink beside the nowrap tag
                       instead of pushing the row past the card. */}
@@ -130,7 +130,7 @@ export default async function VolunteerPage({ params }: { params: Promise<Params
           </div>
           <ol style={{ listStyle: 'none', padding: 0, margin: 0 }} className="process-row">
             {t.steps.map((s) => (
-              <li key={s.n} className="card fade-section process-step">
+              <li key={s.n} className="entry process-step">
                 <span className="process-badge" aria-hidden="true">{s.n}</span>
                 <h3 className="process-step-title">{s.title}</h3>
                 <p className="process-step-body">{s.text}</p>
@@ -143,7 +143,7 @@ export default async function VolunteerPage({ params }: { params: Promise<Params
       {/* Apply */}
       <section className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div style={{ maxWidth: 720, margin: '0 auto' }}>
-          <div className="card" style={{ padding: 'clamp(22px, 5vw, 32px)' }}>
+          <div className="entry">
             <div className="btn-row" style={{ marginBottom: 18 }}>
               {application && (
                 <Link href={localizedHref(locale, `/forms/${application.slug}/`)} className="btn-primary">

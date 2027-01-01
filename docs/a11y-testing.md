@@ -73,7 +73,7 @@ Use at least two of these combinations:
 ## 5. Motion
 
 - [ ] Turn on "reduce motion" in the operating system. The trail map is four still pictures beside their text, and nothing slides or fades.
-- [ ] With reduced motion off, nothing moves unless you scroll or press something.
+- [ ] With reduced motion off, only the ridge photograph and the closing flag move by themselves. "Pause motion" stops both, and they stay stopped on the next page.
 
 ## 6. Content
 

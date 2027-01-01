@@ -2,9 +2,9 @@ import Link from 'next/link';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { upcomingEvents } from '@/lib/content';
 import { eventDateParts } from '@/lib/format';
-import { ArrowRight, CalendarDays, MapPin, Clock, Phone } from 'lucide-react';
-import ParallaxPhoto from './ParallaxPhoto';
-import ValuesTimeline from './ValuesTimeline';
+import { ArrowRight, MapPin, Clock, Phone } from 'lucide-react';
+import LivingPhoto from '@/components/living/LivingPhoto';
+import StillButton from '@/components/living/StillButton';
 import { responsiveImage } from '@/lib/images';
 
 const copy = {
@@ -27,42 +27,30 @@ export function EventsPreview({ locale, limit = 3 }: { locale: Locale; limit?: n
   // already happened. See src/lib/schedule.ts.
   const events = upcomingEvents(locale, limit);
   return (
-    <section aria-labelledby="events-heading" className="field-navy on-navy section" style={{ position: 'relative', overflow: 'hidden' }}>
-      <ParallaxPhoto
-        {...responsiveImage('/images/events-flags-bg.webp')}
-        scrimOpacity={0.82}
-        factor={0.25}
-      />
-      <div className="section-inner" style={{ position: 'relative', zIndex: 1 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', alignItems: 'end', marginBottom: 32 }}>
-          <div style={{ maxWidth: 560 }}>
-            <h2 id="events-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: 0, color: '#F4EFE3' }}>
-              {t.heading}
-            </h2>
-          </div>
-          <Link href={localizedHref(locale, '/events/')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#F4EFE3', fontWeight: 600, textDecoration: 'none' }}>
-            {t.viewAll} <ArrowRight size={16} aria-hidden="true" />
+    <section aria-labelledby="events-heading" className="section" style={{ background: 'var(--bg-secondary)' }}>
+      <div className="section-inner">
+        <div className="band-head band-head-row">
+          <h2 id="events-heading" className="band-heading">{t.heading}</h2>
+          <Link href={localizedHref(locale, '/events/')} className="more-link">
+            {t.viewAll} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
         <ul className="events-preview">
           {events.map((e) => {
             const { month, day } = eventDateParts(e.date, locale);
             return (
-              <li key={`${e.id}-${e.date}`} className="card fade-section event-card event-card-sm">
+              <li key={`${e.id}-${e.date}`} className="entry">
                 <div aria-hidden="true" className="event-date">
-                  <div className="event-date-month">{month}</div>
-                  <div className="event-date-day">{day}</div>
+                  <span className="event-date-day">{day}</span> <span className="event-date-month">{month}</span>
                 </div>
-                <div className="event-card-body">
-                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)' }}>{e.category}</span>
-                  <h3 style={{ fontSize: 17, fontWeight: 700, margin: '4px 0 8px' }}>{e.title}</h3>
-                  <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0, display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-                    <Clock size={13} aria-hidden="true" style={{ flexShrink: 0, marginTop: 5 }} /> {e.time}
-                  </p>
-                  <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: '4px 0 0', display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-                    <MapPin size={13} aria-hidden="true" style={{ flexShrink: 0, marginTop: 5 }} /> {e.location}
-                  </p>
-                </div>
+                <h3>{e.title}</h3>
+                <p>{e.category}</p>
+                <p>
+                  <Clock size={16} aria-hidden="true" /> {e.time}
+                </p>
+                <p>
+                  <MapPin size={16} aria-hidden="true" /> {e.location}
+                </p>
               </li>
             );
           })}
@@ -72,56 +60,52 @@ export function EventsPreview({ locale, limit = 3 }: { locale: Locale; limit?: n
   );
 }
 
-/* ── Values timeline ────────────────────────────────────── */
+/* ── Values ─────────────────────────────────────────────── */
 export function ValuesGrid({ locale }: { locale: Locale }) {
   const t = copy[locale].values;
   return (
     <section aria-labelledby="values-heading" className="section" style={{ background: 'var(--bg-primary)' }}>
-      <div className="section-inner-narrow">
-        <div style={{ marginBottom: 8, maxWidth: 620 }}>
-          <h2 id="values-heading" style={{ fontSize: 'clamp(1.7rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: 0 }}>
-            {t.heading}
-          </h2>
-        </div>
-        <ValuesTimeline locale={locale} />
+      <div className="section-inner">
+        <h2 id="values-heading" className="band-heading">{t.heading}</h2>
+        <ul className="values-list" role="list">
+          {getSiteConfig(locale).values.map((v) => (
+            <li key={v.title} className="entry">
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-/* ── Closing CTA (navy call-to-service banner) ──────────── */
+/* ── Closing call: the flag, waving ─────────────────────── */
 export function CTASection({ locale }: { locale: Locale }) {
   const siteConfig = getSiteConfig(locale);
   const t = copy[locale].cta;
+  const flag = responsiveImage('/images/cta-flag.webp');
   return (
-    <section aria-labelledby="cta-heading" style={{ padding: 'clamp(16px, 3vw, 24px) var(--gutter) clamp(56px, 8vw, 80px)', background: 'var(--bg-secondary)' }}>
-      <div className="field-navy on-navy" style={{ position: 'relative', maxWidth: 1000, margin: '0 auto', borderRadius: 8, overflow: 'hidden' }}>
-        <ParallaxPhoto {...responsiveImage('/images/cta-flag.webp')} scrimOpacity={0.82} />
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <div className="flag-rule" aria-hidden="true" />
-          <div style={{ padding: 'clamp(22px, 5vw, 60px)', textAlign: 'center' }}>
-            <h2 id="cta-heading" style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.7rem)', fontWeight: 700, margin: '10px 0 14px', color: '#F4EFE3' }}>
-              {t.heading}
-            </h2>
-            <p style={{ fontSize: 18, color: '#C3CDDF', maxWidth: 560, margin: '0 auto 28px', lineHeight: 1.65 }}>
-              {t.intro}
-            </p>
-            <div className="btn-row btn-row-center">
-              <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
-                {t.button} <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <a href={`tel:${siteConfig.phoneHref}`} className="btn-secondary">
-                <Phone size={18} aria-hidden="true" /> {siteConfig.phone}
-              </a>
-            </div>
-            {/* flex-start, not center: once this wraps to two lines on a phone
-                a centred icon floats beside the gap between them. */}
-            <p style={{ fontSize: 14, color: 'var(--text-faint-on-navy)', marginTop: 20, display: 'inline-flex', alignItems: 'flex-start', gap: 6, textAlign: 'left' }}>
-              <CalendarDays size={14} aria-hidden="true" style={{ flexShrink: 0, marginTop: 4 }} /> {t.note}
-            </p>
-          </div>
-        </div>
+    <section aria-labelledby="cta-heading" className="cta on-navy">
+      <div className="cta-pic">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={flag.src} srcSet={flag.srcSet} sizes="100vw" width={flag.width} height={flag.height} alt="" loading="lazy" decoding="async" />
+        <LivingPhoto scene="flag" />
       </div>
+      <div className="section-inner cta-words">
+        <h2 id="cta-heading">{t.heading}</h2>
+        <p>{t.intro}</p>
+        <div className="btn-row">
+          <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
+            {t.button} <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+          <a href={`tel:${siteConfig.phoneHref}`} className="btn-secondary">
+            <Phone size={18} aria-hidden="true" /> {siteConfig.phone}
+          </a>
+        </div>
+        <p className="cta-note">{t.note}</p>
+      </div>
+      <StillButton locale={locale} className="cta-still" />
     </section>
   );
 }

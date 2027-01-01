@@ -113,8 +113,8 @@ export default async function NoticesPage({ params }: { params: Promise<Params> 
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${item.title} (opens in a new tab)`}
-                        className="card"
-                        style={{ display: 'block', padding: 'clamp(17px, 4vw, 20px) clamp(18px, 4.5vw, 22px)', textDecoration: 'none', height: '100%' }}
+                        className="entry"
+                        style={{ display: 'block', height: '100%' }}
                       >
                         <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontSize: 14, color: 'var(--text-faint)' }}>
                           <CalendarDays size={14} aria-hidden="true" />

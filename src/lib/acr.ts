@@ -117,8 +117,8 @@ export const acrRows: AcrRow[] = [
     id: '2.2.2', level: 'A', status: 'supports',
     name: { en: 'Pause, Stop, Hide', es: 'Poner en pausa, detener, ocultar' },
     remarks: {
-      en: 'Nothing moves on its own. The trail map on the homepage follows the scroll on wide screens, and is shown as still pictures when the device is set to reduce motion.',
-      es: 'Nada se mueve por sí solo. El mapa del sendero en la página de inicio sigue el desplazamiento en pantallas anchas y se muestra como imágenes fijas cuando el dispositivo pide reducir el movimiento.',
+      en: 'Two photographs move on their own: the ridge at night on the homepage, and the flag near the end of most pages. Each has a "Pause motion" button beside it that stops both on every page. Neither moves when the device is set to reduce motion.',
+      es: 'Dos fotografías se mueven por sí solas: la montaña de noche en la página de inicio y la bandera cerca del final de la mayoría de las páginas. Cada una tiene al lado un botón "Pausar movimiento" que detiene ambas en todas las páginas. Ninguna se mueve si el dispositivo está configurado para reducir el movimiento.',
     },
   },
   {

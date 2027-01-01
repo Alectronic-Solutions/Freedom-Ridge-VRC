@@ -94,7 +94,7 @@ export default async function NewsPage({ params }: { params: Promise<Params> }) 
 
       <section aria-labelledby="lead-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
         <div className="section-inner">
-          <article className="card news-lead">
+          <article className="entry news-lead">
             <div className="news-lead-media">
               <ParallaxPhoto {...responsiveImage(lead.image)} position="74% center" scrimOpacity={0} factor={0.12} priority />
             </div>
@@ -128,8 +128,8 @@ export default async function NewsPage({ params }: { params: Promise<Params> }) 
               <li key={n.slug}>
                 <Link
                   href={localizedHref(locale, `/news/${n.slug}/`)}
-                  className="card fade-section"
-                  style={{ display: 'block', height: '100%', padding: 'clamp(18px, 4vw, 24px)', textDecoration: 'none' }}
+                  className="entry"
+                  style={{ display: 'block', height: '100%' }}
                 >
                   <p className="news-meta">
                     <span className="news-cat">{n.category}</span>

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { responsiveImage } from '@/lib/images';
+import LivingPhoto from '@/components/living/LivingPhoto';
+import StillButton from '@/components/living/StillButton';
 import { Phone, ArrowRight } from 'lucide-react';
 
 const copy = {
@@ -15,7 +17,8 @@ const copy = {
  * (the words say everything), and it is the LCP image, so it loads eagerly.
  *
  * Phones get their own crop below the buttons, so the two ways to reach us are
- * on the first screen. Nothing here moves.
+ * on the first screen. A few seconds after loading, the lanterns flicker and the
+ * cloud in the valley drifts (src/components/living/), until "Pause motion".
  */
 export default function Hero({ locale }: { locale: Locale }) {
   const siteConfig = getSiteConfig(locale);
@@ -28,10 +31,13 @@ export default function Hero({ locale }: { locale: Locale }) {
       {/* Moved into <head>, so the picture starts downloading with the page. */}
       <link rel="preload" as="image" media="(max-width: 767px)" imageSrcSet={phone.srcSet} imageSizes="100vw" fetchPriority="high" />
       <link rel="preload" as="image" media="(min-width: 768px)" imageSrcSet={wide.srcSet} imageSizes="100vw" fetchPriority="high" />
-      <picture className="hero-pic">
-        <source media="(max-width: 767px)" srcSet={phone.srcSet} sizes="100vw" />
-        <img src={wide.src} srcSet={wide.srcSet} sizes="100vw" width={wide.width} height={wide.height} alt="" fetchPriority="high" decoding="async" />
-      </picture>
+      <div className="hero-pic">
+        <picture>
+          <source media="(max-width: 767px)" srcSet={phone.srcSet} sizes="100vw" />
+          <img src={wide.src} srcSet={wide.srcSet} sizes="100vw" width={wide.width} height={wide.height} alt="" fetchPriority="high" decoding="async" />
+        </picture>
+        <LivingPhoto scene="ridge" />
+      </div>
       <div className="section-inner hero-words">
         <h1 id="hero-heading">{t.h1}</h1>
         <p>{siteConfig.mission}</p>
@@ -44,6 +50,7 @@ export default function Hero({ locale }: { locale: Locale }) {
           </a>
         </div>
       </div>
+      <StillButton locale={locale} className="hero-still" />
     </section>
   );
 }

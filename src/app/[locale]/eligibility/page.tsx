@@ -154,7 +154,7 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
                 </li>
               ))}
             </ul>
-            <div className="card" style={{ padding: '20px 22px', marginTop: 28 }}>
+            <div className="entry" style={{ marginTop: 28 }}>
               <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>
                 {t.notSure}{' '}
                 <Link href={localizedHref(locale, '/contact/')} className="prose-link">{t.reachOut}</Link> {t.andFigure}
@@ -171,7 +171,7 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
             </p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
               {t.whatToBring.map((b) => (
-                <li key={b.item} className="card" style={{ padding: '16px 18px', display: 'flex', gap: 12 }}>
+                <li key={b.item} className="entry" style={{ display: 'flex', gap: 12 }}>
                   <FileText size={20} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--accent-500)', marginTop: 2 }} />
                   <div>
                     <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 2px', fontFamily: 'var(--font-heading)' }}>{b.item}</p>
@@ -197,7 +197,7 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
         <h2 id="cost-heading" className="sr-only">{t.costHeading}</h2>
         <div className="section-inner" style={{ paddingTop: 'clamp(28px, 5vw, 40px)', display: 'grid', gap: 20, gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))' }}>
           {t.costStats.map((c) => (
-            <div key={c.label} className="card fade-section" style={{ padding: 'clamp(20px, 5vw, 24px) clamp(18px, 5vw, 22px)' }}>
+            <div key={c.label} className="entry">
               <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(24px, 5.5vw, 30px)', fontWeight: 800, color: 'var(--accent-500)', margin: '0 0 6px' }}>
                 {c.stat}
               </p>

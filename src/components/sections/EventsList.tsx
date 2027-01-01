@@ -76,15 +76,14 @@ export default function EventsList({ events, locale }: { events: ResolvedEvent[]
       {shown.length === 0 ? (
         <p style={{ fontSize: 15, color: 'var(--text-muted)' }}>{t.empty}</p>
       ) : (
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column' }}>
           {shown.map((e) => {
             const { month, day } = eventDateParts(e.date, locale);
             return (
               <li key={`${e.id}-${e.date}`}>
-                <article className="card fade-section event-card">
+                <article className="entry event-card">
                   <div aria-hidden="true" className="event-date">
-                    <div className="event-date-month">{month}</div>
-                    <div className="event-date-day">{day}</div>
+                    <span className="event-date-day">{day}</span> <span className="event-date-month">{month}</span>
                   </div>
                   <div className="event-card-body">
                     <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)' }}>{e.category}</span>

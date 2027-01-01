@@ -1,5 +1,6 @@
 import { getSiteConfig, type Locale } from '@/lib/i18n';
 import { responsiveImage } from '@/lib/images';
+import StillButton from '@/components/living/StillButton';
 import TrailLoader from './TrailLoader';
 
 const copy = {
@@ -28,6 +29,7 @@ export default function Trail({ locale }: { locale: Locale }) {
       <div className="trail-walk">
         <div className="trail-stage" data-trail-stage aria-hidden="true">
           <canvas />
+          <canvas data-living />
         </div>
         <ol className="trail-stops" role="list">
           {process.map((p, i) => {
@@ -47,6 +49,9 @@ export default function Trail({ locale }: { locale: Locale }) {
             );
           })}
         </ol>
+        <div className="trail-still">
+          <StillButton locale={locale} />
+        </div>
       </div>
       <TrailLoader />
     </section>

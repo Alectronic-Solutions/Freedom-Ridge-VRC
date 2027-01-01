@@ -129,7 +129,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
       <div
         ref={successRef}
         tabIndex={-1}
-        className="card"
+        className="panel"
         role="status"
         style={{ padding: 'clamp(22px, 5vw, 32px) clamp(20px, 5vw, 28px)', textAlign: 'center' }}
       >

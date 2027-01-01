@@ -94,7 +94,7 @@ export default async function AboutPage({ params }: { params: Promise<Params> })
           </div>
 
           <aside>
-            <div className="card" style={{ padding: 'clamp(20px, 5vw, 26px) clamp(18px, 5vw, 24px)' }}>
+            <div className="panel" style={{ padding: 'clamp(20px, 5vw, 26px) clamp(18px, 5vw, 24px)' }}>
               <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 18 }}>{t.byTheNumbers}</h2>
               <dl style={{ display: 'grid', gap: 18, margin: 0 }}>
                 {siteConfig.stats.map((s) => (
@@ -123,9 +123,9 @@ export default async function AboutPage({ params }: { params: Promise<Params> })
               {t.teamHeading}
             </h2>
           </div>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 22, gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))' }}>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid' }} className="people">
             {siteConfig.team.map((m) => (
-              <li key={m.name} className="card fade-section" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+              <li key={m.name} className="person">
                 <div style={{ position: 'relative', aspectRatio: '1 / 1', overflow: 'hidden', background: 'var(--flag-navy)' }}>
                   {/* Already a small hand-sized webp (8-28 KB) and this is a
                       static export, so next/image would add nothing. */}
@@ -139,15 +139,8 @@ export default async function AboutPage({ params }: { params: Promise<Params> })
                     decoding="async"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      position: 'absolute', bottom: 0, left: 0, right: 0, height: 4,
-                      background: 'linear-gradient(90deg, var(--flag-red) 0 50%, var(--flag-navy) 50% 100%)',
-                    }}
-                  />
                 </div>
-                <div style={{ padding: '18px 20px 22px' }}>
+                <div style={{ paddingTop: 14 }}>
                   <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 2px', fontFamily: 'var(--font-heading)' }}>{m.name}</p>
                   <p style={{ fontSize: 14, color: 'var(--accent-500)', margin: '0 0 10px', fontWeight: 600 }}>{m.role}</p>
                   <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0, lineHeight: 1.6 }}>{m.bio}</p>
