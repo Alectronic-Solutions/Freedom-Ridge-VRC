@@ -1076,6 +1076,8 @@ summary:focus-visible,
 .footer-bottom {
   border-top: 1px solid var(--border-subtle);
   padding-top: 20px;
+  /* Room under the last line, so the floating chat and back to top buttons never sit on it. */
+  padding-bottom: 76px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -1376,6 +1378,8 @@ summary:focus-visible,
   align-items: center;
   gap: 6px;
   min-height: 32px;
+  min-width: 24px;
+  justify-content: center;
   font-size: 14px;
   font-weight: 600;
   color: #F4EFE3;
