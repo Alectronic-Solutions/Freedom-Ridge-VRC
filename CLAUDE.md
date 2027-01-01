@@ -32,17 +32,19 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Heading font: Zilla Slab (slab serif). Body font: Public Sans. Loaded via Google Fonts in layout.tsx.
 - Use `fontFamily: 'var(--font-heading)'` / `'var(--font-body)'` — never hardcode font names inline.
 - No em dashes anywhere in copy. Use "and", commas, or periods instead.
-- The homepage hero is `.field-navy on-navy` with a still picture of the ridge at
-  dusk behind a dark fade on the left. The headline is a plain, static statement. Do not bring back
-  rotating text, a background video or invented numbers.
+- The homepage hero is a silent film of the US flag at full staff, on the right (Alec asked for video
+  back on 2027-01-01; Pexels 7704860) behind a dark fade on the left. The page paints with a still of its
+  first frame, and `HeroVideo.tsx` fetches the film (`public/videos/hero*`) after load, never under reduced
+  motion or data saver. The headline is a plain, static statement. Do not bring back rotating text or
+  invented numbers. Never use a clip where the flag hangs below the top of the pole: that means mourning.
 - Movement (Alec asked for it on 2026-12-31, so this replaces the older "nothing moves" rules):
-  `src/components/living/` redraws two photographs on a canvas laid over them. `ridge` (the hero and the
+  `src/components/living/` redraws two photographs on a canvas laid over them. `ridge` (the
   trail) makes the lanterns flicker and the valley cloud drift; `flag` (the closing call) waves the flag.
   It starts 2.4 seconds after load (4 on phones), runs only on screen, never under reduced motion, and
   "Pause motion" (`StillButton`, beside each one) stops it on every page. Everything else
   follows the scroll in CSS alone (end of globals.css): rules draw in, headings and photographs slide and
-  sharpen into place. Alec asked for these reveals on 2026-12-31. They use position, blur and clipping,
-  never opacity, whatever has keyboard focus is in place, and the "Need help?" block never moves.
+  sharpen into place. Alec asked for these reveals on 2026-12-31. Words use position, blur and clipping,
+  never opacity (service photos and portraits do fade up), whatever has keyboard focus is in place, and the "Need help?" block never moves.
 - `src/components/trail/` is the site's one big scroll moment: a walk up a ridge at dusk, along a
   lantern-lit path past a cabin to the top. It is one very large picture (made with an AI image
   tool, not a photo of a real place). On wide screens a camera moves across it as you scroll and a
@@ -72,7 +74,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
 ## Motifs (defined in globals.css, keep them intentional, never AI-generic)
 - `.flag-rule` — red-over-navy service ribbon; used under the navbar and atop the footer.
 - `.field-navy` + `.on-navy` — navy block with faint diagonal service-stripe texture; cream text and
-  cream-outline secondary buttons. Used for the hero (over the night picture) and the closing call.
+  cream-outline secondary buttons. Used for the hero (over the film) and the closing call.
 - `.section-label` — slab label with a red service-chevron tick. Never above a heading, never uppercase.
 - `.chevron-bullet` / `.stars-row` — rank-chevron list markers and star accents.
 - Emblem: `Logo.tsx` shield + three service stripes + star. Do not swap for a generic mark.

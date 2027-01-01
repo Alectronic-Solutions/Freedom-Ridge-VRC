@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { responsiveImage } from '@/lib/images';
-import LivingPhoto from '@/components/living/LivingPhoto';
+import { asset } from '@/lib/asset';
+import HeroVideo from '@/components/living/HeroVideo';
 import StillButton from '@/components/living/StillButton';
 import { Phone, ArrowRight } from 'lucide-react';
 
@@ -11,20 +12,19 @@ const copy = {
 } as const;
 
 /**
- * The hero is one still picture: a ridge at dusk, with a lantern-lit path to the top
- * and a cabin halfway with its lights on. The Trail section further down walks the
- * same picture step by step. The picture is decorative
- * (the words say everything), and it is the LCP image, so it loads eagerly.
+ * The hero is a film of the flag at full staff (Alec asked on 2027-01-01 for
+ * video back in the openings). The page paints with a still of its first frame, which is
+ * the LCP image, and the film follows once everything has loaded. It is decorative: the
+ * words say everything. The walk up the ridge starts further down, in Trail.
  *
- * Phones get their own crop below the buttons, so the two ways to reach us are
- * on the first screen. A few seconds after loading, the lanterns flicker and the
- * cloud in the valley drifts (src/components/living/), until "Pause motion".
+ * Phones and tablets get the film below the buttons, so the two ways to reach us are on the
+ * first screen. "Pause motion" stops it (src/components/living/HeroVideo.tsx).
  */
 export default function Hero({ locale }: { locale: Locale }) {
   const siteConfig = getSiteConfig(locale);
   const t = copy[locale];
-  const wide = responsiveImage('/images/trail-night.webp');
-  const phone = responsiveImage('/images/trail-night-phone.webp');
+  const wide = responsiveImage('/images/hero-film.webp');
+  const phone = responsiveImage('/images/hero-film-phone.webp');
 
   return (
     <section className="hero on-navy" aria-labelledby="hero-heading">
@@ -36,7 +36,7 @@ export default function Hero({ locale }: { locale: Locale }) {
           <source media="(max-width: 767px)" srcSet={phone.srcSet} sizes="100vw" />
           <img src={wide.src} srcSet={wide.srcSet} sizes="100vw" width={wide.width} height={wide.height} alt="" fetchPriority="high" decoding="async" />
         </picture>
-        <LivingPhoto scene="ridge" />
+        <HeroVideo src={asset('/videos/hero')} />
       </div>
       <div className="section-inner hero-words">
         <h1 id="hero-heading">{t.h1}</h1>

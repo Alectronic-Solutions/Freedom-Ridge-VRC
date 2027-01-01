@@ -42,8 +42,8 @@ export const acrRows: AcrRow[] = [
     id: '1.2.1', level: 'A', status: 'supports',
     name: { en: 'Audio-only and Video-only (Prerecorded)', es: 'Solo audio y solo video (grabado)' },
     remarks: {
-      en: 'The site has no audio and no video.',
-      es: 'El sitio no tiene audio ni video.',
+      en: 'The site has no audio. The only video is a silent, decorative film of a waving flag at the top of the homepage. It carries no information and is hidden from screen readers.',
+      es: 'El sitio no tiene audio. El único video es una película muda y decorativa de una bandera ondeando al inicio de la página principal. No contiene información y está oculta para los lectores de pantalla.',
     },
   },
   {
@@ -117,8 +117,8 @@ export const acrRows: AcrRow[] = [
     id: '2.2.2', level: 'A', status: 'supports',
     name: { en: 'Pause, Stop, Hide', es: 'Poner en pausa, detener, ocultar' },
     remarks: {
-      en: 'Two photographs move on their own: the ridge at night on the homepage, and the flag near the end of most pages. Each has a "Pause motion" button beside it that stops both on every page. Neither moves when the device is set to reduce motion.',
-      es: 'Dos fotografías se mueven por sí solas: la montaña de noche en la página de inicio y la bandera cerca del final de la mayoría de las páginas. Cada una tiene al lado un botón "Pausar movimiento" que detiene ambas en todas las páginas. Ninguna se mueve si el dispositivo está configurado para reducir el movimiento.',
+      en: 'Three pictures move on their own: the flag film at the top of the homepage, the ridge at night further down it, and the flag near the end of most pages. Each has a "Pause motion" button beside it that stops all of them on every page. None moves when the device is set to reduce motion.',
+      es: 'Tres imágenes se mueven por sí solas: la película de la bandera al inicio de la página principal, la montaña de noche más abajo y la bandera cerca del final de la mayoría de las páginas. Cada una tiene al lado un botón "Pausar movimiento" que detiene todas en todas las páginas. Ninguna se mueve si el dispositivo está configurado para reducir el movimiento.',
     },
   },
   {

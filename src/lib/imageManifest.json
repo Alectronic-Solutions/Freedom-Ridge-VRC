@@ -79,6 +79,24 @@
       1920
     ]
   },
+  "/images/hero-film-phone.webp": {
+    "width": 720,
+    "height": 836,
+    "widths": [
+      640,
+      720
+    ]
+  },
+  "/images/hero-film.webp": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      640,
+      1024,
+      1600,
+      1920
+    ]
+  },
   "/images/legal-hero-flag.webp": {
     "width": 1920,
     "height": 1019,

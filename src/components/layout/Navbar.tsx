@@ -199,7 +199,7 @@ export default function Navbar() {
             aria-hidden="true"
             style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, lineHeight: 1.05, color: 'var(--text-primary)', letterSpacing: '0.01em' }}
           >
-            Freedom Ridge
+            Freedom Ridge{' '}
             <span className="navbar-brand-sub" style={{ fontWeight: 700, color: 'var(--accent-500)' }}>
               Veterans Resource Center
             </span>
