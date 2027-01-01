@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { localizedHref, type Locale } from '@/lib/i18n';
 
 const copy = {
@@ -46,7 +45,7 @@ export default function TopTasks({ locale }: { locale: Locale }) {
                   <span className="top-task-title">{title}</span>
                   <span className="top-task-body">{body}</span>
                 </span>
-                <ArrowRight size={26} aria-hidden="true" className="top-task-arrow" />
+                <span aria-hidden="true" className="chevron-bullet top-task-arrow" />
               </Link>
             </li>
           ))}

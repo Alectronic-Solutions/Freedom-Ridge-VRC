@@ -63,7 +63,8 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Inner-page `PageHero` photos drift a little with the scroll in CSS (`.page-header-photo .pp-img`); the
   script version stays off (`factor={0}`). `/services/` shows a photograph beside each program
   (`ServicesList` `photos`), and `/eligibility/` has `BringList`, a checklist people can tick off. It
-  saves nothing. The closing flag call (`CTASection`) is the other
+  saves nothing. The closing flag call (`CTASection`; home, services,
+  eligibility, about, events and resources only) is the other
   deliberately-heavy full navy block on a page. Do not add a THIRD full-bleed navy section on the same page.
 
 ## Theme
@@ -93,6 +94,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
   without a push. Removing that cron silently re-freezes every date on the site.
 - Notice titles carry `{q}`, `{y}`, and `{month}` placeholders filled from the resolved date,
   so a quarterly agenda names its own quarter and Spanish can order the words its own way.
+- `quietDays()` in `content.ts` keeps events off holidays the office is closed.
 - Do NOT add a literal `date: '2026-08-12'` back to siteConfig. That is exactly the bug this
   replaced: the homepage kept advertising a job fair that had already happened.
 
@@ -202,8 +204,15 @@ This folder IS the project root. Do not create subdirectories named after the pr
   panel: `className="panel"`, flat with a square edge that fades toward the bottom. Band heading: `.band-heading` in a `.band-head`.
 - Divider lines start firm for 48px and then fade out (`--rule-soft`, `--line-soft`; Alec asked for softer lines
   on 2027-01-01). Buttons and form fields keep a full border.
+- Inner page layout: `.split` (heading left, content right from 900px), `.row` (name, note, a side line) inside it,
+  `.two-up` for two lists side by side, `.mark-item` for a chevron and a line of text, `.byline` for who and when.
+- Scroll bar (Alec asked on 2027-01-01): navy on parchment at the right, and a red and brass line along the
+  header's flag rule that fills as you read. CSS only, in the "scroll bar" block at the end of globals.css, both themes.
+- The phone menu takes the focus on its panel, never on its search box: that brings up the keyboard over the menu.
+- Copy is plain and short. No slogans ("you served, now let us serve you"), no promises about feelings. Say what
+  happens, who does it and what it costs. Both languages change together.
 - The four services are `.svc-row` rows (`ServicesList.tsx`), name left, details right.
-- Event category filter: `.event-filter` + `.event-chip`. Selected state keys off
+- Event category filter: `.event-filter` + `.event-chip`, plain words with a red underline on the chosen one. Selected state keys off
   `[aria-pressed='true']` so the visual can never drift from what a screen reader is told.
 - News: `.news-lead` / `.news-lead-media` / `.news-lead-body`, `.news-meta`, `.news-cat`.
 - Proportion bars (transparency): `.share-row` and friends. The percentage is printed as text

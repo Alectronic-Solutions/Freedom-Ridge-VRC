@@ -25,7 +25,7 @@ export const siteConfigEs: SiteConfig = {
   mission:
     'Ayudamos a veteranos, militares en servicio y familias militares a obtener sus beneficios del VA, encontrar un lugar estable donde vivir, conseguir trabajo y recibir atención de salud mental. Todo es gratis, y un solo equipo le ayuda con cada parte.',
   description:
-    'Freedom Ridge Veterans Resource Center es una organización sin fines de lucro que atiende a veteranos y familias militares en la región de Sacramento con ayuda gratuita en beneficios y reclamos del VA, vivienda, empleo y salud mental. Sin costo, sin lista de espera para la admisión, sin puerta equivocada.',
+    'Freedom Ridge Veterans Resource Center es una organización sin fines de lucro que atiende a veteranos y familias militares en la región de Sacramento con ayuda gratuita en beneficios y reclamos del VA, vivienda, empleo y salud mental. Sin costo y sin lista de espera para la admisión.',
 
   url: 'https://alectronic-solutions.github.io/Freedom-Ridge-VRC',
 
@@ -96,7 +96,7 @@ export const siteConfigEs: SiteConfig = {
       label: 'Nosotros',
       items: [
         { label: 'Quiénes somos', href: '/about/' },
-        { label: 'Nuestros aliados', href: '/partners/' },
+        { label: 'Nuestros aliados', href: '/partners/#network-heading' },
         { label: 'Finanzas', href: '/transparency/' },
         { label: 'Accesibilidad', href: '/accessibility/' },
       ],
@@ -283,23 +283,23 @@ export const siteConfigEs: SiteConfig = {
   process: [
     {
       step: '01',
-      title: 'Comuníquese',
-      description: 'Llame, visítenos o envíe un mensaje. La admisión es gratuita y no hay lista de espera para comenzar.',
+      title: 'Llame o venga',
+      description: 'También puede enviar un mensaje. La admisión es gratuita y no hay lista de espera para comenzar.',
     },
     {
       step: '02',
       title: 'Conozca a su navegador',
-      description: 'Un navegador dedicado escucha su situación y construye un plan en torno a sus metas.',
+      description: 'Una persona escucha lo que está pasando y escribe un plan con usted.',
     },
     {
       step: '03',
-      title: 'Conéctese',
-      description: 'Le conectamos con beneficios, vivienda, empleo y atención, todo en un mismo lugar.',
+      title: 'Empiece con el programa indicado',
+      description: 'Su navegador le programa las citas de reclamos, vivienda, empleo o consejería.',
     },
     {
       step: '04',
-      title: 'Avance',
-      description: 'Le damos seguimiento y seguimos ayudando hasta que su situación sea estable.',
+      title: 'Seguimos en contacto',
+      description: 'Llamamos para saber cómo va, y seguimos ayudando hasta que su situación sea estable.',
     },
   ],
 
@@ -383,7 +383,7 @@ export const siteConfigEs: SiteConfig = {
       slug: 'a-new-lease-marcus-road-home',
       schedule: { kind: 'relative', daysAgo: 6 },
       category: 'Vivienda',
-      title: 'Tres días para salvar su hogar: cómo lo logró un veterano',
+      title: 'Cómo Marcus conservó su apartamento tras un aviso de tres días',
       excerpt:
         'Un veterano del Cuerpo de Marines entró a nuestra recepción con un aviso de tres días en el bolsillo. Seis semanas después la renta atrasada estaba pagada y el contrato seguía siendo suyo.',
       author: 'Janet Okoye, Directora de Servicios de Vivienda',
@@ -392,8 +392,8 @@ export const siteConfigEs: SiteConfig = {
       body: [
         'Marcus llegó un jueves por la tarde con un aviso de tres días doblado en el bolsillo de su chaqueta. Había estado al corriente con la renta durante cuatro años. Después un cambio de horario en el trabajo le recortó las horas, y dos meses más tarde las cuentas dejaron de cuadrar.',
         'Nuestra navegadora de vivienda hizo dos cosas esa misma tarde. Llamó a la administradora de la propiedad para pedir una pausa mientras se armaba un plan, e incorporó a Marcus a la fila de asistencia de emergencia de la misma semana. Ninguno de los dos pasos le exigió demostrar que merecía ayuda, y ninguno esperó a tener un expediente completo.',
-        'En seis semanas, la renta atrasada quedó cubierta con nuestro fondo de asistencia, sus horas se restablecieron con ayuda de un asesor de carrera que habló con su empleador, y la administradora aceptó continuar la relación en lugar de empezar de nuevo con otro inquilino. Esa última parte importa más de lo que la gente cree: un propietario tratado como aliado suele contestar el teléfono la próxima vez.',
-        'Marcus sigue en el mismo apartamento. Se comunica con su navegadora una vez al mes, que es lo habitual para todos los que pasan por reubicación rápida. Mantener una vivienda no es un solo evento, es un año de pequeñas correcciones de rumbo después de que pasa la crisis.',
+        'En seis semanas, la renta atrasada quedó cubierta con nuestro fondo de asistencia, sus horas se restablecieron con ayuda de un asesor de carrera que habló con su empleador, y la administradora aceptó continuar la relación en lugar de empezar de nuevo con otro inquilino. Un propietario tratado como aliado suele contestar el teléfono la próxima vez.',
+        'Marcus sigue en el mismo apartamento. Se comunica con su navegadora una vez al mes, que es lo habitual para todos los que pasan por reubicación rápida. La mayor parte del trabajo de mantener una vivienda ocurre en el año después de la crisis.',
       ],
     },
     {
@@ -408,8 +408,8 @@ export const siteConfigEs: SiteConfig = {
       image: '/images/trail-summit.webp',
       body: [
         'Doce empleadores se unieron a la red de contratación de Freedom Ridge este trimestre. Los nuevos aliados se concentran en oficios especializados, operaciones de almacén y logística, y sistemas regionales de salud, que en conjunto representan la mayoría de las vacantes que nuestro equipo de carreras ve cubiertas en menos de treinta días.',
-        'Ser aliado es un compromiso, no la colocación de un logotipo. Los aliados aceptan entrevistar a candidatos veteranos calificados en la feria de empleo mensual, dar retroalimentación directa a nuestros asesores cuando un candidato no es seleccionado, y traducir sus propias descripciones de puesto fuera de la jerga interna para que un militar en transición pueda saber si califica.',
-        'Ese ciclo de retroalimentación es la parte que los empleadores subestiman. Cuando un gerente de contratación le dice a un asesor exactamente por qué un candidato se quedó atrás, los siguientes cinco candidatos llegan mejor preparados. En un año, eso ha movido nuestra tasa de colocación a treinta días más que cualquier taller de currículum.',
+        'Los aliados aceptan entrevistar a candidatos veteranos calificados en la feria de empleo mensual, dar retroalimentación directa a nuestros asesores cuando un candidato no es seleccionado, y traducir sus propias descripciones de puesto fuera de la jerga interna para que un militar en transición pueda saber si califica.',
+        'Cuando un gerente de contratación le dice a un asesor exactamente por qué un candidato se quedó atrás, los siguientes cinco candidatos llegan mejor preparados. En un año, eso ha movido nuestra tasa de colocación a treinta días más que cualquier taller de currículum.',
         'Si su empresa contrata en la región de Sacramento, el formulario de interés en alianza toma unos cinco minutos y no tiene costo.',
       ],
     },
@@ -419,12 +419,12 @@ export const siteConfigEs: SiteConfig = {
       category: 'Beneficios',
       title: '¿Su reclamo tarda más de lo esperado? Esto es lo que puede hacer',
       excerpt:
-        'Esperar una decisión es la parte más difícil de un reclamo del VA. Nuestros oficiales acreditados explican qué hace avanzar un expediente y qué lo detiene en silencio.',
+        'Esperar una decisión es la parte más difícil de un reclamo del VA. Nuestros oficiales acreditados explican qué hace avanzar un expediente y qué lo detiene.',
       author: 'Carlos Marrero, Director de Beneficios',
       readMinutes: 5,
       image: '/images/trail-trailhead.webp',
       body: [
-        'La pregunta más común en nuestra clínica de beneficios es alguna versión de "¿por qué está tardando tanto?". La respuesta honesta es que la mayoría de las demoras se deben a la evidencia y no al lugar en la fila, y la evidencia es la parte que usted y su oficial de servicio todavía pueden influir después de presentar el reclamo.',
+        'La pregunta más común en nuestra clínica de beneficios es alguna versión de "¿por qué está tardando tanto?". La mayoría de las demoras se deben a la evidencia y no al lugar en la fila, y la evidencia es la parte que usted y su oficial de servicio todavía pueden influir después de presentar el reclamo.',
         'Tres cosas detienen un expediente de forma constante. Expedientes médicos privados faltantes, porque el VA los solicita pero no los persigue indefinidamente. Una cita de examen a la que no se asiste, que puede cerrar un reclamo por completo. Y un nexo que se da por implícito en lugar de declararse, cuando el expediente muestra una condición pero nada la conecta con el servicio.',
         'Tres cosas ayudan de forma constante. Entregar usted mismo los expedientes privados en lugar de esperar una autorización. Llevar un registro de síntomas con fechas, porque quien revisa puede leer un registro mucho más rápido que un montón de notas de consulta. Y responder la correspondencia del VA dentro del plazo indicado, incluso cuando la respuesta sea "todavía estoy reuniendo eso".',
         'Si su reclamo lleva pendiente más tiempo que el promedio actual para su tipo, lleve la correspondencia a una clínica. Un oficial acreditado puede leer el estado del expediente, decirle cuál de los puntos anteriores aplica, y presentar una Revisión de Nivel Superior si la decisión llegó equivocada. Nada de esto tiene costo, y usted nunca paga un porcentaje de una compensación a nadie en Freedom Ridge.',
@@ -441,7 +441,7 @@ export const siteConfigEs: SiteConfig = {
       readMinutes: 3,
       image: '/images/trail-lanterns.webp',
       body: [
-        'Durante casi todo el año pasado nuestros grupos se reunían dos veces por semana y la sala estaba llena. La gente se sentaba en el radiador. Ese es un buen problema y también uno real, porque un grupo que se siente apretado deja de sentirse seguro, y un grupo que no se siente seguro deja de funcionar.',
+        'Durante casi todo el año pasado nuestros grupos se reunían dos veces por semana y la sala estaba llena. La gente se sentaba en el radiador. Un grupo que se siente apretado deja de sentirse seguro, y la gente deja de venir.',
         'Los grupos ahora se reúnen de lunes a jueves. Los lunes, los miércoles y casi todos los jueves son grupos abiertos, es decir que cualquiera puede llegar sin avisarnos antes. El martes es el grupo de cuidadores, que es nuevo, y que existe porque la persona que lleva a un veterano a sus citas también está cargando algo. El cuarto jueves de cada mes es el círculo de mujeres veteranas.',
         'Cada grupo lo dirige un veterano, no un clínico. Nuestro equipo clínico está al final del pasillo y disponible, y un líder de pares acompañará a alguien hasta esa puerta cuando sea lo correcto, pero la sala misma pertenece a personas que han estado donde usted está sentado.',
         'No hay requisito de admisión ni costo. Solo preséntese a un grupo abierto, o llame antes si prefiere que alguien lo reciba en la puerta la primera vez.',
@@ -453,13 +453,13 @@ export const siteConfigEs: SiteConfig = {
       category: 'Organización',
       title: 'A dónde fue cada dólar el año pasado',
       excerpt:
-        'Nuestro informe anual y el Formulario 990 se publican completos. La versión corta: 84 centavos de cada dólar fueron directamente a programas para veteranos.',
+        '84 centavos de cada dólar fueron directamente a programas para veteranos. Aquí está a dónde fue el resto.',
       author: 'Mei Tanaka, Gerente de Subvenciones y Desarrollo',
       readMinutes: 4,
       image: '/images/about-hero-flag.webp',
       body: [
-        'Cada año publicamos el informe anual completo y el Formulario 990, en lugar de un resumen con las partes incómodas eliminadas. Ambos tienen su lugar en la página de transparencia, y ambos merecen más atención que este artículo.',
-        'La cifra principal: 84 centavos de cada dólar fueron directamente a programas para veteranos. Nueve centavos fueron a recaudación de fondos, que es lo que genera el financiamiento de programas del año siguiente, y siete centavos a administración, que es lo que mantiene las puertas abiertas y la auditoría limpia.',
+        'Cada año publicamos el informe anual completo y el Formulario 990 en la página de transparencia. Esta es la versión corta.',
+        '84 centavos de cada dólar fueron directamente a programas para veteranos. Nueve centavos fueron a recaudación de fondos, que paga los programas del año siguiente, y siete centavos a administración.',
         'El gasto en programas se repartió más o menos como se esperaría según la demanda que vemos. La asistencia de vivienda fue la partida más grande, seguida por el personal de beneficios y reclamos, luego los servicios de salud mental, y después los programas de empleo. La vivienda es cara porque la renta es cara, y porque mantener a alguien en su hogar durante un año cuesta mucho menos que reubicarlo dos veces.',
         'Nos audita anualmente una firma contable independiente, y nuestra junta revisa el presupuesto cada trimestre en sesión pública. Las agendas y las minutas aprobadas se publican en la página de avisos antes y después de cada reunión.',
       ],
@@ -587,10 +587,10 @@ export const siteConfigEs: SiteConfig = {
   },
 
   values: [
-    { icon: 'ShieldCheck', title: 'Sin puerta equivocada', text: 'Como sea que nos contacte, ayudamos. Si no es nuestro programa, lo acompañamos al que sí corresponde.' },
-    { icon: 'Users', title: 'Dirigidos por veteranos', text: 'La mayoría de nuestro equipo vistió el uniforme. Guiamos con experiencia vivida y respeto mutuo.' },
-    { icon: 'Lock', title: 'Confidencial', text: 'Su historia se queda en privado. Cuidamos su confianza con el mismo esmero que su información.' },
-    { icon: 'Handshake', title: 'Atención integral', text: 'Beneficios, vivienda, trabajo y salud están conectados. Atendemos a la persona completa, no a un formulario.' },
+    { icon: 'ShieldCheck', title: 'Si no somos nosotros, hacemos la llamada', text: 'Cuando otra agencia es la indicada, su navegador la llama con usted y se queda en la línea.' },
+    { icon: 'Users', title: 'Lo dirigen veteranos', text: 'Nuestra directora y nuestro especialista principal de apoyo entre pares sirvieron, y un veterano dirige cada grupo de apoyo.' },
+    { icon: 'Lock', title: 'Lo que nos cuenta se queda aquí', text: 'Compartimos su expediente solo si usted firma una autorización, o cuando la ley lo exige.' },
+    { icon: 'Handshake', title: 'Una persona, no cuatro oficinas', text: 'La renta, el trabajo, la salud y los beneficios se afectan entre sí, así que un solo navegador lleva el control de todo.' },
   ],
 
   resources: [
@@ -607,7 +607,7 @@ export const siteConfigEs: SiteConfig = {
       items: [
         { name: 'VA.gov', desc: 'Portal oficial de beneficios del Departamento de Asuntos de Veteranos de EE. UU.', url: 'https://www.va.gov/' },
         { name: 'Compensación por Discapacidad del VA', desc: 'Conozca y solicite beneficios por discapacidad.', url: 'https://www.va.gov/disability/' },
-        { name: 'eBenefits y My HealtheVet', desc: 'Administre sus beneficios y expedientes de salud del VA en línea.', url: 'https://www.myhealth.va.gov/' },
+        { name: 'My HealtheVet en VA.gov', desc: 'Resurta recetas, escriba a su equipo médico y vea sus expedientes de salud del VA.', url: 'https://www.va.gov/my-health/' },
         { name: 'Expedientes Militares y DD-214', desc: 'Solicite expedientes de servicio militar y reemplazos de documentos de baja.', url: 'https://www.archives.gov/veterans/military-service-records' },
       ],
     },
@@ -646,9 +646,9 @@ export const siteConfigEs: SiteConfig = {
   ],
 
   ways: [
-    { icon: 'HeartHandshake', title: 'Donar', text: 'Su donación financia ayuda gratuita con beneficios, vivienda de emergencia y consejería. Cada dólar se queda en la comunidad.', href: '/donate/' },
-    { icon: 'Clock', title: 'Ser voluntario', text: 'Sea mentor de un veterano, apoye en un evento o aporte una habilidad profesional. Tenemos un rol que se ajusta a su tiempo.', href: '/volunteer/' },
-    { icon: 'Building2', title: 'Ser aliado o contratar', text: 'Empleadores, propietarios y negocios: únanse a nuestra red y abran puertas para quienes sirvieron.', href: '/partners/' },
+    { icon: 'HeartHandshake', title: 'Donar', text: 'Pague ayuda con beneficios, vivienda de emergencia y consejería en la zona de Sacramento.', href: '/donate/' },
+    { icon: 'Clock', title: 'Ser voluntario', text: 'Sea mentor de un veterano, apoye en un evento o aporte una habilidad profesional, por una tarde o unas horas al mes.', href: '/volunteer/' },
+    { icon: 'Building2', title: 'Ser aliado o contratar', text: 'Entreviste a veteranos, reserve una unidad para uno o haga una colecta con nosotros.', href: '/partners/' },
   ],
 
   givingWays: [
@@ -804,7 +804,7 @@ export const siteConfigEs: SiteConfig = {
       schedule: { kind: 'annual', month: 5, day: 1 },
       when: 'latest',
       category: 'notice',
-      summary: 'La admisión sin cita está disponible los sábados de 9:00\u00A0a.\u00A0m. a 1:00\u00A0p.\u00A0m. con cita previa.',
+      summary: 'La admisión de los sábados ahora es de 9:00\u00A0a.\u00A0m. a 1:00\u00A0p.\u00A0m., con cita.',
       fileUrl: '/documents/notices/2026-05-extended-hours-notice.pdf',
     },
   ],

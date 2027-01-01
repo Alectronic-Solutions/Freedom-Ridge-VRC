@@ -4,8 +4,8 @@ import StillButton from '@/components/living/StillButton';
 import TrailLoader from './TrailLoader';
 
 const copy = {
-  en: { heading: 'Four steps, with someone beside you', intro: 'You make the first call. We walk the rest with you, one step at a time.' },
-  es: { heading: 'Cuatro pasos, con alguien a su lado', intro: 'Usted hace la primera llamada. El resto lo recorremos con usted, paso a paso.' },
+  en: { heading: 'What happens after you call', intro: 'You make the first call. One navigator stays with you for the rest.' },
+  es: { heading: 'Qué pasa después de que llama', intro: 'Usted hace la primera llamada. Un navegador le acompaña en todo lo demás.' },
 } as const;
 
 /** One picture for each step in siteConfig.process, in order. */

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Mail, CheckCircle2 } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 
@@ -41,6 +41,12 @@ export default function NewsletterSignup({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const doneRef = useRef<HTMLDivElement>(null);
+
+  // The message takes the place of the form, so it takes the focus too.
+  useEffect(() => {
+    if (done) doneRef.current?.focus();
+  }, [done]);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -58,7 +64,7 @@ export default function NewsletterSignup({ locale }: { locale: Locale }) {
   return (
     <div className="panel" style={{ padding: 'clamp(22px, 5vw, 32px) clamp(20px, 5vw, 28px)' }}>
       {done ? (
-        <div role="status" style={{ textAlign: 'center' }}>
+        <div ref={doneRef} tabIndex={-1} role="status">
           <CheckCircle2 size={36} aria-hidden="true" style={{ color: 'var(--accent-500)', marginBottom: 10 }} />
           <h3 style={{ fontSize: 19, fontWeight: 700, marginBottom: 8 }}>{t.doneTitle}</h3>
           <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>{t.doneBody}</p>

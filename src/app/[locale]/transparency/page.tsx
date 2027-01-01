@@ -2,9 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
-import { CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
-import { ArrowRight, ShieldCheck, FileText } from 'lucide-react';
 
 type Params = { locale: string };
 
@@ -13,8 +11,8 @@ const copy = {
     title: 'Financials and Governance',
     description:
       'Freedom Ridge Veterans Resource Center publishes its board roster, annual spending breakdown, audit practice, and public meeting schedule.',
-    heroTitle: 'Look at the books',
-    heroIntro: 'We ask people to fund free services on trust. The least we can do is show exactly where the money goes and who decides.',
+    heroTitle: 'Financials and governance',
+    heroIntro: 'Where the money goes, and who decides.',
     home: 'Home',
     about: 'About',
     transparency: 'Transparency',
@@ -40,8 +38,8 @@ const copy = {
     title: 'Finanzas y Gobernanza',
     description:
       'Freedom Ridge Veterans Resource Center publica la lista de su junta directiva, el desglose anual de gastos, su práctica de auditoría y el calendario de reuniones públicas.',
-    heroTitle: 'Revise las cuentas',
-    heroIntro: 'Pedimos a la gente que financie servicios gratuitos por confianza. Lo mínimo que podemos hacer es mostrar con exactitud a dónde va el dinero y quién decide.',
+    heroTitle: 'Finanzas y gobernanza',
+    heroIntro: 'A dónde va el dinero, y quién decide.',
     home: 'Inicio',
     about: 'Nosotros',
     transparency: 'Transparencia',
@@ -155,10 +153,7 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
             </div>
           </div>
 
-          <p style={{ fontSize: 14, color: 'var(--text-muted)', marginTop: 24, display: 'flex', gap: 9 }}>
-            <ShieldCheck size={17} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0, marginTop: 2 }} />
-            <span>{financials.auditNote}</span>
-          </p>
+          <p style={{ fontSize: 14, color: 'var(--text-muted)', marginTop: 24, maxWidth: '44em' }}>{financials.auditNote}</p>
         </div>
       </section>
 
@@ -193,25 +188,18 @@ export default async function TransparencyPage({ params }: { params: Promise<Par
 
       {/* Documents */}
       <section aria-labelledby="docs-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
-        <div style={{ maxWidth: 720, margin: '0 auto' }}>
-          <div className="entry">
-            <h2 id="docs-heading" style={{ fontSize: 'clamp(1.2rem, 2.4vw, 1.5rem)', fontWeight: 800, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <FileText size={20} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0 }} />
-              {t.docsHeading}
-            </h2>
-            <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 16 }}>{t.docsBody}</p>
+        <div className="section-inner split">
+          <h2 id="docs-heading" className="split-heading">{t.docsHeading}</h2>
+          <div>
+            <p style={{ fontSize: 17, color: 'var(--text-secondary)', margin: '0 0 16px', maxWidth: '38em' }}>{t.docsBody}</p>
             <p style={{ fontSize: 14, color: 'var(--text-faint)', marginBottom: 20 }}>{t.fictionNote}</p>
             <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>
               {t.questions}{' '}
-              <Link href={localizedHref(locale, '/contact/')} className="prose-link" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                {t.contact} <ArrowRight size={14} aria-hidden="true" />
-              </Link>
+              <Link href={localizedHref(locale, '/contact/')} className="prose-link">{t.contact}</Link>
             </p>
           </div>
         </div>
       </section>
-
-      <CTASection locale={locale} />
     </PageShell>
   );
 }

@@ -9,7 +9,6 @@ import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { jsonLd } from '@/lib/jsonLd';
 import OnThisPage from '@/components/ui/OnThisPage';
 import StepList from '@/components/ui/StepList';
-import { Check, ArrowRight } from 'lucide-react';
 
 type Params = { locale: string };
 
@@ -17,12 +16,12 @@ const copy = {
   en: {
     title: 'Who We Serve and Eligibility',
     description:
-      'Find out who qualifies for free help at Freedom Ridge Veterans Resource Center, what to bring to your first visit, and how to get started. No wrong door.',
-    heroTitle: 'If you served, or love someone who did, you belong here',
-    heroIntro: 'We keep the door wide open on purpose. Most services are available regardless of discharge status, and family members are welcome too.',
+      'Find out who qualifies for free help at Freedom Ridge Veterans Resource Center, what to bring to your first visit, and how to get started.',
+    heroTitle: 'Who we help',
+    heroIntro: 'Veterans, service members, Guard and Reserve, and their families. Most of our services do not depend on your discharge status.',
     home: 'Home',
     eligibility: 'Eligibility',
-    whoWeServeHeading: 'You do not have to prove you are worthy of help',
+    whoWeServeHeading: 'Who qualifies',
     whoWeServe: [
       'Veterans of every era and branch of service',
       'Active-duty service members and those transitioning out',
@@ -31,9 +30,9 @@ const copy = {
       'Caregivers of veterans',
       'Veterans regardless of discharge status (we can help you understand or upgrade a discharge)',
     ],
-    notSure: 'Not sure if you qualify for a specific VA benefit? That is exactly what our accredited service officers are for.',
-    reachOut: 'Reach out',
-    andFigure: 'and we will figure it out together.',
+    notSure: 'Not sure whether you qualify for a VA benefit? An accredited service officer can check for you.',
+    reachOut: 'Send us a message',
+    andFigure: 'or ask at the front desk.',
     firstVisitHeading: 'What to bring',
     firstVisitIntro: 'Bring what you have. If you are missing something, come anyway. We can help you gather the rest.',
     whatToBring: [
@@ -42,12 +41,6 @@ const copy = {
       { item: 'VA correspondence', note: 'Any recent letters or decisions from the VA, if your visit is benefits-related.' },
       { item: 'A list of your goals', note: 'Even a rough idea of what you need helps your navigator build a plan.' },
     ],
-    costHeading: 'What this costs you',
-    costStats: [
-      { stat: '$0', label: 'Every service is free of charge' },
-      { stat: 'Same week', label: 'Intake with no waitlist to start' },
-      { stat: 'No wrong door', label: 'We connect you even if it is not our program' },
-    ],
     startIntake: 'Start your intake',
     stepsHeading: 'How to get started',
     faqHeading: 'Common questions',
@@ -55,12 +48,12 @@ const copy = {
   es: {
     title: 'A Quién Atendemos y Elegibilidad',
     description:
-      'Descubra quién califica para ayuda gratuita en Freedom Ridge Veterans Resource Center, qué traer a su primera visita y cómo comenzar. Sin puerta equivocada.',
-    heroTitle: 'Si usted sirvió, o ama a alguien que lo hizo, aquí tiene un lugar',
-    heroIntro: 'Mantenemos la puerta bien abierta a propósito. La mayoría de los servicios están disponibles sin importar el tipo de baja, y los familiares también son bienvenidos.',
+      'Descubra quién califica para ayuda gratuita en Freedom Ridge Veterans Resource Center, qué traer a su primera visita y cómo comenzar.',
+    heroTitle: 'A quién ayudamos',
+    heroIntro: 'Veteranos, militares en servicio, la Guardia y la Reserva, y sus familias. La mayoría de nuestros servicios no depende de su tipo de baja.',
     home: 'Inicio',
     eligibility: 'Elegibilidad',
-    whoWeServeHeading: 'No tiene que demostrar que merece ayuda',
+    whoWeServeHeading: 'Quién califica',
     whoWeServe: [
       'Veteranos de toda época y rama del servicio',
       'Militares en servicio activo y quienes están en transición',
@@ -69,9 +62,9 @@ const copy = {
       'Cuidadores de veteranos',
       'Veteranos sin importar el tipo de baja (podemos ayudarle a entender o mejorar una baja)',
     ],
-    notSure: '¿No está seguro si califica para un beneficio específico del VA? Para eso están nuestros oficiales de servicio acreditados.',
-    reachOut: 'Comuníquese',
-    andFigure: 'y lo resolveremos juntos.',
+    notSure: '¿No sabe si califica para un beneficio del VA? Un oficial de servicio acreditado puede revisarlo por usted.',
+    reachOut: 'Envíenos un mensaje',
+    andFigure: 'o pregunte en la recepción.',
     firstVisitHeading: 'Qué traer',
     firstVisitIntro: 'Traiga lo que tenga. Si le falta algo, venga de todos modos. Podemos ayudarle a reunir el resto.',
     whatToBring: [
@@ -79,12 +72,6 @@ const copy = {
       { item: 'Identificación con foto', note: 'Licencia de conducir, identificación estatal, o identificación militar.' },
       { item: 'Correspondencia del VA', note: 'Cualquier carta o decisión reciente del VA, si su visita está relacionada con beneficios.' },
       { item: 'Una lista de sus metas', note: 'Incluso una idea general de lo que necesita ayuda a su navegador a construir un plan.' },
-    ],
-    costHeading: 'Lo que esto le cuesta',
-    costStats: [
-      { stat: '$0', label: 'Todos los servicios son gratuitos' },
-      { stat: 'Misma semana', label: 'Admisión sin lista de espera para comenzar' },
-      { stat: 'Sin puerta equivocada', label: 'Lo conectamos aunque no sea nuestro programa' },
     ],
     startIntake: 'Comience su admisión',
     stepsHeading: 'Cómo comenzar',
@@ -147,11 +134,9 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
               {t.whoWeServe.map((w) => (
-                <li key={w} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                  <span aria-hidden="true" style={{ flexShrink: 0, width: 24, height: 24, borderRadius: 999, background: 'rgba(178,34,52,0.15)', color: 'var(--accent-500)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 1 }}>
-                    <Check size={15} />
-                  </span>
-                  <span style={{ fontSize: 18, color: 'var(--text-secondary)' }}>{w}</span>
+                <li key={w} className="mark-item">
+                  <span aria-hidden="true" className="chevron-bullet" />
+                  {w}
                 </li>
               ))}
             </ul>
@@ -175,31 +160,15 @@ export default async function EligibilityPage({ params }: { params: Promise<Para
         </div>
       </section>
 
-      <section aria-labelledby="start-heading" className="section-tight" style={{ background: 'var(--bg-primary)', borderTop: '1px solid var(--border-subtle)' }}>
-        <div className="section-inner-narrow">
-          <h2 id="start-heading" style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.7rem)', lineHeight: 1.1, fontWeight: 800, marginBottom: 24 }}>
-            {t.stepsHeading}
-          </h2>
-          <StepList steps={siteConfig.process.map((p) => ({ title: p.title, body: p.description }))} />
-        </div>
-      </section>
-
-      <section aria-labelledby="cost-heading" style={{ padding: 'clamp(16px, 3vw, 24px) var(--gutter) clamp(48px, 7vw, 64px)', background: 'var(--bg-secondary)' }}>
-        <h2 id="cost-heading" className="sr-only">{t.costHeading}</h2>
-        <div className="section-inner" style={{ paddingTop: 'clamp(28px, 5vw, 40px)', display: 'grid', gap: 20, gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))' }}>
-          {t.costStats.map((c) => (
-            <div key={c.label} className="entry">
-              <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2rem, 4.4vw, 3.4rem)', lineHeight: 1.05, fontWeight: 800, color: 'var(--accent-500)', margin: '0 0 6px' }}>
-                {c.stat}
-              </p>
-              <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>{c.label}</p>
-            </div>
-          ))}
-        </div>
-        <div className="section-inner" style={{ marginTop: 32, textAlign: 'center' }}>
-          <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
-            {t.startIntake} <ArrowRight size={18} aria-hidden="true" />
-          </Link>
+      <section aria-labelledby="start-heading" className="section-tight" style={{ background: 'var(--bg-secondary)' }}>
+        <div className="section-inner split">
+          <h2 id="start-heading" className="split-heading">{t.stepsHeading}</h2>
+          <div>
+            <StepList steps={siteConfig.process.map((p) => ({ title: p.title, body: p.description }))} />
+            <Link href={localizedHref(locale, '/contact/')} className="btn-primary btn-block-phone" style={{ marginTop: 28 }}>
+              {t.startIntake}
+            </Link>
+          </div>
         </div>
       </section>
 

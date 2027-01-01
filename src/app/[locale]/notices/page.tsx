@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CalendarDays, FileText } from 'lucide-react';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
-import { CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { asset } from '@/lib/asset';
 import { resolvedNotices, type ResolvedNotice } from '@/lib/content';
@@ -22,7 +20,7 @@ const copy = {
     needForm: 'Need a form instead of a notice?',
     browseForms: 'Browse our forms library',
     categoryLabels: { notice: 'Public notices', agenda: 'Meeting agendas and minutes' },
-    intlLocale: 'en-US',
+    opensNewTab: '(PDF, opens in a new tab)',
   },
   es: {
     title: 'Avisos Públicos y Agendas de Reuniones',
@@ -34,7 +32,7 @@ const copy = {
     needForm: '¿Necesita un formulario en lugar de un aviso?',
     browseForms: 'Explore nuestra biblioteca de formularios',
     categoryLabels: { notice: 'Avisos públicos', agenda: 'Agendas y minutas de reuniones' },
-    intlLocale: 'es-MX',
+    opensNewTab: '(PDF, se abre en una pestaña nueva)',
   },
 } as const;
 
@@ -77,56 +75,26 @@ export default async function NoticesPage({ params }: { params: Promise<Params> 
       />
 
       <section className="section-tight" style={{ background: 'var(--bg-primary)' }}>
-        <div className="section-inner" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(32px, 5vw, 44px)' }}>
+        <div className="section-inner" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(36px, 5vw, 64px)' }}>
           <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>
             {t.needForm} <Link href={localizedHref(locale, '/forms/')} className="prose-link">{t.browseForms}</Link>.
           </p>
 
           {groups.map((group) =>
             group.items.length > 0 ? (
-              <div key={group.category}>
-                <h2
-                  style={{
-                    fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)',
-                    fontWeight: 800,
-                    marginBottom: 18,
-                    paddingBottom: 10,
-                    borderBottom: '1px solid var(--border-subtle)',
-                  }}
-                >
-                  {t.categoryLabels[group.category]}
-                </h2>
-                <ul
-                  style={{
-                    listStyle: 'none',
-                    padding: 0,
-                    margin: 0,
-                    display: 'grid',
-                    gap: 16,
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
-                  }}
-                >
+              <div key={group.category} className="split">
+                <h2 className="split-heading">{t.categoryLabels[group.category]}</h2>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                   {group.items.map((item) => (
                     <li key={item.title}>
-                      <a
-                        href={asset(item.fileUrl)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${item.title} (opens in a new tab)`}
-                        className="entry"
-                        style={{ display: 'block', height: '100%' }}
-                      >
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontSize: 14, color: 'var(--text-faint)' }}>
-                          <CalendarDays size={14} aria-hidden="true" />
-                          {formatLongDate(item.date, locale)}
-                        </span>
-                        <span style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
-                          <FileText size={15} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0 }} />
-                          <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-heading)' }}>
-                            {item.title}
+                      <a href={asset(item.fileUrl)} target="_blank" rel="noopener noreferrer" className="entry row">
+                        <span className="row-side">{formatLongDate(item.date, locale)}</span>
+                        <span>
+                          <span className="row-name">
+                            {item.title} <span className="sr-only">{t.opensNewTab}</span>
                           </span>
+                          <span className="row-note">{item.summary}</span>
                         </span>
-                        <span style={{ fontSize: 14, color: 'var(--text-muted)' }}>{item.summary}</span>
                       </a>
                     </li>
                   ))}
@@ -136,8 +104,6 @@ export default async function NoticesPage({ params }: { params: Promise<Params> 
           )}
         </div>
       </section>
-
-      <CTASection locale={locale} />
     </PageShell>
   );
 }

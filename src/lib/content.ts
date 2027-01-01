@@ -23,6 +23,39 @@ export type ResolvedNotice = Omit<NoticeDef, 'title'> & { date: string; title: s
 /** How many future occurrences of each recurring event to consider. */
 const HORIZON = 4;
 
+/** A holiday on a Saturday is taken on Friday, and one on a Sunday on Monday. */
+function observedOn(iso: string, observed?: boolean): Date {
+  const [y, m, d] = iso.split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+  if (observed && date.getDay() === 6) date.setDate(date.getDate() - 1);
+  if (observed && date.getDay() === 0) date.setDate(date.getDate() + 1);
+  return date;
+}
+
+/**
+ * Days with no events: every office closure, Christmas Eve, New Year's Eve and the
+ * Friday after Thanksgiving. Without this, "last Friday of the month" puts a housing
+ * workshop on Christmas Day.
+ */
+function quietDays(locale: Locale, now: Date): Set<string> {
+  const days = new Set<string>();
+  for (const c of getSiteConfig(locale).closures) {
+    for (const iso of [...previousDates(c.schedule, now, 2), ...nextDates(c.schedule, now, 2)]) {
+      const day = observedOn(iso, c.observed);
+      days.add(iso).add(toISO(day));
+      if (c.id === 'christmas' || c.id === 'new-year') {
+        const [y, m, d] = iso.split('-').map(Number);
+        days.add(toISO(new Date(y, m - 1, d - 1)));
+      }
+      if (c.id === 'thanksgiving') {
+        day.setDate(day.getDate() + 1);
+        days.add(toISO(day));
+      }
+    }
+  }
+  return days;
+}
+
 /**
  * Upcoming events, soonest first.
  *
@@ -32,8 +65,12 @@ const HORIZON = 4;
  */
 export function upcomingEvents(locale: Locale, limit?: number, now: Date = BUILD_DATE): ResolvedEvent[] {
   const { events } = getSiteConfig(locale);
+  const quiet = quietDays(locale, now);
   const all = events.flatMap((e) =>
-    nextDates(e.schedule, now, HORIZON).map((date) => ({ ...e, date })),
+    nextDates(e.schedule, now, HORIZON + 1)
+      .filter((date) => !quiet.has(date))
+      .slice(0, HORIZON)
+      .map((date) => ({ ...e, date })),
   );
   all.sort((a, b) => a.date.localeCompare(b.date));
   return typeof limit === 'number' ? all.slice(0, limit) : all;
@@ -42,8 +79,12 @@ export function upcomingEvents(locale: Locale, limit?: number, now: Date = BUILD
 /** The most recently held occurrences, newest first. */
 export function pastEvents(locale: Locale, limit = 3, now: Date = BUILD_DATE): ResolvedEvent[] {
   const { events } = getSiteConfig(locale);
+  const quiet = quietDays(locale, now);
   const all = events.flatMap((e) =>
-    previousDates(e.schedule, now, 2).map((date) => ({ ...e, date })),
+    previousDates(e.schedule, now, 3)
+      .filter((date) => !quiet.has(date))
+      .slice(0, 2)
+      .map((date) => ({ ...e, date })),
   );
   all.sort((a, b) => b.date.localeCompare(a.date));
   return all.slice(0, limit);
@@ -99,11 +140,7 @@ export function upcomingClosure(locale: Locale, now: Date = BUILD_DATE): Resolve
       const from = new Date(today);
       from.setDate(from.getDate() - 3);
       return nextDates(c.schedule, from, 2).map((iso) => {
-        const [y, m, d] = iso.split('-').map(Number);
-        const date = new Date(y, m - 1, d);
-        if (c.observed && date.getDay() === 6) date.setDate(date.getDate() - 1);
-        if (c.observed && date.getDay() === 0) date.setDate(date.getDate() + 1);
-        return { id: c.id, name: c.name, date };
+        return { id: c.id, name: c.name, date: observedOn(iso, c.observed) };
       });
     })
     .filter((c) => c.date >= today && c.date <= limit)

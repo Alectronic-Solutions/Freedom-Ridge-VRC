@@ -14,8 +14,7 @@ const dict = {
     emailRequired: 'Please enter an email so we can reach you.',
     emailInvalid: 'Please enter a valid email address.',
     messageRequired: 'Please tell us briefly how we can help.',
-    demoTag: 'Demo site',
-    demoTitle: 'Thank you for reaching out',
+    demoTitle: 'The form works. Nothing was sent.',
     demoBody1a: 'This is a demo site, so your message was',
     demoBody1b: 'not',
     demoBody1c: 'sent and nothing was saved. This is a sample organization. The sample phone number is',
@@ -45,8 +44,7 @@ const dict = {
     emailRequired: 'Por favor ingrese un correo electrónico para poder contactarlo.',
     emailInvalid: 'Por favor ingrese una dirección de correo electrónico válida.',
     messageRequired: 'Por favor cuéntenos brevemente cómo podemos ayudarle.',
-    demoTag: 'Sitio de demostración',
-    demoTitle: 'Gracias por comunicarse con nosotros',
+    demoTitle: 'El formulario funciona. No se envió nada.',
     demoBody1a: 'Este es un sitio de demostración, así que su mensaje',
     demoBody1b: 'no',
     demoBody1c: 'se envió y no se guardó nada. Esta es una organización de muestra. El teléfono de muestra es',
@@ -131,10 +129,9 @@ export default function ContactForm({ locale }: { locale: Locale }) {
         tabIndex={-1}
         className="panel"
         role="status"
-        style={{ padding: 'clamp(22px, 5vw, 32px) clamp(20px, 5vw, 28px)', textAlign: 'center' }}
+        style={{ padding: 'clamp(22px, 5vw, 32px) clamp(20px, 5vw, 28px)' }}
       >
         <CheckCircle2 size={40} aria-hidden="true" style={{ color: 'var(--accent-500)', marginBottom: 12 }} />
-        <p className="section-label">{t.demoTag}</p>
         <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{t.demoTitle}</h3>
         <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '0 0 12px' }}>
           {t.demoBody1a} <strong>{t.demoBody1b}</strong> {t.demoBody1c}{' '}

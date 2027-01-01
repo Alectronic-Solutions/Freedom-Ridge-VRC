@@ -252,9 +252,10 @@ summary:focus-visible,
 
 /* Service-ribbon rule: red bar over a thin navy bar. */
 .flag-rule {
-  height: 5px;
+  position: relative;
+  height: 6px;
   width: 100%;
-  background: linear-gradient(to bottom, var(--flag-red) 0 3px, var(--flag-navy) 3px 5px);
+  background: linear-gradient(to bottom, var(--flag-red) 0 3px, var(--flag-navy) 3px 6px);
 }
 
 /* Heritage section label: red chevron tick + slab. */
@@ -325,7 +326,7 @@ summary:focus-visible,
 .hero-pic img { display: block; width: 100%; height: auto; }
 .hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s; }
 .hero-film[data-on] { opacity: 1; }
-.hero-words { position: relative; width: 100%; padding: 44px var(--gutter) 8px; }
+.hero-words { position: relative; width: 100%; max-width: calc(1152px + 2 * var(--gutter)); padding: 44px var(--gutter) 8px; }
 .hero-words h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); font-weight: 700; line-height: 1.05; color: #F4EFE3; margin: 0 0 20px; max-width: 12em; }
 .hero-words > p { font-size: clamp(17px, 2vw, 19px); line-height: 1.6; color: #D3DAE8; margin: 0 0 30px; max-width: 33em; }
 @media (max-width: 1023px) {
@@ -350,7 +351,7 @@ summary:focus-visible,
 /* The trail: how getting help works, as a walk up the ridge at dusk. Always as dark
    as the picture, in both themes, so its inks are fixed too. */
 .trail { background: #0b1322; color: #F4EFE3; }
-.trail-head { padding: clamp(52px, 8vw, 92px) var(--gutter) clamp(28px, 4vw, 44px); }
+.trail-head { max-width: calc(1152px + 2 * var(--gutter)); padding: clamp(52px, 8vw, 92px) var(--gutter) clamp(28px, 4vw, 44px); }
 .trail-head h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; margin: 0 0 12px; color: inherit; max-width: 16em; }
 .trail-head p { font-size: clamp(17px, 2vw, 19px); margin: 0; max-width: 34em; color: #D3DAE8; }
 .trail-stage { display: none; }
@@ -363,6 +364,7 @@ summary:focus-visible,
 .trail-words p { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; margin: 0; color: #D3DAE8; max-width: 30em; }
 @media (min-width: 600px) {
   .trail-stop { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .trail-stop:nth-child(even) .section-inner { padding-left: max(var(--gutter), calc((100vw - 1152px) / 2)); }
   .trail-stop:nth-child(even) img { order: 1; }
 }
 @media (min-width: 900px) {
@@ -488,8 +490,8 @@ a.entry:hover :is(h3, span:first-child) { text-decoration: underline; text-under
 .band-head p { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; color: var(--text-muted); max-width: 36em; margin: 14px 0 0; }
 .band-head-row { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: baseline; }
 .more-link { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-weight: 700; font-size: 16px; color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
-.more-link svg, .top-task-arrow { transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1); }
-.more-link:hover svg, .top-task:hover .top-task-arrow { transform: translateX(6px); }
+.top-task-arrow { transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.top-task:hover .top-task-arrow { transform: translateX(6px); }
 
 /* The four services. */
 .svc-list { list-style: none; margin: 0; padding: 0; }
@@ -559,7 +561,7 @@ a.entry:hover :is(h3, span:first-child) { text-decoration: underline; text-under
 .cta-pic { position: relative; aspect-ratio: 16 / 10; }
 .cta-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 30%; }
 .cta-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 24, 48, 0) 60%, #0e1830 100%); }
-.cta-words { position: relative; padding: 20px var(--gutter) 96px; }
+.cta-words { position: relative; max-width: calc(1152px + 2 * var(--gutter)); padding: 20px var(--gutter) 96px; }
 .cta-words h2 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); font-weight: 700; line-height: 1.05; margin: 0 0 16px; color: inherit; max-width: 11em; }
 .cta-words p { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; margin: 0 0 28px; color: #D3DAE8; max-width: 31em; }
 .cta-words .cta-note { font-size: 16px; margin: 20px 0 0; }
@@ -746,27 +748,42 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 @media (max-width: 380px) { :root { --gutter: 14px; } }
 @media (max-width: 340px) { .navbar-brand { gap: 8px !important; } .navbar-brand-name { font-size: 16px !important; } }
 
-.container-tight { max-width: 1152px; margin: 0 auto; padding: 0 var(--gutter); }
+.container-tight { max-width: calc(1152px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 
-.forms-pyramid { grid-template-columns: repeat(6, 1fr); }
-.forms-pyramid .forms-card-item:nth-child(1) { grid-column: 2 / span 2; }
-.forms-pyramid .forms-card-item:nth-child(2) { grid-column: 4 / span 2; }
-.forms-pyramid .forms-card-item:nth-child(n+3) { grid-column: span 2; }
-
-@media (max-width: 860px) {
-  .forms-pyramid { grid-template-columns: repeat(2, 1fr); }
-  .forms-pyramid .forms-card-item:nth-child(1),
-  .forms-pyramid .forms-card-item:nth-child(2),
-  .forms-pyramid .forms-card-item:nth-child(n+3) { grid-column: span 1; }
+/* A heading on the left and its content on the right, on the same two edges as the
+   page. Long lists and short closing notes both use it, so nothing floats in the middle. */
+.split { display: grid; gap: clamp(18px, 3vw, 28px); }
+.split > * { min-width: 0; }
+.split-heading { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 700; line-height: 1.1; margin: 0; max-width: 13em; text-wrap: balance; }
+@media (min-width: 960px) {
+  .split { grid-template-columns: 4fr 8fr; gap: 64px; }
+  .split > :first-child:not(:only-child) { position: sticky; top: 110px; align-self: start; }
 }
 
-@media (max-width: 520px) {
-  .forms-pyramid { grid-template-columns: 1fr; }
-  .forms-pyramid .forms-card-item:nth-child(1),
-  .forms-pyramid .forms-card-item:nth-child(2),
-  .forms-pyramid .forms-card-item:nth-child(n+3) { grid-column: span 1; }
+/* One row of a directory: what it is on the left, what it says on the right. */
+.row { display: grid; gap: 6px; padding: 18px 0 22px; color: var(--text-primary); }
+.row h3, .row-name { display: block; font-family: var(--font-heading); font-size: clamp(1.2rem, 1.9vw, 1.45rem); font-weight: 700; line-height: 1.22; color: var(--text-primary); margin: 0; }
+.row div > p, .row-note { display: block; font-size: 16px; line-height: 1.55; color: var(--text-muted); margin: 6px 0 0; }
+.row > .row-note { margin: 2px 0 0; }
+.row-side { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+a.row:hover :is(h3, .row-name) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+a.row:hover .row-side span { text-decoration: none; }
+@media (min-width: 640px) {
+  .row { grid-template-columns: 4fr 7fr; column-gap: clamp(20px, 3vw, 40px); align-items: baseline; }
+  .row-side { flex-direction: column; }
+  .row-wide { grid-template-columns: 7fr 5fr; align-items: start; }
 }
+.two-up { display: grid; column-gap: clamp(28px, 5vw, 64px); row-gap: 8px; }
+@media (min-width: 640px) { .two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* A list marked with the service chevron. */
+.mark-item { display: flex; gap: 14px; align-items: flex-start; font-size: 18px; line-height: 1.5; color: var(--text-secondary); }
+.mark-item .chevron-bullet { margin-top: 7px; }
+
+/* Who wrote a story and when. */
+.byline { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+.byline strong { flex-basis: 100%; font-weight: 600; color: var(--text-primary); }
+@media (min-width: 960px) { .byline { flex-direction: column; } }
 
 /* Navbar bar: same measure and same --gutter as every section below it, so the
    emblem lines up with the page content instead of sitting a few px off.
@@ -906,35 +923,14 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 }
 
 /* ============================================================
-   Events filter chips
+   Events filter
    ============================================================ */
-.event-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
-}
-.event-chip {
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: var(--bg-card);
-  border: 1px solid var(--border-mid);
-  border-radius: 999px;
-  /* 10px vertical keeps the chip over the 24px WCAG 2.5.8 target height. */
-  padding: 10px 16px;
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-.event-chip:hover { border-color: var(--border-strong); }
+.event-filter { display: flex; flex-wrap: wrap; gap: 0 26px; margin-bottom: 14px; }
+.event-chip { min-height: 44px; padding: 8px 0; font: 600 16px/1.2 var(--font-body); color: var(--text-muted); background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; cursor: pointer; transition: color 0.18s ease, border-color 0.18s ease; }
+.event-chip:hover { color: var(--text-primary); border-color: var(--border-strong); }
 /* aria-pressed is the state, so the selected style keys off it directly and
    the visual can never drift from what a screen reader is told. */
-.event-chip[aria-pressed='true'] {
-  background: var(--cta);
-  border-color: var(--cta);
-  color: var(--cta-text);
-}
+.event-chip[aria-pressed='true'] { color: var(--text-primary); border-color: var(--flag-red); }
 
 /* Events: a large date, then the words. */
 .event-card { display: flex; gap: clamp(18px, 4vw, 48px); padding: 24px 0 32px; }
@@ -1013,16 +1009,10 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
   padding: 3px 7px;
   white-space: nowrap;
 }
-.partner-roster {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-}
+.partner-roster { list-style: none; padding: 0; margin: 0; display: grid; column-gap: clamp(28px, 5vw, 64px); }
+@media (min-width: 480px) { .partner-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .partner-roster li {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text-secondary);
   border-top: 1px solid var(--border-strong); border-image: var(--line-soft) 1;
@@ -1052,7 +1042,6 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 }
 .share-track {
   height: 10px;
-  border-radius: 999px;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
@@ -1060,7 +1049,6 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 .share-fill {
   height: 100%;
   background: var(--flag-red);
-  border-radius: 999px;
 }
 
 /* ============================================================
@@ -1553,7 +1541,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 .top-task { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 100%; padding: 20px 0 24px; text-decoration: none; }
 .top-task-title { display: block; font-family: var(--font-heading); font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.18; color: var(--text-primary); }
 .top-task-body { display: block; margin-top: 5px; font-size: 16px; line-height: 1.45; color: var(--text-muted); }
-.top-task-arrow { flex-shrink: 0; color: var(--accent-500); }
+.top-task-arrow { flex-shrink: 0; margin: 0; }
 .top-task:hover .top-task-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 @media (min-width: 640px) { .top-tasks-list { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1040px) { .top-tasks-cols { grid-template-columns: 3fr 9fr; gap: 56px; } }
@@ -1561,10 +1549,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 /* ============================================================
    Forms library cards and the web version of each form
    ============================================================ */
-.forms-card { display: flex; flex-direction: column; gap: 10px; height: 100%; }
-.forms-card-title { font-size: 19px; font-weight: 700; line-height: 1.3; margin: 0; }
-.forms-card-desc { font-size: 15px; line-height: 1.55; color: var(--text-muted); margin: 0; flex: 1; }
-.forms-card-links { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.forms-card-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .forms-card-link { display: inline-flex; align-items: flex-start; gap: 8px; padding: 4px 0; font-size: 15px; font-weight: 600; }
 .forms-card-link svg { flex-shrink: 0; margin-top: 3px; }
 .forms-card-meta { font-weight: 400; }
@@ -1771,3 +1756,30 @@ textarea.field { resize: vertical; }
   [tabindex]:focus-visible { outline-color: Highlight; }
   .pp-scrim { display: none; }
 }
+
+/* scroll bar: start (made by scroll-bar/bar.py) */
+:root { --sb-track: #ddd3bb; --sb-thumb: #17233f; --sb-over: #b22234; --sb-inner: #5b6784; }
+.dark { --sb-track: #0e1830; --sb-thumb: #c9a24a; --sb-over: #e3c476; --sb-inner: #8a99b6; }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(html, body)::-webkit-scrollbar { width: 14px; height: 14px; }
+  :is(html, body)::-webkit-scrollbar-track { background: var(--sb-track); }
+  :is(html, body)::-webkit-scrollbar-thumb { min-height: 64px; border: 3px solid transparent; border-radius: 2px; background: var(--sb-thumb) padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:hover { border-width: 2px; background: var(--sb-over) padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:active { border-width: 1px; background: var(--sb-over) padding-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 2px; background: var(--sb-inner) padding-box; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  /* Firefox has its own two settings. Chrome would let them win over the rules above, so they stay out of its way. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--sb-thumb) var(--sb-track); }
+    body * { scrollbar-color: var(--sb-inner) transparent; scrollbar-width: thin; }
+  }
+}
+@keyframes read-line { from { transform: scaleX(0); } }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: scroll(root)) {
+    .site-header > .flag-rule::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #c9a24a; transform-origin: 0 50%; pointer-events: none; animation: read-line linear both; animation-timeline: scroll(root); }
+  }
+}
+/* scroll bar: end */

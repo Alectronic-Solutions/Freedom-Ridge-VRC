@@ -1,21 +1,28 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 
 const copy = {
   en: {
     headingCompact: 'The four ways we help',
-    heading: 'Four ways forward, one team',
-    intro: 'Whatever you are facing, start anywhere. We connect the pieces so you never have to navigate the system alone.',
-    learnMore: 'Learn more',
-    learnMoreSr: (title: string) => ` about ${title}`,
+    heading: 'What we help with',
+    intro: 'Start with whatever is most urgent. Your navigator can add the rest later.',
+    links: {
+      'benefits-claims': 'How claims help works',
+      housing: 'How housing help works',
+      employment: 'How job help works',
+      'mental-health': 'How counseling works',
+    } as Record<string, string>,
   },
   es: {
     headingCompact: 'Las cuatro formas en que ayudamos',
-    heading: 'Cuatro caminos hacia adelante, un solo equipo',
-    intro: 'Sea cual sea su situación, comience por donde quiera. Conectamos cada pieza para que nunca tenga que navegar el sistema solo.',
-    learnMore: 'Más información',
-    learnMoreSr: (title: string) => ` sobre ${title}`,
+    heading: 'En qué ayudamos',
+    intro: 'Comience por lo más urgente. Su navegador puede sumar lo demás después.',
+    links: {
+      'benefits-claims': 'Cómo ayudamos con reclamos',
+      housing: 'Cómo ayudamos con vivienda',
+      employment: 'Cómo ayudamos con empleo',
+      'mental-health': 'Cómo funciona la consejería',
+    } as Record<string, string>,
   },
 } as const;
 
@@ -62,8 +69,7 @@ export default function ServicesList({ locale, compact = false, photos }: {
                   ))}
                 </ul>
                 <Link href={localizedHref(locale, `/services/${s.slug}/`)} className="more-link">
-                  {t.learnMore}<span className="sr-only">{t.learnMoreSr(s.title)}</span>
-                  <ArrowRight size={18} aria-hidden="true" />
+                  {t.links[s.slug]}
                 </Link>
               </div>
               {photos?.[s.slug] && (

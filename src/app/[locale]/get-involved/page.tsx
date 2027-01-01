@@ -3,7 +3,6 @@ import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
-import { ArrowRight } from 'lucide-react';
 
 type Params = { locale: string };
 
@@ -12,21 +11,21 @@ const copy = {
     title: 'Get Involved: Donate, Volunteer, Partner',
     description:
       'Support Sacramento-area veterans. Donate to fund free services, volunteer your time or skills, or partner as an employer or landlord with Freedom Ridge VRC.',
-    heroTitle: 'Stand with those who stood for us',
-    heroIntro: 'Every service we offer is free because of people like you. Give, volunteer, or open a door. It all comes back to a veteran finding their footing.',
+    heroTitle: 'Ways to help',
+    heroIntro: 'Everything we do is free to veterans. Donors, volunteers, and local employers and landlords make that possible.',
     home: 'Home',
     getInvolved: 'Get Involved',
     waysHeading: 'Ways to get involved',
-    learnMore: 'Learn more',
+    links: { '/donate/': 'See what a gift pays for', '/volunteer/': 'See the volunteer roles', '/partners/': 'See what partners do' } as Record<string, string>,
     impactHeading: 'Where your gift goes',
     donationTiers: [
       { amount: '$50', impact: 'Covers document and records fees for a veteran filing a claim.' },
       { amount: '$150', impact: 'Funds a move-in kit for a veteran leaving homelessness.' },
       { amount: '$500', impact: 'Sponsors a month of peer-led counseling support groups.' },
     ],
-    ready: 'Ready to make a difference?',
-    readyBody: 'Contact our team to donate, sign up as a volunteer, or explore an employer or landlord partnership. We will match you to the opportunity that fits.',
-    getInTouch: 'Get in touch',
+    ready: 'Talk to us',
+    readyBody: 'Tell us what you have in mind and how much time you have. Someone will answer within one business day.',
+    getInTouch: 'Send a message',
     emailUs: 'Email us',
     nonprofitNote: (name: string, ein: string) =>
       `${name} is a 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law. EIN\u00A0${ein}.`,
@@ -35,21 +34,21 @@ const copy = {
     title: 'Participa: Dona, Sé Voluntario, Sé Aliado',
     description:
       'Apoye a los veteranos del área de Sacramento. Done para financiar servicios gratuitos, sea voluntario con su tiempo o habilidades, o sea aliado como empleador o propietario con Freedom Ridge VRC.',
-    heroTitle: 'Acompañe a quienes nos acompañaron',
-    heroIntro: 'Cada servicio que ofrecemos es gratuito gracias a personas como usted. Done, sea voluntario, o abra una puerta. Todo regresa a un veterano encontrando su camino.',
+    heroTitle: 'Formas de ayudar',
+    heroIntro: 'Todo lo que hacemos es gratuito para los veteranos. Donantes, voluntarios, empleadores y propietarios de la zona lo hacen posible.',
     home: 'Inicio',
     getInvolved: 'Participa',
     waysHeading: 'Formas de participar',
-    learnMore: 'Conozca más',
+    links: { '/donate/': 'Ver qué paga una donación', '/volunteer/': 'Ver los puestos de voluntariado', '/partners/': 'Ver qué hacen los aliados' } as Record<string, string>,
     impactHeading: 'A dónde va su donación',
     donationTiers: [
       { amount: '$50', impact: 'Cubre los costos de documentos y expedientes para un veterano que presenta un reclamo.' },
       { amount: '$150', impact: 'Financia un kit de mudanza para un veterano que sale de la falta de vivienda.' },
       { amount: '$500', impact: 'Patrocina un mes de grupos de apoyo de consejería dirigidos por pares.' },
     ],
-    ready: '¿Listo para hacer la diferencia?',
-    readyBody: 'Comuníquese con nuestro equipo para donar, inscribirse como voluntario, o explorar una alianza como empleador o propietario. Le conectaremos con la oportunidad que le convenga.',
-    getInTouch: 'Comuníquese',
+    ready: 'Hable con nosotros',
+    readyBody: 'Cuéntenos qué tiene en mente y cuánto tiempo tiene. Alguien le responderá en un día hábil.',
+    getInTouch: 'Enviar un mensaje',
     emailUs: 'Escríbanos',
     nonprofitNote: (name: string, ein: string) =>
       `${name} es una organización sin fines de lucro 501(c)(3). Las donaciones son deducibles de impuestos en la medida permitida por la ley. EIN\u00A0${ein}.`,
@@ -96,11 +95,9 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
                 className="entry"
                 style={{ display: 'block' }}
               >
-                <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 10, color: 'var(--text-primary)' }}>{w.title}</h3>
-                <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '0 0 14px' }}>{w.text}</p>
-                <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-500)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  {t.learnMore} <ArrowRight size={15} aria-hidden="true" />
-                </span>
+                <h3 style={{ fontSize: 'clamp(1.5rem, 2.4vw, 1.9rem)', fontWeight: 700, marginBottom: 10, color: 'var(--text-primary)' }}>{w.title}</h3>
+                <p style={{ fontSize: 17, color: 'var(--text-muted)', margin: '0 0 14px' }}>{w.text}</p>
+                <span className="more-link">{t.links[w.href]}</span>
               </Link>
             ))}
           </div>
@@ -119,7 +116,7 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
             {t.donationTiers.map((tier) => (
               <div key={tier.amount} className="entry">
                 <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.4rem, 5vw, 4rem)', lineHeight: 1, fontWeight: 800, color: 'var(--accent-500)', margin: '0 0 10px' }}>{tier.amount}</p>
-                <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0, textWrap: 'balance' }}>{tier.impact}</p>
+                <p style={{ fontSize: 17, color: 'var(--text-muted)', margin: 0, textWrap: 'balance' }}>{tier.impact}</p>
               </div>
             ))}
           </div>
@@ -129,7 +126,7 @@ export default async function GetInvolvedPage({ params }: { params: Promise<Para
             <p>{t.readyBody}</p>
             <div className="btn-row">
               <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
-                {t.getInTouch} <ArrowRight size={18} aria-hidden="true" />
+                {t.getInTouch}
               </Link>
               <a href={`mailto:${siteConfig.email}`} className="btn-secondary">
                 {t.emailUs}

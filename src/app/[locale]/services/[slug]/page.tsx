@@ -9,7 +9,7 @@ import { siteConfig as siteConfigEn } from '@/lib/siteConfig';
 import { jsonLd } from '@/lib/jsonLd';
 import OnThisPage from '@/components/ui/OnThisPage';
 import StepList from '@/components/ui/StepList';
-import { Check, ArrowRight, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 
 type Params = { locale: string; slug: string };
 type StaticParams = { locale: Locale; slug: string };
@@ -20,14 +20,14 @@ const copy = {
     home: 'Home',
     services: 'Services',
     whatWeCanDo: 'What we can do for you',
-    programsUnder: 'Programs under this service',
+    programsUnder: 'Programs',
     howToStart: 'How to get started',
-    readyToStart: 'Ready to start?',
+    readyToStart: 'Start here',
     readyBody: 'This service is free and confidential. Reach out and a navigator will follow up within one business day.',
     requestHelp: 'Request help',
     notSure: 'Not sure if this is the right fit?',
     checkEligibility: 'Check eligibility',
-    otherServices: 'Explore our other services',
+    otherServices: 'Other services',
     freeOfCharge: 'Free of charge to veterans',
     audience: 'Veterans and military families',
   },
@@ -36,14 +36,14 @@ const copy = {
     home: 'Inicio',
     services: 'Servicios',
     whatWeCanDo: 'Lo que podemos hacer por usted',
-    programsUnder: 'Programas bajo este servicio',
+    programsUnder: 'Programas',
     howToStart: 'Cómo comenzar',
-    readyToStart: '¿Listo para comenzar?',
+    readyToStart: 'Comience aquí',
     readyBody: 'Este servicio es gratuito y confidencial. Comuníquese y un navegador le dará seguimiento dentro de un día hábil.',
     requestHelp: 'Solicitar ayuda',
     notSure: '¿No está seguro si esto le conviene?',
     checkEligibility: 'Verifique su elegibilidad',
-    otherServices: 'Explore nuestros otros servicios',
+    otherServices: 'Otros servicios',
     freeOfCharge: 'Gratuito para veteranos',
     audience: 'Veteranos y familias militares',
   },
@@ -131,14 +131,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             <h2 id="offer-heading" style={{ fontSize: 'clamp(1.7rem, 3.2vw, 2.4rem)', lineHeight: 1.1, fontWeight: 700, margin: '48px 0 24px' }}>{t.whatWeCanDo}</h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}>
               {service.offerings.map((o) => (
-                <li key={o} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                  <span
-                    aria-hidden="true"
-                    style={{ flexShrink: 0, width: 24, height: 24, borderRadius: 999, background: 'rgba(178,34,52,0.15)', color: 'var(--accent-500)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 1 }}
-                  >
-                    <Check size={15} />
-                  </span>
-                  <span style={{ fontSize: 18, color: 'var(--text-secondary)' }}>{o}</span>
+                <li key={o} className="mark-item">
+                  <span aria-hidden="true" className="chevron-bullet" />
+                  {o}
                 </li>
               ))}
             </ul>
@@ -171,7 +166,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <Link href={localizedHref(locale, '/contact/')} className="btn-primary" style={{ width: '100%' }}>
-                  {t.requestHelp} <ArrowRight size={16} aria-hidden="true" />
+                  {t.requestHelp}
                 </Link>
                 <a href={`tel:${siteConfig.phoneHref}`} className="btn-secondary" style={{ width: '100%' }}>
                   <Phone size={16} aria-hidden="true" /> {siteConfig.phone}

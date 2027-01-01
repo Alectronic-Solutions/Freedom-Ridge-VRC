@@ -169,7 +169,7 @@ test.describe('keyboard and focus behavior', () => {
     await page.getByRole('button', { name: /send message/i }).click();
     const card = page.getByRole('status');
     await expect(card).toBeFocused();
-    await expect(card).toContainText('Thank you for reaching out');
+    await expect(card).toContainText('Nothing was sent');
     await expect(card).toContainText('demo site');
   });
 

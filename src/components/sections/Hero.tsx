@@ -4,7 +4,7 @@ import { responsiveImage } from '@/lib/images';
 import { asset } from '@/lib/asset';
 import HeroVideo from '@/components/living/HeroVideo';
 import StillButton from '@/components/living/StillButton';
-import { Phone, ArrowRight } from 'lucide-react';
+import { Phone } from 'lucide-react';
 
 const copy = {
   en: { h1: 'Free help for veterans and military families', cta: 'Get help today', call: 'Call' },
@@ -43,7 +43,7 @@ export default function Hero({ locale }: { locale: Locale }) {
         <p>{siteConfig.mission}</p>
         <div className="btn-row">
           <Link href={localizedHref(locale, '/contact/')} className="btn-primary">
-            {t.cta} <ArrowRight size={18} aria-hidden="true" />
+            {t.cta}
           </Link>
           <a href={`tel:${siteConfig.phoneHref}`} className="btn-secondary">
             <Phone size={18} aria-hidden="true" /> {t.call} {siteConfig.phone}

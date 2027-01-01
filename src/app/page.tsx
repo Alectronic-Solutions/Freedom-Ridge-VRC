@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Logo from '@/components/ui/Logo';
 import { siteConfig } from '@/lib/siteConfig';
 import { BASE_PATH } from '@/lib/asset';
-import { Phone, MessageSquare, ArrowRight } from 'lucide-react';
+import { Phone, MessageSquare } from 'lucide-react';
 
 /**
  * Locale chooser at the site root.
@@ -78,10 +78,10 @@ export default function RootLocalePage() {
 
           <div className="btn-row btn-row-center">
             <Link href="/en/" hrefLang="en" className="btn-primary" style={{ minWidth: 190, justifyContent: 'center' }}>
-              English <ArrowRight size={17} aria-hidden="true" />
+              English
             </Link>
             <Link href="/es/" hrefLang="es" className="btn-secondary" style={{ minWidth: 190, justifyContent: 'center' }}>
-              Español <ArrowRight size={17} aria-hidden="true" />
+              Español
             </Link>
           </div>
 
@@ -90,7 +90,7 @@ export default function RootLocalePage() {
               marginTop: 40,
               background: 'var(--danger-bg)',
               border: '1px solid var(--border-subtle)',
-              borderRadius: 10,
+              borderRadius: 0,
               padding: '16px 18px',
               textAlign: 'left',
             }}

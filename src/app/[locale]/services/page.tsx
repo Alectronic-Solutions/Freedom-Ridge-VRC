@@ -21,8 +21,8 @@ const copy = {
     title: 'Services for Veterans',
     description:
       'Free help for veterans and military families: VA benefits and claims, housing and homelessness, employment and training, and mental health and wellness.',
-    heroTitle: 'Support for every part of the journey home',
-    heroIntro: 'From filing a VA claim to finding a home, landing a job, or finding someone to talk to, our services work together so you never face the system alone.',
+    heroTitle: 'Claims, housing, work, and counseling',
+    heroIntro: 'Four programs, all free. One navigator can set you up with more than one at the same time.',
     home: 'Home',
     services: 'Services',
   },
@@ -30,8 +30,8 @@ const copy = {
     title: 'Servicios para Veteranos',
     description:
       'Ayuda gratuita para veteranos y familias militares: beneficios y reclamos del VA, vivienda y personas sin hogar, empleo y capacitación, y salud mental y bienestar.',
-    heroTitle: 'Apoyo para cada parte del camino a casa',
-    heroIntro: 'Desde presentar un reclamo del VA hasta encontrar una vivienda, conseguir un empleo, o encontrar con quién hablar, nuestros servicios trabajan juntos para que nunca enfrente el sistema solo.',
+    heroTitle: 'Reclamos, vivienda, empleo y consejería',
+    heroIntro: 'Cuatro programas, todos gratuitos. Un mismo navegador puede inscribirle en más de uno a la vez.',
     home: 'Inicio',
     services: 'Servicios',
   },

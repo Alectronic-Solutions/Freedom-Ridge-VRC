@@ -28,7 +28,7 @@ const copy = {
     visitOrCall: 'Visit or call',
     call: 'Call',
     orText: 'or text',
-    nonprofit: 'A\u00A0501(c)(3) nonprofit. All rights reserved.',
+    nonprofit: 'A\u00A0501(c)(3) nonprofit.',
     designedBy: 'Designed by',
     newTab: '(opens in a new tab)',
     servicesNav: 'Services',
@@ -70,7 +70,7 @@ const copy = {
     visitOrCall: 'Visítenos o llame',
     call: 'Llame al',
     orText: 'o envíe un mensaje de texto al',
-    nonprofit: 'Una organización sin fines de lucro 501(c)(3). Todos los derechos reservados.',
+    nonprofit: 'Una organización sin fines de lucro 501(c)(3).',
     designedBy: 'Diseñado por',
     newTab: '(se abre en una pestaña nueva)',
     servicesNav: 'Servicios',
@@ -117,7 +117,7 @@ export default function Footer() {
   return (
     <footer style={{ background: 'var(--bg-secondary)' }}>
       <div className="flag-rule" aria-hidden="true" />
-      <div className="section-inner footer-inner" style={{ padding: 'clamp(40px, 7vw, 56px) var(--gutter) 28px' }}>
+      <div className="section-inner footer-inner" style={{ maxWidth: 'calc(1152px + 2 * var(--gutter))', padding: 'clamp(40px, 7vw, 56px) var(--gutter) 28px' }}>
         <div className="footer-grid">
           {/* Brand + crisis */}
           <div>
@@ -255,8 +255,8 @@ export default function Footer() {
                 legal sentence. */}
             <span className="footer-credit">
               {t.designedBy}{' '}
-              <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="prose-link" aria-label={`AlectronicSolutions ${t.newTab}`}>
-                AlectronicSolutions
+              <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="prose-link" aria-label={`Alectronic Solutions ${t.newTab}`}>
+                Alectronic Solutions
               </a>
               .
             </span>

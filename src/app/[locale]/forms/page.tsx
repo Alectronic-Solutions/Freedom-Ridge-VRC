@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { FileDown, FileText } from 'lucide-react';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
-import { CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { asset } from '@/lib/asset';
 import { documentInfo } from '@/lib/documentInfo';
@@ -77,24 +76,17 @@ export default async function FormsPage({ params }: { params: Promise<Params> })
           <p style={{ fontSize: 16, color: 'var(--text-muted)', margin: '0 0 28px' }}>
             {t.needNotice} <Link href={localizedHref(locale, '/notices/')} className="prose-link">{t.browseNotices}</Link>.
           </p>
-          <ul
-            className="forms-pyramid"
-            style={{
-              listStyle: 'none',
-              padding: 0,
-              margin: 0,
-              display: 'grid',
-              gap: 20,
-            }}
-          >
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {siteConfig.forms.map((form) => {
               const info = documentInfo(form.fileUrl);
               const meta = `${form.fileType}, ${info.size}, ${t.pages(info.pages)}`;
               return (
-                <li key={form.slug} className="forms-card-item">
-                  <div className="entry forms-card">
-                    <h2 className="forms-card-title">{form.name}</h2>
-                    <p className="forms-card-desc">{form.description}</p>
+                <li key={form.slug}>
+                  <div className="entry row row-wide">
+                    <div>
+                      <h2 className="row-name">{form.name}</h2>
+                      <p className="row-note">{form.description}</p>
+                    </div>
                     <ul className="forms-card-links">
                       <li>
                         <Link href={localizedHref(locale, `/forms/${form.slug}/`)} className="prose-link forms-card-link">
@@ -121,8 +113,6 @@ export default async function FormsPage({ params }: { params: Promise<Params> })
           </ul>
         </div>
       </section>
-
-      <CTASection locale={locale} />
     </PageShell>
   );
 }
