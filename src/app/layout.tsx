@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {process.env.NODE_ENV === 'production' && (
           <meta
             httpEquiv="Content-Security-Policy"
-            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://demo-chat-preview.alecit-b101.workers.dev https://demo-chat.alecit-b101.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://demo-chat-preview.alecit-b101.workers.dev https://demo-chat.alecit-b101.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
           />
         )}
         {/* Set theme before paint to avoid a flash. Parchment (light) is the
