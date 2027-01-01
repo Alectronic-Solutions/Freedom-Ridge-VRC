@@ -196,8 +196,10 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Primary button: `className="btn-primary"` (solid Old Glory red, white text, ~5.9:1 AA)
 - Secondary button: `className="btn-secondary"` (navy outline; add `.on-navy` wrapper on navy fields)
 - Section label: `className="section-label"` (red chevron tick, sentence case, never above a heading)
-- No card boxes. List item: `className="entry"`, a dark rule on top that draws in, nothing else. Form or fact
-  panel: `className="panel"`, flat with a square edge. Band heading: `.band-heading` in a `.band-head`.
+- No card boxes. List item: `className="entry"`, a rule on top that draws in, nothing else. Form or fact
+  panel: `className="panel"`, flat with a square edge that fades toward the bottom. Band heading: `.band-heading` in a `.band-head`.
+- Divider lines start firm for 48px and then fade out (`--rule-soft`, `--line-soft`; Alec asked for softer lines
+  on 2027-01-01). Buttons and form fields keep a full border.
 - The four services are `.svc-row` rows (`ServicesList.tsx`), name left, details right.
 - Event category filter: `.event-filter` + `.event-chip`. Selected state keys off
   `[aria-pressed='true']` so the visual can never drift from what a screen reader is told.

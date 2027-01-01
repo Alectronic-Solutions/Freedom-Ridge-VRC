@@ -11,6 +11,8 @@
    ============================================================ */
 :root {
   --rule-strong: #2b3650;
+  --line-soft: linear-gradient(90deg, var(--border-mid), var(--border-subtle) 50%, transparent);
+  --rule-soft: linear-gradient(90deg, var(--rule-strong) 48px, var(--border-mid) 48px, transparent);
   /* Horizontal page gutter. Every section reads this instead of a hardcoded
      24px, so one variable narrows the whole site on small phones. */
   --gutter: 24px;
@@ -84,6 +86,8 @@
 
 .dark {
   --rule-strong: #8fa0bf;
+  --line-soft: linear-gradient(90deg, var(--border-mid), var(--border-subtle) 50%, transparent);
+  --rule-soft: linear-gradient(90deg, var(--rule-strong) 48px, var(--border-mid) 48px, transparent);
   --bg-primary:     #14203A; /* navy field */
   --bg-secondary:   #1B2A48;
   --bg-tertiary:    #223357;
@@ -467,13 +471,12 @@ summary:focus-visible,
 /* Entry: one item in a list. A rule on top and nothing else: no box, no fill, no
    shadow. The rule draws in from the left as the item scrolls into view. */
 .entry { position: relative; padding: 20px 0 28px; }
-.entry::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--rule-strong); transform-origin: left; }
+.entry::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--rule-soft); transform-origin: left; }
 a.entry { text-decoration: none; }
-a.entry::before { transition: background 0.2s ease; }
-a.entry:hover::before { background: var(--flag-red); }
+a.entry:hover::before { background: linear-gradient(90deg, var(--flag-red), transparent); }
 a.entry:hover :is(h3, span:first-child) { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
 /* Panel: a form, or the facts beside a story. Flat, with a square edge. */
-.panel { background: var(--bg-card); border: 1px solid var(--border-mid); }
+.panel { background: var(--bg-card); border: 1px solid var(--border-mid); border-image: linear-gradient(var(--border-mid), transparent) 1; }
 
 /* Headings for a whole band, and the line beside or under them. */
 .band-heading { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; line-height: 1.08; margin: 0; max-width: 15em; }
@@ -691,7 +694,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 .page-header {
   padding: clamp(36px, 7vw, 88px) var(--gutter) clamp(40px, 5vw, 52px);
   background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
 }
 
 /* The scrim only darkens the side the words sit on, so the photograph shows at
@@ -807,7 +810,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
    exact space left under the bar into --nav-panel-max; this is the fallback for
    the first frame. overscroll-behavior keeps the swipe inside the panel. */
 .nav-mobile-panel {
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
   background: var(--bg-secondary);
   padding: 8px var(--gutter) 24px;
   max-height: var(--nav-panel-max, calc(100dvh - 130px));
@@ -831,7 +834,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 .footer-crisis-card { max-width: 280px; }
 
 .footer-bottom {
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
   padding-top: 20px;
   /* Room under the last line, so the floating chat and back to top buttons never sit on it. */
   padding-bottom: 76px;
@@ -1015,7 +1018,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
   font-size: 15px;
   font-weight: 600;
   color: var(--text-secondary);
-  border-top: 1px solid var(--border-strong);
+  border-top: 1px solid var(--border-strong); border-image: var(--line-soft) 1;
   padding: 12px 0;
 }
 
@@ -1214,7 +1217,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -1318,7 +1321,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
   gap: 8px;
   padding: 14px 8px;
   border: 0;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
   background: transparent;
   font-family: var(--font-body);
   font-size: 17px;
@@ -1328,7 +1331,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
   cursor: pointer;
 }
 .nav-mobile-group-btn[data-current='true'] { box-shadow: inset 3px 0 0 var(--flag-red); }
-.nav-mobile-links { list-style: none; margin: 0; padding: 4px 0 8px 12px; border-bottom: 1px solid var(--border-subtle); }
+.nav-mobile-links { list-style: none; margin: 0; padding: 4px 0 8px 12px; border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; }
 .nav-mobile-links[hidden] { display: none; }
 .nav-mobile-link {
   display: block;
@@ -1354,7 +1357,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 .nav-mobile-group-label {
   display: block;
   padding: 12px 8px 8px;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
   font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 700;
@@ -1413,7 +1416,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 .alert-success { --alert-bg: var(--success-bg); --alert-border: var(--success-border); --alert-icon: var(--success-icon); }
 .alert-emergency { --alert-bg: var(--emergency-bg); --alert-border: #5C0E17; --alert-icon: #FFFFFF; color: #FFFFFF; }
 .alert-emergency .alert-heading, .alert-emergency .alert-text a { color: #FFFFFF; }
-.site-alert-wrap { padding: 12px var(--gutter); background: var(--bg-primary); border-bottom: 1px solid var(--border-subtle); }
+.site-alert-wrap { padding: 12px var(--gutter); background: var(--bg-primary); border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; }
 
 /* ============================================================
    Step list (USWDS process list)
@@ -1479,7 +1482,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
 }
 .on-this-page a:hover { color: var(--link-hover); }
 
-.need-help { padding: clamp(36px, 6vw, 52px) var(--gutter); background: var(--bg-primary); border-top: 1px solid var(--border-subtle); }
+.need-help { padding: clamp(36px, 6vw, 52px) var(--gutter); background: var(--bg-primary); border-top: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; }
 .need-help-heading { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; margin: 0 0 22px; }
 .need-help-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .need-help-item { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
@@ -1498,7 +1501,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
   justify-content: space-between;
   gap: 12px 24px;
   padding-top: 20px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
 }
 .page-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .page-feedback-q { font-family: var(--font-heading); font-size: 17px; font-weight: 700; color: var(--text-primary); }
@@ -1520,7 +1523,7 @@ canvas[data-living]:not([data-on]) { visibility: hidden; }
   color: var(--accent-500);
   margin-bottom: 14px;
 }
-.footer-legal { border-top: 1px solid var(--border-subtle); padding: 18px 0 8px; }
+.footer-legal { border-top: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; padding: 18px 0 8px; }
 .footer-legal ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 22px; }
 .footer-legal a {
   display: inline-block;
@@ -1606,7 +1609,7 @@ textarea.field { resize: vertical; }
 .site-search-status p { font-size: 16px; }
 .site-search-count { font-size: 1.3rem; font-weight: 700; margin: 0 0 16px; }
 .site-search-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
-.site-search-results li { padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle); }
+.site-search-results li { padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; }
 .site-search-title { font-family: var(--font-heading); font-size: 19px; font-weight: 700; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .site-search-title:hover { color: var(--link-hover); }
 .site-search-excerpt { margin: 6px 0 0; font-size: 15px; color: var(--text-muted); }
@@ -1631,7 +1634,7 @@ textarea.field { resize: vertical; }
 }
 .table-scroll { overflow-x: auto; margin: 0 0 32px; border: 1px solid var(--border-mid); border-radius: 6px; }
 .acr-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; }
-.acr-table th, .acr-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-subtle); }
+.acr-table th, .acr-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; }
 .acr-table thead th { background: var(--bg-secondary); font-family: var(--font-heading); color: var(--text-primary); }
 .acr-table tbody th { font-weight: 700; color: var(--text-primary); width: 32%; }
 .acr-table tbody tr:last-child > * { border-bottom: 0; }
