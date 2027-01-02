@@ -26,7 +26,7 @@ const copy = {
     standardsValue: 'WCAG 2.2 Level A and AA. This also covers Section 508 (which uses WCAG 2.0 AA) and the ADA Title II rule (which uses WCAG 2.1 AA).',
     methods: 'Evaluation methods',
     methodsValue:
-      'Automated testing with axe-core on every page, in both languages, both color themes, and at phone and desktop widths, run before every deploy. Code review against each success criterion. Screen reader testing with NVDA, JAWS, VoiceOver, and TalkBack is scheduled and this report will be updated with the results.',
+      'Automated testing with axe-core on every page, in both languages, both color themes, and at phone and desktop widths, run before every deploy. Code review against each success criterion. Review of the names, roles, and states a screen reader is given. PDF files checked against PDF/UA-1 with veraPDF. Not yet tested by people who use assistive technology every day.',
     demo: 'Note',
     demoValue: 'This is a demo website for a fictional organization. The report describes the website as built.',
     termsHeading: 'Terms used',
@@ -61,7 +61,7 @@ const copy = {
     standardsValue: 'WCAG 2.2 niveles A y AA. Esto también cubre la Sección 508 (que usa WCAG 2.0 AA) y la regla del Título II de la ADA (que usa WCAG 2.1 AA).',
     methods: 'Métodos de evaluación',
     methodsValue:
-      'Pruebas automáticas con axe-core en cada página, en ambos idiomas, ambos temas de color y en anchos de teléfono y de computadora, antes de cada publicación. Revisión del código contra cada criterio. Las pruebas con los lectores de pantalla NVDA, JAWS, VoiceOver y TalkBack están programadas y este informe se actualizará con los resultados.',
+      'Pruebas automáticas con axe-core en cada página, en ambos idiomas, ambos temas de color y en anchos de teléfono y de computadora, antes de cada publicación. Revisión del código contra cada criterio. Revisión de los nombres, funciones y estados que recibe un lector de pantalla. Archivos PDF comprobados según PDF/UA-1 con veraPDF. Aún no lo han probado personas que usan tecnología de asistencia a diario.',
     demo: 'Nota',
     demoValue: 'Este es un sitio web de demostración para una organización ficticia. El informe describe el sitio web tal como está construido.',
     termsHeading: 'Términos que se usan',

@@ -4,6 +4,7 @@ import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { asset } from '@/lib/asset';
+import { documentInfo } from '@/lib/documentInfo';
 import { resolvedNotices, type ResolvedNotice } from '@/lib/content';
 import { formatLongDate } from '@/lib/format';
 
@@ -20,7 +21,8 @@ const copy = {
     needForm: 'Need a form instead of a notice?',
     browseForms: 'Browse our forms library',
     categoryLabels: { notice: 'Public notices', agenda: 'Meeting agendas and minutes' },
-    opensNewTab: '(PDF, opens in a new tab)',
+    opensNewTab: '(opens in a new tab)',
+    pages: (n: number) => (n === 1 ? '1 page' : `${n} pages`),
   },
   es: {
     title: 'Avisos Públicos y Agendas de Reuniones',
@@ -32,7 +34,8 @@ const copy = {
     needForm: '¿Necesita un formulario en lugar de un aviso?',
     browseForms: 'Explore nuestra biblioteca de formularios',
     categoryLabels: { notice: 'Avisos públicos', agenda: 'Agendas y minutas de reuniones' },
-    opensNewTab: '(PDF, se abre en una pestaña nueva)',
+    opensNewTab: '(se abre en una pestaña nueva)',
+    pages: (n: number) => (n === 1 ? '1 página' : `${n} páginas`),
   },
 } as const;
 
@@ -85,10 +88,15 @@ export default async function NoticesPage({ params }: { params: Promise<Params> 
               <div key={group.category} className="split">
                 <h2 className="split-heading">{t.categoryLabels[group.category]}</h2>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-                  {group.items.map((item) => (
+                  {group.items.map((item) => {
+                    const info = documentInfo(item.fileUrl);
+                    return (
                     <li key={item.title}>
                       <a href={asset(item.fileUrl)} target="_blank" rel="noopener noreferrer" className="entry row">
-                        <span className="row-side">{formatLongDate(item.date, locale)}</span>
+                        <span className="row-side">
+                          <span>{formatLongDate(item.date, locale)}</span>
+                          <span>{`PDF, ${info.size}, ${t.pages(info.pages)}`}</span>
+                        </span>
                         <span>
                           <span className="row-name">
                             {item.title} <span className="sr-only">{t.opensNewTab}</span>
@@ -97,7 +105,8 @@ export default async function NoticesPage({ params }: { params: Promise<Params> 
                         </span>
                       </a>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ul>
               </div>
             ) : null

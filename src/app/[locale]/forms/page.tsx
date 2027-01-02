@@ -35,8 +35,8 @@ const copy = {
     forms: 'Formularios',
     needNotice: '¿Necesita un aviso o agenda en su lugar?',
     browseNotices: 'Explore los avisos públicos y agendas de reuniones',
-    download: 'Descargar PDF (en inglés)',
-    webVersion: 'Llenar o imprimir la versión web en español',
+    download: 'Descargar PDF',
+    webVersion: 'Llenar o imprimir la versión web',
     newTab: 'se abre en una pestaña nueva',
     pages: (n: number) => (n === 1 ? '1 página' : `${n} páginas`),
     accessibleNote:

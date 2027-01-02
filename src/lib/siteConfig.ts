@@ -852,7 +852,7 @@ export const siteConfig = {
       when: 'next',
       category: 'agenda',
       summary: 'Quarterly public board meeting covering the budget review, program updates, and a community comment period.',
-      fileUrl: '/documents/notices/2026-08-board-meeting-agenda.pdf',
+      fileUrl: '/documents/notices/board-agenda.pdf',
     },
     {
       id: 'board-minutes',
@@ -861,7 +861,7 @@ export const siteConfig = {
       when: 'latest',
       category: 'agenda',
       summary: 'Approved minutes from the most recent quarterly board meeting, including the budget review and program reports.',
-      fileUrl: '/documents/notices/2026-11-board-meeting-agenda.pdf',
+      fileUrl: '/documents/notices/board-minutes.pdf',
     },
     {
       id: 'advisory-minutes',
@@ -871,7 +871,7 @@ export const siteConfig = {
       when: 'latest',
       category: 'agenda',
       summary: 'Approved minutes from the Community Advisory Board, including updates on the employment partnership pilot.',
-      fileUrl: '/documents/notices/2026-06-advisory-board-minutes.pdf',
+      fileUrl: '/documents/notices/advisory-minutes.pdf',
     },
     {
       id: 'nondiscrimination',
@@ -880,7 +880,7 @@ export const siteConfig = {
       when: 'latest',
       category: 'notice',
       summary: 'Freedom Ridge VRC does not discriminate on the basis of race, color, national origin, sex, age, or disability in its programs and services.',
-      fileUrl: '/documents/notices/2026-nondiscrimination-notice.pdf',
+      fileUrl: '/documents/notices/nondiscrimination.pdf',
     },
     {
       id: 'extended-hours',
@@ -889,7 +889,7 @@ export const siteConfig = {
       when: 'latest',
       category: 'notice',
       summary: 'Saturday intake now runs 9:00\u00A0AM to 1:00\u00A0PM, by appointment.',
-      fileUrl: '/documents/notices/2026-05-extended-hours-notice.pdf',
+      fileUrl: '/documents/notices/extended-hours.pdf',
     },
   ] as SiteNotice[]),
 

@@ -114,7 +114,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
   `ClosureAlert.tsx` only hides it client-side once the date has passed; it never computes a
   date to show.
 - Form fields live in `src/lib/formDefinitions.json` (en + es). Both the web form pages and
-  `scripts/generate-placeholder-pdfs.mjs` read it, so a PDF and its web version cannot drift.
+  `src/lib/documents.ts` read it, so a PDF and its web version cannot drift.
 
 ## Bilingual (English / Spanish)
 - Static export (`output: 'export'`) has no built-in i18n routing, so this is hand-rolled: every
@@ -162,8 +162,9 @@ This folder IS the project root. Do not create subdirectories named after the pr
   that carry meaning need a rule there.
 - Minimum text size is 14px for anything people read.
 - Every download link says the file type and size (`documentInfo()` in `src/lib/documentInfo.ts`).
-- The PDFs are hand-drawn and untagged. Every form has a web version; do not add a PDF without
-  one, or list it under Known limitations.
+- The PDFs are tagged and accessible (PDF/UA-1, checked with veraPDF). `src/lib/pdf/pdf.ts` writes them at build time from
+  `src/lib/documents.ts` and `noticeText.ts`, in both languages, with no package. Every form also has a web version; do not add a PDF without
+  one.
 - No accessibility overlay widgets. Fix the site itself.
 - Decorative icons `aria-hidden`; meaningful images have `alt`.
 
@@ -295,3 +296,13 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Any hand-written asset path (`<img src>`, `<video src>`, favicon) MUST go through
   `asset()` from `src/lib/asset.ts`. Next only rewrites basePath for next/link, next/image
   and `_next/*`; everything else 404s on the project site.
+
+## Forms, chat and security (Alec, 2027-01-01)
+- Every form is for trying out. It checks the answers, then opens one window ("Thank you. If you like this demo, contact Alec."
+  with the text and email links). It also says nothing was sent or saved, because nothing is. `ThankYou.tsx` is the window; the same one is on every demo.
+- The chat opens from a plain "Ask a question" link that sits flat on the bottom edge, and from the same link in the footer
+  (`data-chat-slot`). No bubble, icon or shadow. The link hides while the footer one is on screen.
+- The build ends with `scripts/secure.mjs`. It writes a security policy into every page (only this site's own scripts run, each named by its
+  hash, and no form can post anywhere) and into `out/_headers`. A new outside address has to be added there or the browser blocks it.
+- Before publishing: `npm audit` shows 0, axe finds nothing on any page, and the keyboard focus is never under the header or the chat link.
+  In Windows high contrast a filled button keeps an edge and a chosen one keeps its own colour (end of `globals.css`).

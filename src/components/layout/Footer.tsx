@@ -243,6 +243,8 @@ export default function Footer() {
                 <Link href={localizedHref(locale, l.href)}>{l.label}</Link>
               </li>
             ))}
+            {/* The chat puts its link here once it has loaded. */}
+            <li data-chat-slot="footer-chat" />
           </ul>
         </nav>
 

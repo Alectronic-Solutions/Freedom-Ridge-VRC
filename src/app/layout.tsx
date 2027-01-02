@@ -54,20 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${zillaSlab.variable} ${publicSans.variable}`}
     >
       <head>
-        {/* Content Security Policy. GitHub Pages cannot send response headers,
-            so this is the meta-tag form (which cannot carry frame-ancestors).
-            'unsafe-inline' scripts are required by Next's inline RSC payload
-            and the pre-paint theme script below; 'wasm-unsafe-eval' is for
-            the Pagefind search index. The only third party
-            is the chat. No analytics, no trackers.
-            A real .gov deploy should send this as a header instead, plus HSTS. */}
-        {/* Production only: the dev server needs eval and a websocket for hot reload. */}
-        {process.env.NODE_ENV === 'production' && (
-          <meta
-            httpEquiv="Content-Security-Policy"
-            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://demo-chat-preview.alecit-b101.workers.dev https://demo-chat.alecit-b101.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
-          />
-        )}
+        {/* The security policy for each page is written in at the end of the build: scripts/secure.mjs. */}
         {/* Set theme before paint to avoid a flash. Parchment (light) is the
             brand default; only opt into dark when the visitor stored it. This
             script is locale-agnostic, so it stays in the true root layout

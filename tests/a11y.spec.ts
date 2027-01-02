@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { readdirSync, statSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 /**
@@ -35,6 +35,21 @@ function routes(): string[] {
   }
   return [...new Set(found)].sort();
 }
+
+test('every PDF a page links to exists, is tagged for screen readers and names its language', () => {
+  const linked = new Set<string>();
+  for (const route of routes()) {
+    const html = readFileSync(path.join(OUT, route, 'index.html'), 'utf8');
+    for (const [, file] of html.matchAll(/href="[^"]*?(\/documents\/[^"]+\.pdf)"/g)) linked.add(file);
+  }
+  expect(linked.size).toBe(20);
+  for (const file of linked) {
+    const body = readFileSync(path.join(OUT, file), 'latin1');
+    expect(body, file).toMatch(/\/MarkInfo << \/Marked true >> \/StructTreeRoot/);
+    expect(body, file).toContain('<pdfuaid:part>1<');
+    expect(body, file).toContain(file.endsWith('-es.pdf') ? '/Lang (es-US)' : '/Lang (en-US)');
+  }
+});
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -127,7 +142,8 @@ test.describe('keyboard and focus behavior', () => {
 
   test('menu groups open from the keyboard and Escape returns focus', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
-    await page.goto('en/');
+    // The menu answers once its script has run, so wait for the page to settle first.
+    await page.goto('en/', { waitUntil: 'networkidle' });
     const groupButton = page.locator('.nav-group-btn').first();
     await groupButton.focus();
     await page.keyboard.press('Enter');
@@ -161,16 +177,35 @@ test.describe('keyboard and focus behavior', () => {
     await expect(page.locator('#name')).toHaveAttribute('aria-invalid', 'true');
   });
 
-  test('contact form thank-you takes focus and says it is a demo', async ({ page }) => {
+  test('contact form opens a thank-you window, sends nothing and gives the focus back', async ({ page }) => {
+    const sent: string[] = [];
+    page.on('request', (r) => { if (r.method() === 'POST') sent.push(r.url()); });
     await page.goto('en/contact/');
     await page.fill('#name', 'Test Veteran');
     await page.fill('#email', 'test@example.com');
     await page.fill('#message', 'Help with a claim');
-    await page.getByRole('button', { name: /send message/i }).click();
-    const card = page.getByRole('status');
-    await expect(card).toBeFocused();
-    await expect(card).toContainText('Nothing was sent');
-    await expect(card).toContainText('demo site');
+    const button = page.getByRole('button', { name: /send message/i });
+    await button.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('heading', { name: 'Thank you' })).toBeFocused();
+    await expect(dialog).toContainText('nothing you typed was sent or saved');
+    await expect(dialog).toContainText('988');
+    expect(await axe(page)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+    expect(sent).toEqual([]);
+  });
+
+  test('the chat link in the footer works with the keyboard', async ({ page }) => {
+    await page.goto('es/services/');
+    const link = page.locator('[data-chat-slot] button');
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(link).toBeFocused();
   });
 
   test('focus is never hidden under the sticky header (WCAG 2.4.11)', async ({ page }) => {

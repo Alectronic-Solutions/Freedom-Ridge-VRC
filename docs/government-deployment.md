@@ -37,6 +37,6 @@ Federal sites usually join the Digital Analytics Program (DAP). If analytics is 
 
 - Everything in `src/lib/siteConfig.ts` and `src/lib/siteConfig.es.ts` (name, address, phone, staff, numbers).
 - Remove the "Sample website" line in `UtilityBar.tsx` and the demo notice in `Footer.tsx`.
-- Replace the placeholder PDFs with the agency's real, tagged PDFs, or keep only the web versions.
+- Replace the sample PDFs with the agency's real ones. Ours are tagged to PDF/UA-1 by `src/lib/pdf/pdf.ts`; check any file the agency supplies with veraPDF before it goes up.
 - Have the language help taglines (`src/app/[locale]/language-assistance/page.tsx`) checked by qualified translators.
 - Run the manual checklist in `docs/a11y-testing.md` and update the accessibility statement and conformance report with the results.

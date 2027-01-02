@@ -19,7 +19,7 @@ export type AcrRow = {
   remarks: { en: string; es: string };
 };
 
-export const acrEvaluated = { en: 'September 2026', es: 'septiembre de 2026' };
+export const acrEvaluated = { en: 'January 2027', es: 'enero de 2027' };
 
 export const acrStatusLabel: Record<AcrStatus, { en: string; es: string }> = {
   supports: { en: 'Supports', es: 'Compatible' },
@@ -57,11 +57,11 @@ export const acrRows: AcrRow[] = [
     remarks: { en: 'No prerecorded video with information in it.', es: 'No hay video grabado que contenga información.' },
   },
   {
-    id: '1.3.1', level: 'A', status: 'partial',
+    id: '1.3.1', level: 'A', status: 'supports',
     name: { en: 'Info and Relationships', es: 'Información y relaciones' },
     remarks: {
-      en: 'Web pages use real headings, lists, tables, landmarks, and labelled form groups. The downloadable PDFs are not tagged, so their structure is not available to screen readers. Every form has an accessible web version, and any document is available in another format on request.',
-      es: 'Las páginas web usan encabezados, listas, tablas, regiones y grupos de formulario con etiquetas reales. Los PDF descargables no están etiquetados, así que su estructura no está disponible para los lectores de pantalla. Cada formulario tiene una versión web accesible, y cualquier documento está disponible en otro formato si lo pide.',
+      en: 'Web pages use real headings, lists, tables, landmarks, and labelled form groups. The downloadable PDFs are tagged to PDF/UA-1, with headings, lists, and named form fields, and every form also has a web version.',
+      es: 'Las páginas web usan encabezados, listas, tablas, regiones y grupos de formulario con etiquetas reales. Los PDF descargables están etiquetados según PDF/UA-1, con encabezados, listas y campos con nombre, y cada formulario también tiene una versión web.',
     },
   },
   {
