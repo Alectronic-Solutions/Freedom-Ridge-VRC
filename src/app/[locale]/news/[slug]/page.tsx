@@ -3,13 +3,11 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
-import { CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, localizedHref, locales, type Locale } from '@/lib/i18n';
 import { siteConfig as siteConfigEn } from '@/lib/siteConfig';
 import { jsonLd } from '@/lib/jsonLd';
 import { newsBySlug, resolvedNews } from '@/lib/content';
 import { formatLongDate } from '@/lib/format';
-import { ArrowLeft, ArrowRight, Clock, User } from 'lucide-react';
 
 type Params = { locale: string; slug: string };
 type StaticParams = { locale: Locale; slug: string };
@@ -95,7 +93,6 @@ export default async function NewsArticlePage({ params }: { params: Promise<Para
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd) }} />
       <PageHero
         locale={locale}
-        label={story.category}
         title={story.title}
         breadcrumb={[
           { label: t.home, href: `/${locale}/` },
@@ -103,28 +100,25 @@ export default async function NewsArticlePage({ params }: { params: Promise<Para
           { label: story.title, href: `/${locale}/news/${slug}/` },
         ]}
         image={story.image}
-        imagePosition="center 40%"
+        imagePosition={story.image.startsWith('/images/trail-') ? '72% center' : 'center 40%'}
       />
 
       <article className="section-tight" style={{ background: 'var(--bg-primary)' }}>
-        <div style={{ maxWidth: 720, margin: '0 auto' }}>
-          <p className="news-meta" style={{ marginBottom: 24 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <User size={13} aria-hidden="true" /> {story.author}
-            </span>
+        <div className="section-inner split">
+          <p className="byline">
+            <strong>{story.author}</strong>
             <time dateTime={story.date}>{formatLongDate(story.date, locale)}</time>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Clock size={13} aria-hidden="true" /> {t.minRead(story.readMinutes)}
-            </span>
+            <span>{t.minRead(story.readMinutes)}</span>
           </p>
+          <div style={{ maxWidth: '42em' }}>
 
           {/* The lede carries the visual weight the excerpt has on the index. */}
-          <p style={{ fontSize: 'clamp(17px, 3vw, 19px)', color: 'var(--text-secondary)', lineHeight: 1.65, fontWeight: 500, marginBottom: 24, paddingLeft: 16, borderLeft: '3px solid var(--flag-red)' }}>
+          <p style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.35rem, 2.4vw, 1.8rem)', color: 'var(--text-primary)', lineHeight: 1.45, fontWeight: 500, margin: '0 0 28px' }}>
             {story.excerpt}
           </p>
 
           {story.body.map((para) => (
-            <p key={para.slice(0, 48)} style={{ fontSize: 17, color: 'var(--text-muted)', lineHeight: 1.75, marginBottom: 18 }}>
+            <p key={para.slice(0, 48)} style={{ fontSize: 18, color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: 18 }}>
               {para}
             </p>
           ))}
@@ -133,11 +127,10 @@ export default async function NewsArticlePage({ params }: { params: Promise<Para
             {t.disclaimer}
           </p>
 
-          <p style={{ marginTop: 24 }}>
-            <Link href={localizedHref(locale, '/news/')} className="prose-link" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <ArrowLeft size={15} aria-hidden="true" /> {t.back}
-            </Link>
+          <p style={{ margin: '24px 0 0' }}>
+            <Link href={localizedHref(locale, '/news/')} className="more-link">{t.back}</Link>
           </p>
+          </div>
         </div>
       </article>
 
@@ -149,27 +142,23 @@ export default async function NewsArticlePage({ params }: { params: Promise<Para
               <li key={n.slug}>
                 <Link
                   href={localizedHref(locale, `/news/${n.slug}/`)}
-                  className="card"
-                  style={{ display: 'block', height: '100%', padding: 'clamp(16px, 4vw, 20px)', textDecoration: 'none' }}
+                  className="entry"
+                  style={{ display: 'block', height: '100%' }}
                 >
                   <p className="news-meta">
                     <span className="news-cat">{n.category}</span>
                     <time dateTime={n.date}>{formatLongDate(n.date, locale)}</time>
                   </p>
-                  <h3 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 8px', color: 'var(--text-primary)', lineHeight: 1.3 }}>
+                  <h3 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 8px', color: 'var(--text-primary)', lineHeight: 1.3 }}>
                     {n.title}
                   </h3>
-                  <span style={{ fontSize: 14, color: 'var(--accent-500)', display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600 }}>
-                    {copy[locale].minRead(n.readMinutes)} <ArrowRight size={13} aria-hidden="true" />
-                  </span>
+                  <span style={{ fontSize: 14, color: 'var(--text-muted)' }}>{t.minRead(n.readMinutes)}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
-
-      <CTASection locale={locale} />
     </PageShell>
   );
 }

@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { FileDown, FileText } from 'lucide-react';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
-import { CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, localizedHref, type Locale } from '@/lib/i18n';
 import { asset } from '@/lib/asset';
 import { documentInfo } from '@/lib/documentInfo';
@@ -14,7 +13,6 @@ const copy = {
   en: {
     title: 'Forms Library',
     description: 'Downloadable intake, authorization, and partnership forms for Freedom Ridge Veterans Resource Center.',
-    heroLabel: 'Forms',
     heroTitle: 'Forms library',
     heroIntro: 'Download and bring these forms to your visit, or mail them to our office. Looking for a public notice or meeting agenda instead? Visit our notices page.',
     home: 'Home',
@@ -31,15 +29,14 @@ const copy = {
   es: {
     title: 'Biblioteca de Formularios',
     description: 'Formularios descargables de admisión, autorización y alianzas para Freedom Ridge Veterans Resource Center.',
-    heroLabel: 'Formularios',
     heroTitle: 'Biblioteca de formularios',
     heroIntro: 'Descargue y traiga estos formularios a su visita, o envíelos por correo a nuestra oficina. ¿Busca un aviso público o una agenda de reunión? Visite nuestra página de avisos.',
     home: 'Inicio',
     forms: 'Formularios',
     needNotice: '¿Necesita un aviso o agenda en su lugar?',
     browseNotices: 'Explore los avisos públicos y agendas de reuniones',
-    download: 'Descargar PDF (en inglés)',
-    webVersion: 'Llenar o imprimir la versión web en español',
+    download: 'Descargar PDF',
+    webVersion: 'Llenar o imprimir la versión web',
     newTab: 'se abre en una pestaña nueva',
     pages: (n: number) => (n === 1 ? '1 página' : `${n} páginas`),
     accessibleNote:
@@ -66,7 +63,6 @@ export default async function FormsPage({ params }: { params: Promise<Params> })
     <PageShell locale={locale} source="src/app/[locale]/forms/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.forms, href: `/${locale}/forms/` }]}
@@ -80,24 +76,17 @@ export default async function FormsPage({ params }: { params: Promise<Params> })
           <p style={{ fontSize: 16, color: 'var(--text-muted)', margin: '0 0 28px' }}>
             {t.needNotice} <Link href={localizedHref(locale, '/notices/')} className="prose-link">{t.browseNotices}</Link>.
           </p>
-          <ul
-            className="forms-pyramid"
-            style={{
-              listStyle: 'none',
-              padding: 0,
-              margin: 0,
-              display: 'grid',
-              gap: 20,
-            }}
-          >
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {siteConfig.forms.map((form) => {
               const info = documentInfo(form.fileUrl);
               const meta = `${form.fileType}, ${info.size}, ${t.pages(info.pages)}`;
               return (
-                <li key={form.slug} className="forms-card-item">
-                  <div className="card forms-card">
-                    <h2 className="forms-card-title">{form.name}</h2>
-                    <p className="forms-card-desc">{form.description}</p>
+                <li key={form.slug}>
+                  <div className="entry row row-wide">
+                    <div>
+                      <h2 className="row-name">{form.name}</h2>
+                      <p className="row-note">{form.description}</p>
+                    </div>
                     <ul className="forms-card-links">
                       <li>
                         <Link href={localizedHref(locale, `/forms/${form.slug}/`)} className="prose-link forms-card-link">
@@ -124,8 +113,6 @@ export default async function FormsPage({ params }: { params: Promise<Params> })
           </ul>
         </div>
       </section>
-
-      <CTASection locale={locale} />
     </PageShell>
   );
 }

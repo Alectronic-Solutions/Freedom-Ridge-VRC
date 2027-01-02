@@ -20,9 +20,8 @@ const copy = {
     title: 'Events, Clinics, and Job Fairs',
     description:
       'Upcoming events at Freedom Ridge Veterans Resource Center: job fairs, VA benefits and claims clinics, wellness days, and housing workshops. All free and open to veterans.',
-    heroLabel: 'Events',
-    heroTitle: 'Show up. Connect. Move forward.',
-    heroIntro: 'Our events are free and open to veterans and families. Most repeat every month, so if you miss one the next is never far off.',
+    heroTitle: 'Events and clinics',
+    heroIntro: 'Free, and open to veterans and families. Most repeat every month.',
     home: 'Home',
     events: 'Events',
     upcomingHeading: 'Coming up',
@@ -36,9 +35,8 @@ const copy = {
     title: 'Eventos, Clínicas y Ferias de Empleo',
     description:
       'Próximos eventos en Freedom Ridge Veterans Resource Center: ferias de empleo, clínicas de beneficios y reclamos del VA, días de bienestar y talleres de vivienda. Todos gratuitos y abiertos a veteranos.',
-    heroLabel: 'Eventos',
-    heroTitle: 'Venga. Conéctese. Avance.',
-    heroIntro: 'Nuestros eventos son gratuitos y abiertos a veteranos y familias. Casi todos se repiten cada mes, así que si pierde uno el siguiente nunca está lejos.',
+    heroTitle: 'Eventos y clínicas',
+    heroIntro: 'Gratuitos y abiertos a veteranos y familias. Casi todos se repiten cada mes.',
     home: 'Inicio',
     events: 'Eventos',
     upcomingHeading: 'Próximamente',
@@ -100,7 +98,6 @@ export default async function EventsPage({ params }: { params: Promise<Params> }
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(eventsJsonLd) }} />
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.events, href: `/${locale}/events/` }]}
@@ -108,32 +105,29 @@ export default async function EventsPage({ params }: { params: Promise<Params> }
       />
 
       <section aria-labelledby="upcoming-heading" className="section-tight" style={{ background: 'var(--bg-primary)' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto' }}>
-          <h2 id="upcoming-heading" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 800, marginBottom: 20 }}>
-            {t.upcomingHeading}
-          </h2>
+        <div className="section-inner split">
+          <h2 id="upcoming-heading" className="split-heading">{t.upcomingHeading}</h2>
           <EventsList events={upcoming} locale={locale} />
         </div>
       </section>
 
       {past.length > 0 && (
         <section aria-labelledby="past-heading" className="section-tight" style={{ background: 'var(--bg-secondary)' }}>
-          <div style={{ maxWidth: 900, margin: '0 auto' }}>
-            <h2 id="past-heading" style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)', fontWeight: 800, marginBottom: 8 }}>
-              {t.pastHeading}
-            </h2>
-            <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 20 }}>{t.pastIntro}</p>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))' }}>
+          <div className="section-inner split">
+            <div>
+              <h2 id="past-heading" className="split-heading">{t.pastHeading}</h2>
+              <p style={{ fontSize: 16, color: 'var(--text-muted)', margin: '12px 0 0' }}>{t.pastIntro}</p>
+            </div>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }} className="two-up">
               {past.map((e) => (
                 <li
                   key={`${e.id}-${e.date}`}
-                  className="card"
-                  style={{ padding: '16px 18px' }}
+                  className="entry"
                 >
                   <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: '0 0 4px' }}>
                     {formatEventDate(e.date, locale)}
                   </p>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-secondary)', margin: 0, fontFamily: 'var(--font-heading)' }}>
+                  <p style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-primary)', margin: 0, fontFamily: 'var(--font-heading)' }}>
                     {e.title}
                   </p>
                 </li>
@@ -144,9 +138,9 @@ export default async function EventsPage({ params }: { params: Promise<Params> }
       )}
 
       <section className="section-tight" style={{ background: 'var(--bg-primary)' }}>
-        <div style={{ maxWidth: 720, margin: '0 auto' }}>
+        <div className="section-inner">
           <NewsletterSignup locale={locale} />
-          <p style={{ fontSize: 14, color: 'var(--text-faint)', marginTop: 20, textAlign: 'center' }}>
+          <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '28px 0 0' }}>
             {t.noticesNote} <Link href={localizedHref(locale, '/notices/')} className="prose-link">{t.noticesLink}</Link>.
           </p>
         </div>

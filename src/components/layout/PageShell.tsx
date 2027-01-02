@@ -1,10 +1,10 @@
+import SampleBar from './SampleBar';
 import UtilityBar from '@/components/layout/UtilityBar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import NeedHelp from '@/components/layout/NeedHelp';
 import PageFeedback from '@/components/layout/PageFeedback';
 import ClosureAlert from '@/components/layout/ClosureAlert';
-import FadeInit from '@/components/ui/FadeInit';
 import { upcomingClosure } from '@/lib/content';
 import { formatFullDate, formatLongDate } from '@/lib/format';
 import { lastUpdated } from '@/lib/lastUpdated';
@@ -55,6 +55,7 @@ export default function PageShell({
 
   return (
     <>
+      <SampleBar locale={locale} />
       <UtilityBar />
       <Navbar />
       {/* tabIndex={-1} so the skip link actually moves focus here. Without it,
@@ -86,7 +87,6 @@ export default function PageShell({
         </div>
       </main>
       <Footer />
-      <FadeInit />
     </>
   );
 }

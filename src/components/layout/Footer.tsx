@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { getSiteConfig, localizedHref } from '@/lib/i18n';
 import { useLocale } from '@/components/ui/LocaleProvider';
 import Logo from '@/components/ui/Logo';
-import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import PostalAddress from '@/components/ui/PostalAddress';
 
 /* inline-block + vertical padding so each footer link is a >=24px tall tap
@@ -28,7 +28,7 @@ const copy = {
     visitOrCall: 'Visit or call',
     call: 'Call',
     orText: 'or text',
-    nonprofit: 'A\u00A0501(c)(3) nonprofit. All rights reserved.',
+    nonprofit: 'A\u00A0501(c)(3) nonprofit.',
     designedBy: 'Designed by',
     newTab: '(opens in a new tab)',
     servicesNav: 'Services',
@@ -70,7 +70,7 @@ const copy = {
     visitOrCall: 'Visítenos o llame',
     call: 'Llame al',
     orText: 'o envíe un mensaje de texto al',
-    nonprofit: 'Una organización sin fines de lucro 501(c)(3). Todos los derechos reservados.',
+    nonprofit: 'Una organización sin fines de lucro 501(c)(3).',
     designedBy: 'Diseñado por',
     newTab: '(se abre en una pestaña nueva)',
     servicesNav: 'Servicios',
@@ -117,7 +117,7 @@ export default function Footer() {
   return (
     <footer style={{ background: 'var(--bg-secondary)' }}>
       <div className="flag-rule" aria-hidden="true" />
-      <div className="section-inner footer-inner" style={{ padding: 'clamp(40px, 7vw, 56px) var(--gutter) 28px' }}>
+      <div className="section-inner footer-inner" style={{ maxWidth: 'calc(1152px + 2 * var(--gutter))', padding: 'clamp(40px, 7vw, 56px) var(--gutter) 28px' }}>
         <div className="footer-grid">
           {/* Brand + crisis */}
           <div>
@@ -233,17 +233,6 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
-              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label={`Facebook ${t.newTab}`} className="theme-toggle">
-                <Facebook size={16} aria-hidden="true" />
-              </a>
-              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${t.newTab}`} className="theme-toggle">
-                <Instagram size={16} aria-hidden="true" />
-              </a>
-              <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn ${t.newTab}`} className="theme-toggle">
-                <Linkedin size={16} aria-hidden="true" />
-              </a>
-            </div>
           </div>
         </div>
 
@@ -254,6 +243,8 @@ export default function Footer() {
                 <Link href={localizedHref(locale, l.href)}>{l.label}</Link>
               </li>
             ))}
+            {/* The chat puts its link here once it has loaded. */}
+            <li data-chat-slot="footer-chat" />
           </ul>
         </nav>
 
@@ -266,8 +257,8 @@ export default function Footer() {
                 legal sentence. */}
             <span className="footer-credit">
               {t.designedBy}{' '}
-              <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="prose-link" aria-label={`AlectronicSolutions ${t.newTab}`}>
-                AlectronicSolutions
+              <a href="https://alectronicsolutions.com" target="_blank" rel="noopener noreferrer" className="prose-link" aria-label={`Alectronic Solutions ${t.newTab}`}>
+                Alectronic Solutions
               </a>
               .
             </span>

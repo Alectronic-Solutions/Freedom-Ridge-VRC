@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import PageShell from '@/components/layout/PageShell';
 import Hero from '@/components/sections/Hero';
 import FAQ from '@/components/sections/FAQ';
-import ServicesScroll from '@/components/sections/ServicesScroll';
+import ServicesList from '@/components/sections/ServicesList';
 import TopTasks from '@/components/sections/TopTasks';
-import { HowWeHelp, Testimonials, EventsPreview, CTASection } from '@/components/sections/Sections';
+import Trail from '@/components/trail/Trail';
+import { EventsPreview, CTASection } from '@/components/sections/Sections';
 import { getSiteConfig, type Locale } from '@/lib/i18n';
 import { jsonLd } from '@/lib/jsonLd';
 
@@ -47,9 +48,8 @@ export default async function HomePage({ params }: { params: Promise<Params> }) 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }} />
       <Hero locale={locale} />
       <TopTasks locale={locale} />
-      <ServicesScroll locale={locale} />
-      <HowWeHelp locale={locale} />
-      <Testimonials locale={locale} />
+      <Trail locale={locale} />
+      <ServicesList locale={locale} />
       <EventsPreview locale={locale} />
       <FAQ locale={locale} />
       <CTASection locale={locale} />

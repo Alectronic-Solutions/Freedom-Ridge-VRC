@@ -23,15 +23,6 @@ import type { Recurrence } from './schedule';
  * `SiteConfig['events'][number]` came out as a union of six near-identical
  * shapes and nothing downstream could add a resolved `date` to it.
  */
-export type BranchKey = 'army' | 'usmc' | 'navy' | 'usaf' | 'ussf' | 'uscg' | 'guard' | 'default';
-
-export type Testimonial = {
-  name: string;
-  branch: BranchKey;
-  role: string;
-  text: string;
-};
-
 export type SiteEvent = {
   id: string;
   schedule: Recurrence;
@@ -85,14 +76,14 @@ export const siteConfig = {
   mission:
     'We help veterans, service members, and military families get their VA benefits, find a stable place to live, find work, and get mental health care. It is all free, and one team helps you with every part of it.',
   description:
-    'Freedom Ridge Veterans Resource Center is a nonprofit serving veterans and military families in the Sacramento region with free help on VA benefits and claims, housing, employment, and mental health. No cost, no waitlist for intake, no wrong door.',
+    'Freedom Ridge Veterans Resource Center is a nonprofit serving veterans and military families in the Sacramento region with free help on VA benefits and claims, housing, employment, and mental health. No cost, and no waitlist for intake.',
 
   // Live host. Includes the /Freedom-Ridge-VRC project path so canonicals, the
   // sitemap, and robots.txt match where Pages actually serves the site.
   url: 'https://alectronic-solutions.github.io/Freedom-Ridge-VRC',
 
   // Contact / NAP (fictional)
-  email: 'connect@freedomridgevrc.org',
+  email: 'connect@freedomridgevrc.example',
   phone: '(916) 555-0142',
   phoneHref: '+19165550142',
   address: {
@@ -102,8 +93,7 @@ export const siteConfig = {
     postalCode: '95814',
     full: '1450 Sample Address Drive, Suite 200, Sacramento, CA 95814',
   },
-  // Approximate downtown Sacramento coordinates, matching the map embed on the
-  // contact page. Feeds the geo block in the NGO schema.
+  // Approximate downtown Sacramento coordinates. Feeds the geo block in the NGO schema.
   geo: { latitude: 38.5816, longitude: -121.4944 },
   // Times use \u00A0 ("8:00\u00A0AM") so a line never ends on "8:00" with
   // "AM" on the next. Keep it when editing any time below.
@@ -118,7 +108,7 @@ export const siteConfig = {
   serviceArea:
     'Serving veterans in Sacramento, Elk Grove, Roseville, Folsom, Rancho Cordova, Citrus Heights, and across the greater Sacramento region.',
 
-  // REAL public crisis resource — keep accurate.
+  // REAL public crisis resource, keep accurate.
   crisisLine: {
     label: 'Veterans Crisis Line',
     call: '988',
@@ -169,7 +159,7 @@ export const siteConfig = {
       label: 'About',
       items: [
         { label: 'About us', href: '/about/' },
-        { label: 'Our partners', href: '/partners/' },
+        { label: 'Our partners', href: '/partners/#network-heading' },
         { label: 'Financials', href: '/transparency/' },
         { label: 'Accessibility', href: '/accessibility/' },
       ],
@@ -221,11 +211,6 @@ export const siteConfig = {
         'Survivor and dependent benefits (DIC)',
         'Records requests and evidence gathering',
       ],
-      outcomes: [
-        { stat: '3,900+', label: 'claims filed since 2009' },
-        { stat: '92%', label: 'first-time approval rate' },
-        { stat: '$0', label: 'cost to every veteran' },
-      ],
       subPrograms: [
         {
           name: 'Disability Compensation',
@@ -261,11 +246,6 @@ export const siteConfig = {
         'Homeless outreach and street engagement',
         'HUD-VASH and SSVF referrals and coordination',
         'Landlord mediation and eviction prevention',
-      ],
-      outcomes: [
-        { stat: '640+', label: 'veterans housed each year' },
-        { stat: '24 hrs', label: 'average emergency response' },
-        { stat: '88%', label: 'still housed after 12 months' },
       ],
       subPrograms: [
         {
@@ -303,11 +283,6 @@ export const siteConfig = {
         'Monthly hiring events and career fairs',
         'Small business and entrepreneurship guidance',
       ],
-      outcomes: [
-        { stat: '1,200+', label: 'veterans placed in jobs' },
-        { stat: '80+', label: 'veteran-ready employer partners' },
-        { stat: '$54k', label: 'average starting salary' },
-      ],
       subPrograms: [
         {
           name: 'Career Coaching',
@@ -344,11 +319,6 @@ export const siteConfig = {
         'Warm handoff to the Veterans Crisis Line',
         'Wellness, mindfulness, and adaptive fitness programs',
       ],
-      outcomes: [
-        { stat: '5,100+', label: 'counseling sessions a year' },
-        { stat: '30+', label: 'peer-led support groups' },
-        { stat: '100%', label: 'confidential and judgment-free' },
-      ],
       subPrograms: [
         {
           name: 'Individual Counseling',
@@ -370,81 +340,38 @@ export const siteConfig = {
     },
   ],
 
-  // ── Impact stats (homepage) ───────────────────────────
+  // ── At a glance (about page) ───────────────────────────
   stats: [
-    { value: '18,000+', label: 'Veterans served since 2009' },
-    { value: '$26M', label: 'In benefits secured for veterans' },
-    { value: '640+', label: 'Veterans housed every year' },
-    { value: '1,200+', label: 'Careers launched' },
+    { value: 'Free', label: 'Every service, for every veteran' },
+    { value: 'One navigator', label: 'The same person from your first call until things are stable' },
+    { value: 'Four services', label: 'Benefits, housing, work, and mental health in one place' },
+    { value: 'English and Spanish', label: 'On the phone, in person, and on this site' },
   ],
 
   // ── How we help (process) ─────────────────────────────
   process: [
     {
       step: '01',
-      title: 'Reach out',
-      description: 'Call, walk in, or send a message. Intake is free and there is no waitlist to get started.',
+      title: 'Call or walk in',
+      description: 'You can also send a message. Intake is free and there is no waitlist to get started.',
     },
     {
       step: '02',
       title: 'Meet your navigator',
-      description: 'A dedicated navigator listens to your situation and builds a plan around your goals.',
+      description: 'One person listens to what is going on and writes a plan with you.',
     },
     {
       step: '03',
-      title: 'Get connected',
-      description: 'We connect you with benefits, housing, jobs, and care, all in one place.',
+      title: 'Start with the right program',
+      description: 'Your navigator sets up your claims, housing, job, or counseling appointments.',
     },
     {
       step: '04',
-      title: 'Move forward',
-      description: 'We check in with you and keep helping until things are stable.',
+      title: 'We keep checking in',
+      description: 'We call to see how it is going, and keep helping until things are stable.',
     },
   ],
 
-  // ── Testimonials (fictional veteran voices) ───────────
-  // `branch` is an explicit key rather than something BranchBadge greps out of
-  // `role`: the Spanish roles read "Ejército" and "Fuerza Aérea", which no
-  // English regex will ever match, so pattern-matching the prose silently
-  // downgraded three of four Spanish badges to the generic emblem.
-  testimonials: ([
-    {
-      name: 'Ramona D.',
-      branch: 'army',
-      role: 'U.S. Army veteran',
-      text: 'They found benefits I did not even know I qualified for and filed my claim in a week. I finally felt heard.',
-    },
-    {
-      name: 'Marcus H.',
-      branch: 'usmc',
-      role: 'U.S. Marine Corps veteran',
-      text: 'I was two days from losing my apartment. My housing navigator had a plan the same afternoon. I am still in my home.',
-    },
-    {
-      name: 'Trevor P.',
-      branch: 'navy',
-      role: 'U.S. Navy veteran',
-      text: 'The career team helped me turn my logistics experience into a real job. New salary, new start.',
-    },
-    {
-      name: 'Alicia G.',
-      branch: 'usaf',
-      role: 'U.S. Air Force veteran',
-      text: 'The peer group gave me people who get it. For the first time in years I did not feel alone.',
-    },
-    {
-      name: 'Dana W.',
-      branch: 'uscg',
-      role: 'U.S. Coast Guard veteran',
-      text: 'I walked in for help with one form and walked out with a counselor, a claim, and a plan. Nobody handed me off.',
-    },
-    {
-      name: 'Curtis L.',
-      branch: 'guard',
-      role: 'California National Guard veteran',
-      text: 'My wife came with me and they treated her like part of the mission. That mattered more than I expected.',
-    },
-  ] as Testimonial[]),
 
   // ── Recurring events ──────────────────────────────────
   // No literal dates: each event states the rule it repeats on, and
@@ -459,7 +386,7 @@ export const siteConfig = {
       location: 'Freedom Ridge Community Hall, Sacramento',
       category: 'Employment',
       registration: 'walk-in',
-      description: 'Meet 40+ veteran-ready employers hiring on the spot. Bring your resume, or build one with us on site.',
+      description: 'Meet local employers who are hiring. Bring your resume, or build one with us on site.',
     },
     {
       id: 'benefits-clinic',
@@ -526,17 +453,17 @@ export const siteConfig = {
       slug: 'a-new-lease-marcus-road-home',
       schedule: { kind: 'relative', daysAgo: 6 },
       category: 'Housing',
-      title: 'A new lease and a new start: one veteran on the road home',
+      title: 'How Marcus kept his apartment after a three-day notice',
       excerpt:
-        'Two days from an eviction notice, a Marine Corps veteran walked into our lobby. Six weeks later he had keys, a payment plan, and a landlord willing to vouch for him.',
+        'A Marine Corps veteran walked into our lobby with a three-day notice in his pocket. Six weeks later the back rent was paid and the lease was still his.',
       author: 'Janet Okoye, Director of Housing Services',
       readMinutes: 4,
-      image: '/images/housing-hero-tents.webp',
+      image: '/images/trail-cabin.webp',
       body: [
         'Marcus came in on a Thursday afternoon with a three-day notice folded in his jacket pocket. He had been current on rent for four years. Then a scheduling change at work cut his hours, and two months later the arithmetic stopped working.',
         'Our housing navigator did two things that same afternoon. She called the property manager to ask for a hold while a plan came together, and she pulled Marcus into the same-week emergency assistance queue. Neither step required him to prove he deserved help, and neither waited on a completed file.',
-        'Within six weeks, back rent was cleared through our rental assistance fund, his hours were restored with help from a career coach who intervened with his employer, and the property manager agreed to stay in the relationship rather than start over with a new tenant. That last part matters more than people expect: a landlord who has been treated as a partner tends to pick up the phone the next time.',
-        'Marcus is still in the same apartment. He checks in with his navigator once a month, which is standard for everyone who comes through rapid rehousing. Staying housed is not a single event, it is a year of small course corrections after the crisis is over.',
+        'Within six weeks, back rent was cleared through our rental assistance fund, his hours were restored with help from a career coach who intervened with his employer, and the property manager agreed to stay in the relationship rather than start over with a new tenant. A landlord who has been treated as a partner tends to pick up the phone the next time.',
+        'Marcus is still in the same apartment. He checks in with his navigator once a month, which is standard for everyone who comes through rapid rehousing. Most of the work of staying housed happens in the year after the crisis.',
       ],
     },
     {
@@ -545,14 +472,14 @@ export const siteConfig = {
       category: 'Employment',
       title: 'Twelve new employer partners join the hiring network',
       excerpt:
-        'Our employer network crossed 80 partners this quarter, adding trades, logistics, and healthcare employers who interview veterans on site at the monthly job fair.',
+        'Our employer network grew this quarter, adding trades, logistics, and healthcare employers who interview veterans on site at the monthly job fair.',
       author: 'Sam Reyes, Director of Employment Programs',
       readMinutes: 3,
-      image: '/images/employment-hero-training.webp',
+      image: '/images/trail-summit.webp',
       body: [
-        'Twelve employers joined the Freedom Ridge hiring network this quarter, bringing the total past eighty. The new partners skew toward skilled trades, warehouse and logistics operations, and regional healthcare systems, which together account for most of the openings our career team sees filled within thirty days.',
-        'Being a partner is a commitment, not a logo placement. Partners agree to interview qualified veteran candidates on site at the monthly job fair, to give our career coaches direct feedback when a candidate is not selected, and to translate their own job descriptions out of internal jargon so a transitioning service member can tell whether they qualify.',
-        'That feedback loop is the part employers underestimate. When a hiring manager tells a coach exactly why a candidate stalled, the next five candidates arrive better prepared. Over a year, that has moved our thirty-day placement rate more than any single resume workshop.',
+        'Twelve employers joined the Freedom Ridge hiring network this quarter. The new partners skew toward skilled trades, warehouse and logistics operations, and regional healthcare systems, which together account for most of the openings our career team sees filled within thirty days.',
+        'Partners agree to interview qualified veteran candidates on site at the monthly job fair, to give our career coaches direct feedback when a candidate is not selected, and to translate their own job descriptions out of internal jargon so a transitioning service member can tell whether they qualify.',
+        'When a hiring manager tells a coach exactly why a candidate stalled, the next five candidates arrive better prepared. Over a year, that has moved our thirty-day placement rate more than any single resume workshop.',
         'If your company hires in the Sacramento region, the partnership interest form takes about five minutes and there is no cost to join.',
       ],
     },
@@ -562,12 +489,12 @@ export const siteConfig = {
       category: 'Benefits',
       title: 'Claim taking longer than you expected? Here is what to do',
       excerpt:
-        'Waiting on a decision is the hardest part of a VA claim. Our accredited officers explain what actually moves a file forward, and what quietly stalls one.',
+        'Waiting on a decision is the hardest part of a VA claim. Our accredited officers explain what moves a file forward and what stalls one.',
       author: 'Carlos Marrero, Director of Benefits',
       readMinutes: 5,
-      image: '/images/benefits-claims-hero-paperwork.webp',
+      image: '/images/trail-trailhead.webp',
       body: [
-        'The most common question at our benefits clinic is some version of "why is this taking so long?" The honest answer is that most delays trace back to evidence rather than queue position, and evidence is the part you and your service officer can still influence after a claim is filed.',
+        'The most common question at our benefits clinic is some version of "why is this taking so long?" Most delays trace back to evidence rather than queue position, and evidence is the part you and your service officer can still influence after a claim is filed.',
         'Three things reliably stall a file. Missing private medical records, because the VA will request them but will not chase them indefinitely. A missed examination appointment, which can close a claim outright. And a nexus that is implied rather than stated, where the record shows a condition but nothing connects it to service.',
         'Three things reliably help. Submitting private records yourself rather than waiting on a release. Keeping a symptom log with dates, because a reviewer can read a log far faster than a stack of visit notes. And answering VA correspondence inside the stated window even when the answer is "I am still gathering that."',
         'If your claim has been pending longer than the current average for its type, bring the correspondence to a clinic. An accredited officer can read the file status, tell you which of the above applies, and file a Higher-Level Review if a decision came back wrong. There is no charge for any of it, and you never pay a percentage of an award to anyone at Freedom Ridge.',
@@ -579,15 +506,15 @@ export const siteConfig = {
       category: 'Mental Health',
       title: 'Peer support groups expand to four nights a week',
       excerpt:
-        'Demand outgrew the room. Veteran-led groups now run Monday through Thursday, with a dedicated women veterans circle and a new group for caregivers.',
+        'Demand outgrew the room. Veteran-led groups now run Monday through Thursday, with a monthly women veterans circle and a new group for caregivers.',
       author: 'Wayne Foster, Lead Peer Support Specialist',
       readMinutes: 3,
-      image: '/images/mental-health-hero-therapy.webp',
+      image: '/images/trail-lanterns.webp',
       body: [
-        'For most of last year our peer groups met twice a week and the room was full. People were sitting on the radiator. That is a good problem and a real one, because a group that feels crowded stops feeling safe, and a group that does not feel safe stops working.',
-        'Groups now run Monday through Thursday. Monday and Wednesday remain open groups, meaning anyone can walk in without contacting us first. Tuesday is the caregivers group, which is new, and which exists because the person driving a veteran to appointments is carrying something too. Thursday is the women veterans circle.',
+        'For most of last year our peer groups met twice a week and the room was full. People were sitting on the radiator. A group that feels crowded stops feeling safe, and people stop coming.',
+        'Groups now run Monday through Thursday. Monday, Wednesday, and most Thursdays are open groups, meaning anyone can walk in without contacting us first. Tuesday is the caregivers group, which is new, and which exists because the person driving a veteran to appointments is carrying something too. The fourth Thursday of each month is the women veterans circle.',
         'Every group is led by a veteran, not a clinician. Our clinical team is down the hall and available, and a peer leader will walk someone to that door when it is the right call, but the room itself belongs to people who have been where you are sitting.',
-        'There is no intake requirement and no cost. Show up, or call ahead if you would rather someone meet you at the door the first time.',
+        'There is no intake requirement and no cost. Show up to an open group, or call ahead if you would rather someone meet you at the door the first time.',
       ],
     },
     {
@@ -596,13 +523,13 @@ export const siteConfig = {
       category: 'Organization',
       title: 'Where every dollar went last year',
       excerpt:
-        'Our annual report and Form 990 are published in full. Here is the short version: 84 cents of every dollar went directly to veteran programs.',
+        '84 cents of every dollar went directly to veteran programs. Here is where the rest went.',
       author: 'Mei Tanaka, Grants and Development Manager',
       readMinutes: 4,
       image: '/images/about-hero-flag.webp',
       body: [
-        'Every year we publish the full annual report and the Form 990 rather than a summary with the uncomfortable parts removed. Both are linked from the transparency page, and both are worth more of your attention than this article.',
-        'The headline number: 84 cents of every dollar went directly to veteran programs. Nine cents went to fundraising, which is what generates the next year of program funding, and seven cents went to administration, which is what keeps the doors open and the audit clean.',
+        'Every year we publish the full annual report and the Form 990 on the transparency page. This is the short version.',
+        '84 cents of every dollar went directly to veteran programs. Nine cents went to fundraising, which pays for the next year of programs, and seven cents went to administration.',
         'Program spending broke down about as you would expect from the demand we see. Housing assistance was the largest single line, followed by benefits and claims staffing, then mental health services, then employment programs. Housing is expensive because rent is expensive, and because keeping someone housed for a year costs far less than rehousing them twice.',
         'We are audited annually by an independent firm, and our board reviews the budget quarterly in public session. Meeting agendas and approved minutes are posted on the notices page before and after each meeting.',
       ],
@@ -657,7 +584,7 @@ export const siteConfig = {
       role: 'Director of Benefits, VA-Accredited Officer',
       initials: 'CM',
       photo: '/images/team/carlos-marrero.webp',
-      bio: 'A VA-accredited service officer since 2011 who has personally filed more than 1,400 claims. Carlos trains every new officer on the same rule: read the whole file before you touch a form.',
+      bio: 'A VA-accredited service officer since 2011. Carlos trains every new officer on the same rule: read the whole file before you touch a form.',
     },
     {
       name: 'Janet Okoye',
@@ -734,10 +661,10 @@ export const siteConfig = {
   },
 
   values: [
-    { icon: 'ShieldCheck', title: 'No wrong door', text: 'However you reach us, we help. If it is not our program, we will walk you to the one that fits.' },
-    { icon: 'Users', title: 'Veteran-led', text: 'Most of our team has worn the uniform. We lead with lived experience and mutual respect.' },
-    { icon: 'Lock', title: 'Confidential', text: 'Your story stays private. We protect your trust as carefully as your information.' },
-    { icon: 'Handshake', title: 'Whole-person care', text: 'Benefits, housing, work, and health are connected. We treat the whole person, not one form.' },
+    { icon: 'ShieldCheck', title: 'If it is not us, we make the call', text: 'When another agency is the right one, your navigator phones them with you and stays on the line.' },
+    { icon: 'Users', title: 'Veterans run it', text: 'Our director and our lead peer specialist both served, and a veteran leads every support group.' },
+    { icon: 'Lock', title: 'What you tell us stays here', text: 'We share your file only when you sign a release, or when the law requires it.' },
+    { icon: 'Handshake', title: 'One person, not four offices', text: 'Rent, work, health, and benefits affect each other, so one navigator keeps track of all of it for you.' },
   ],
 
   // ── External resource directory (real public resources) ─
@@ -755,7 +682,7 @@ export const siteConfig = {
       items: [
         { name: 'VA.gov', desc: 'Official U.S. Department of Veterans Affairs benefits portal.', url: 'https://www.va.gov/' },
         { name: 'VA Disability Compensation', desc: 'Learn about and apply for disability benefits.', url: 'https://www.va.gov/disability/' },
-        { name: 'eBenefits and My HealtheVet', desc: 'Manage your VA benefits and health records online.', url: 'https://www.myhealth.va.gov/' },
+        { name: 'My HealtheVet on VA.gov', desc: 'Refill prescriptions, message your care team, and see your VA health records.', url: 'https://www.va.gov/my-health/' },
         { name: 'Military Service Records and DD-214', desc: 'Request military service records and replacement discharge paperwork.', url: 'https://www.archives.gov/veterans/military-service-records' },
       ],
     },
@@ -794,9 +721,9 @@ export const siteConfig = {
   ],
 
   ways: [
-    { icon: 'HeartHandshake', title: 'Donate', text: 'Your gift funds free benefits help, emergency housing, and counseling. Every dollar stays local.', href: '/donate/' },
-    { icon: 'Clock', title: 'Volunteer', text: 'Mentor a veteran, staff an event, or lend a professional skill. We have a role that fits your time.', href: '/volunteer/' },
-    { icon: 'Building2', title: 'Partner or hire', text: 'Employers, landlords, and businesses: join our network and open doors for those who served.', href: '/partners/' },
+    { icon: 'HeartHandshake', title: 'Donate', text: 'Pay for benefits help, emergency housing, and counseling in the Sacramento area.', href: '/donate/' },
+    { icon: 'Clock', title: 'Volunteer', text: 'Mentor a veteran, staff an event, or lend a professional skill, for an afternoon or a few hours a month.', href: '/volunteer/' },
+    { icon: 'Building2', title: 'Partner or hire', text: 'Interview veterans, hold a unit for one, or run a supply drive with us.', href: '/partners/' },
   ],
 
   // ── Giving options (donate page) ──────────────────────
@@ -854,7 +781,7 @@ export const siteConfig = {
     {
       icon: 'Briefcase',
       title: 'Employers',
-      text: 'Interview veteran candidates on site at our monthly job fair, and give our coaches honest feedback when a candidate is not selected.',
+      text: 'Interview veteran candidates on site at our monthly job fair, and tell our coaches why when a candidate is not selected.',
       asks: [
         'Commit to interviewing qualified veteran candidates',
         'Send a recruiter to the monthly job fair',
@@ -864,7 +791,7 @@ export const siteConfig = {
     {
       icon: 'Home',
       title: 'Landlords and property managers',
-      text: 'Housing a veteran through our program means guaranteed deposits, a case manager on speed dial, and mediation before problems become evictions.',
+      text: 'Housing a veteran through our program means guaranteed deposits, a case manager you can call, and mediation before a problem becomes an eviction.',
       asks: [
         'Hold a unit for a referred veteran when one comes open',
         'Call our navigator before serving a notice',
@@ -925,7 +852,7 @@ export const siteConfig = {
       when: 'next',
       category: 'agenda',
       summary: 'Quarterly public board meeting covering the budget review, program updates, and a community comment period.',
-      fileUrl: '/documents/notices/2026-08-board-meeting-agenda.pdf',
+      fileUrl: '/documents/notices/board-agenda.pdf',
     },
     {
       id: 'board-minutes',
@@ -934,7 +861,7 @@ export const siteConfig = {
       when: 'latest',
       category: 'agenda',
       summary: 'Approved minutes from the most recent quarterly board meeting, including the budget review and program reports.',
-      fileUrl: '/documents/notices/2026-11-board-meeting-agenda.pdf',
+      fileUrl: '/documents/notices/board-minutes.pdf',
     },
     {
       id: 'advisory-minutes',
@@ -944,7 +871,7 @@ export const siteConfig = {
       when: 'latest',
       category: 'agenda',
       summary: 'Approved minutes from the Community Advisory Board, including updates on the employment partnership pilot.',
-      fileUrl: '/documents/notices/2026-06-advisory-board-minutes.pdf',
+      fileUrl: '/documents/notices/advisory-minutes.pdf',
     },
     {
       id: 'nondiscrimination',
@@ -953,7 +880,7 @@ export const siteConfig = {
       when: 'latest',
       category: 'notice',
       summary: 'Freedom Ridge VRC does not discriminate on the basis of race, color, national origin, sex, age, or disability in its programs and services.',
-      fileUrl: '/documents/notices/2026-nondiscrimination-notice.pdf',
+      fileUrl: '/documents/notices/nondiscrimination.pdf',
     },
     {
       id: 'extended-hours',
@@ -961,8 +888,8 @@ export const siteConfig = {
       schedule: { kind: 'annual', month: 5, day: 1 },
       when: 'latest',
       category: 'notice',
-      summary: 'Walk-in intake is available Saturdays 9:00\u00A0AM to 1:00\u00A0PM by appointment.',
-      fileUrl: '/documents/notices/2026-05-extended-hours-notice.pdf',
+      summary: 'Saturday intake now runs 9:00\u00A0AM to 1:00\u00A0PM, by appointment.',
+      fileUrl: '/documents/notices/extended-hours.pdf',
     },
   ] as SiteNotice[]),
 
@@ -1005,11 +932,6 @@ export const siteConfig = {
     },
   ],
 
-  social: {
-    facebook: 'https://facebook.com/freedomridgevrc',
-    instagram: 'https://instagram.com/freedomridgevrc',
-    linkedin: 'https://linkedin.com/company/freedomridgevrc',
-  },
 };
 
 export type SiteConfig = typeof siteConfig;

@@ -12,7 +12,6 @@ const copy = {
   en: {
     title: 'Search',
     description: 'Search every page of the Freedom Ridge Veterans Resource Center website.',
-    heroLabel: 'Search',
     heroTitle: 'Search this site',
     home: 'Home',
     label: 'Search this site',
@@ -21,7 +20,6 @@ const copy = {
   es: {
     title: 'Buscar',
     description: 'Busque en todas las páginas del sitio web de Freedom Ridge Veterans Resource Center.',
-    heroLabel: 'Buscar',
     heroTitle: 'Buscar en este sitio',
     home: 'Inicio',
     label: 'Buscar en este sitio',
@@ -48,7 +46,6 @@ export default async function SearchPage({ params }: { params: Promise<Params> }
     <PageShell locale={locale} source="src/app/[locale]/search/page.tsx" usesConfig={false}>
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.title, href: `/${locale}/search/` }]}
       />

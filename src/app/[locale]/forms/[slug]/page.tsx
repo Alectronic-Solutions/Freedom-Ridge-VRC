@@ -57,7 +57,7 @@ const copy = {
       </>
     ),
     print: 'Imprimir este formulario',
-    pdf: 'Descargar el PDF (en inglés)',
+    pdf: 'Descargar el PDF',
     newTab: 'se abre en una pestaña nueva',
     pages: (n: number) => (n === 1 ? '1 página' : `${n} páginas`),
     sign: 'Firme y ponga la fecha en el formulario impreso antes de entregarlo.',
@@ -120,10 +120,8 @@ function Field({ field, id }: { field: FieldDef; id: string }) {
 }
 
 /**
- * The accessible HTML version of each downloadable form. The PDFs are drawn
- * by hand and carry no tag structure, so a screen reader cannot read them
- * well; this page is the Section 508 alternative, and the only Spanish
- * version. Fields come from the same JSON the PDF generator reads.
+ * The web version of each form. Its fields come from the same JSON that the
+ * PDF reads (src/lib/documents.ts), so the two always ask the same things.
  */
 export default async function FormPage({ params }: { params: Promise<Params> }) {
   const { locale: l, slug } = await params;
@@ -139,7 +137,6 @@ export default async function FormPage({ params }: { params: Promise<Params> }) 
     <PageShell locale={locale} source="src/app/[locale]/forms/[slug]/page.tsx">
       <PageHero
         locale={locale}
-        label={t.label}
         title={def.title}
         intro={def.subtitle}
         breadcrumb={[

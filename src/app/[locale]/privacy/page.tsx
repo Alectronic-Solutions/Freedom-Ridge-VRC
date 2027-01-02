@@ -13,7 +13,6 @@ const copy = {
     title: 'Privacy Policy',
     description:
       'How Freedom Ridge Veterans Resource Center collects, uses, and protects your information. Your trust and confidentiality come first.',
-    heroLabel: 'Privacy',
     heroTitle: 'Privacy policy',
     heroIntro: 'Your story is yours. This policy explains what we collect, why, and how we protect it.',
     home: 'Home',
@@ -33,7 +32,10 @@ const copy = {
       'Information you share with our benefits, housing, employment, and counseling teams is kept confidential and shared only as needed to deliver services, with your consent, or as required by law.',
     cookiesHeading: 'Cookies, analytics, and tracking',
     cookiesBody:
-      'This site sets no cookies and uses no analytics or third-party trackers. It stores one setting in your browser, your light or dark theme choice, and nothing else. The map on our contact page is loaded from OpenStreetMap, which receives your IP address when the map loads, as any website you visit would.',
+      'This site sets no cookies and uses no analytics or third-party trackers. It stores one setting in your browser, your light or dark theme choice, and nothing else.',
+    chatHeading: 'The chat',
+    chatBody:
+      'When you ask the chat a question, your message and the earlier messages in that conversation are sent to an AI model hosted by Cloudflare, which writes the answer. We do not save the conversation. Please leave out names, Social Security numbers, health details, and anything else private. If you are in crisis, call 988 and press 1, or text 838255.',
     choicesHeading: 'Your choices',
     choicesBody:
       'You may request access to, correction of, or deletion of the personal information you have shared with us at any time by contacting us using the details below.',
@@ -46,7 +48,6 @@ const copy = {
     title: 'Política de Privacidad',
     description:
       'Cómo Freedom Ridge Veterans Resource Center recopila, usa y protege su información. Su confianza y confidencialidad son lo primero.',
-    heroLabel: 'Privacidad',
     heroTitle: 'Política de privacidad',
     heroIntro: 'Su historia le pertenece. Esta política explica qué recopilamos, por qué, y cómo lo protegemos.',
     home: 'Inicio',
@@ -66,7 +67,10 @@ const copy = {
       'La información que comparte con nuestros equipos de beneficios, vivienda, empleo y consejería se mantiene confidencial y se comparte solo según sea necesario para brindar los servicios, con su consentimiento, o según lo exija la ley.',
     cookiesHeading: 'Cookies y análisis',
     cookiesBody:
-      'Este sitio no usa cookies, ni análisis, ni rastreadores de terceros. Guarda una sola preferencia en su navegador, el tema claro u oscuro que eligió, y nada más. El mapa de nuestra página de contacto se carga desde OpenStreetMap, que recibe su dirección IP cuando el mapa se carga, como lo haría cualquier sitio web que visite.',
+      'Este sitio no usa cookies, ni análisis, ni rastreadores de terceros. Guarda una sola preferencia en su navegador, el tema claro u oscuro que eligió, y nada más.',
+    chatHeading: 'El chat',
+    chatBody:
+      'Cuando le hace una pregunta al chat, su mensaje y los anteriores de esa conversación se envían a un modelo de IA alojado por Cloudflare, que escribe la respuesta. No guardamos la conversación. Por favor no incluya nombres, números de Seguro Social, datos de salud ni nada privado. Si está en crisis, llame al 988 y oprima 1, o envíe un texto al 838255.',
     choicesHeading: 'Sus opciones',
     choicesBody:
       'Puede solicitar acceso, corrección o eliminación de la información personal que ha compartido con nosotros en cualquier momento, contactándonos con los datos a continuación.',
@@ -96,7 +100,6 @@ export default async function PrivacyPage({ params }: { params: Promise<Params> 
     <PageShell locale={locale} source="src/app/[locale]/privacy/page.tsx" usesConfig={false}>
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.privacy, href: `/${locale}/privacy/` }]}
@@ -111,6 +114,7 @@ export default async function PrivacyPage({ params }: { params: Promise<Params> 
             { id: 'use', label: t.useHeading },
             { id: 'confidentiality', label: t.confidentialityHeading },
             { id: 'cookies', label: t.cookiesHeading },
+            { id: 'chat', label: t.chatHeading },
             { id: 'choices', label: t.choicesHeading },
             { id: 'contact', label: t.contactHeading },
           ]}
@@ -131,6 +135,9 @@ export default async function PrivacyPage({ params }: { params: Promise<Params> 
 
         <h2 id="cookies">{t.cookiesHeading}</h2>
         <p>{t.cookiesBody}</p>
+
+        <h2 id="chat">{t.chatHeading}</h2>
+        <p>{t.chatBody}</p>
 
         <h2 id="choices">{t.choicesHeading}</h2>
         <p>{t.choicesBody}</p>

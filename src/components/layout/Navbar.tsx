@@ -95,10 +95,11 @@ export default function Navbar() {
     return () => document.removeEventListener('pointerdown', onDown);
   }, [openGroup]);
 
-  // Move focus into the panel on open, and back to the toggle button on close.
+  // Move focus into the panel on open, and back to the toggle button on close. The panel itself takes it, not
+  // the search box at its top: focusing a text box brings up a phone keyboard over the menu.
   useEffect(() => {
     if (open) {
-      menuPanelRef.current?.querySelector<HTMLElement>('input, a, button')?.focus();
+      menuPanelRef.current?.focus();
     } else if (wasOpenRef.current) {
       menuBtnRef.current?.focus();
     }
@@ -199,9 +200,9 @@ export default function Navbar() {
             aria-hidden="true"
             style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, lineHeight: 1.05, color: 'var(--text-primary)', letterSpacing: '0.01em' }}
           >
-            Freedom Ridge
+            Freedom Ridge{' '}
             <span className="navbar-brand-sub" style={{ fontWeight: 700, color: 'var(--accent-500)' }}>
-              VETERANS RESOURCE CENTER
+              Veterans Resource Center
             </span>
           </span>
         </Link>
@@ -281,7 +282,7 @@ export default function Navbar() {
       <div className="flag-rule" aria-hidden="true" />
 
       {open && (
-        <div ref={menuPanelRef} id="mobile-menu" className="nav-mobile-panel">
+        <div ref={menuPanelRef} tabIndex={-1} id="mobile-menu" className="nav-mobile-panel">
           <Form action={localizedHref(locale, '/search/')} className="nav-mobile-search" role="search">
             <label htmlFor="mobile-search" className="sr-only">{t.searchLabel}</label>
             <input id="mobile-search" name="q" type="search" className="field" placeholder={t.searchLabel} />

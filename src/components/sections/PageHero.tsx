@@ -10,7 +10,6 @@ const breadcrumbLabel = { en: 'Breadcrumb', es: 'Ruta de navegación' } as const
 /** Standard inner-page header. Renders the page's single <h1>. */
 export default function PageHero({
   locale = 'en',
-  label,
   title,
   intro,
   breadcrumb,
@@ -18,7 +17,6 @@ export default function PageHero({
   imagePosition,
 }: {
   locale?: Locale;
-  label: string;
   title: string;
   intro?: string;
   breadcrumb?: { label: string; href: string }[];
@@ -55,13 +53,13 @@ export default function PageHero({
       )}
       {image && (
         /* Above the fold on every inner page, so this is the LCP element:
-           eager + high priority rather than lazy. factor 0: inner pages are
-           task pages and stay still, the way .gov hub pages do. Parallax is
-           kept for a few homepage bands only. */
+           eager + high priority rather than lazy. factor 0 turns the script
+           off: the drift here is CSS alone (`.page-header-photo .pp-img`). */
         <ParallaxPhoto
           {...responsiveImage(image)}
           position={imagePosition}
-          scrimOpacity={0.8}
+          scrim="var(--header-scrim)"
+          scrimOpacity={1}
           factor={0}
           priority
         />
@@ -90,13 +88,11 @@ export default function PageHero({
             </ol>
           </nav>
         )}
-        <p className={image ? 'section-label on-photo' : 'section-label'}>{label}</p>
-        <h1 style={{ fontSize: 'clamp(2.1rem, 4.6vw, 3.2rem)', fontWeight: 700, lineHeight: 1.08, marginBottom: 18, maxWidth: 800, color: image ? '#F4EFE3' : undefined }}>
+        <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', fontWeight: 700, lineHeight: 1.04, marginBottom: 20, maxWidth: 800, color: image ? '#F4EFE3' : undefined }}>
           {title}
         </h1>
-        <div aria-hidden="true" style={{ width: 72, height: 4, background: 'var(--flag-red)', marginBottom: intro ? 20 : 0 }} />
         {intro && (
-          <p style={{ fontSize: 18, color: image ? 'rgba(244,239,227,0.88)' : 'var(--text-muted)', maxWidth: 640, margin: 0, lineHeight: 1.6 }}>{intro}</p>
+          <p style={{ fontSize: 'clamp(18px, 1.6vw, 21px)', color: image ? 'rgba(244,239,227,0.88)' : 'var(--text-muted)', maxWidth: 640, margin: 0, lineHeight: 1.6 }}>{intro}</p>
         )}
       </div>
     </section>

@@ -19,7 +19,7 @@ export type AcrRow = {
   remarks: { en: string; es: string };
 };
 
-export const acrEvaluated = { en: 'September 2026', es: 'septiembre de 2026' };
+export const acrEvaluated = { en: 'January 2027', es: 'enero de 2027' };
 
 export const acrStatusLabel: Record<AcrStatus, { en: string; es: string }> = {
   supports: { en: 'Supports', es: 'Compatible' },
@@ -34,16 +34,16 @@ export const acrRows: AcrRow[] = [
     id: '1.1.1', level: 'A', status: 'supports',
     name: { en: 'Non-text Content', es: 'Contenido no textual' },
     remarks: {
-      en: 'Meaningful images have text alternatives. Decorative photos, icons, and the background video are hidden from assistive technology.',
-      es: 'Las imágenes con significado tienen texto alternativo. Las fotos decorativas, los íconos y el video de fondo se ocultan a la tecnología de asistencia.',
+      en: 'Meaningful images have text alternatives. Decorative photos and icons are hidden from assistive technology.',
+      es: 'Las imágenes con significado tienen texto alternativo. Las fotos decorativas y los íconos se ocultan a la tecnología de asistencia.',
     },
   },
   {
     id: '1.2.1', level: 'A', status: 'supports',
     name: { en: 'Audio-only and Video-only (Prerecorded)', es: 'Solo audio y solo video (grabado)' },
     remarks: {
-      en: 'The only video is a silent, decorative background on the homepage. It carries no information and can be paused.',
-      es: 'El único video es un fondo decorativo y sin sonido en la página de inicio. No transmite información y se puede pausar.',
+      en: 'The site has no audio. The only video is a silent, decorative film of a waving flag at the top of the homepage. It carries no information and is hidden from screen readers.',
+      es: 'El sitio no tiene audio. El único video es una película muda y decorativa de una bandera ondeando al inicio de la página principal. No contiene información y está oculta para los lectores de pantalla.',
     },
   },
   {
@@ -57,11 +57,11 @@ export const acrRows: AcrRow[] = [
     remarks: { en: 'No prerecorded video with information in it.', es: 'No hay video grabado que contenga información.' },
   },
   {
-    id: '1.3.1', level: 'A', status: 'partial',
+    id: '1.3.1', level: 'A', status: 'supports',
     name: { en: 'Info and Relationships', es: 'Información y relaciones' },
     remarks: {
-      en: 'Web pages use real headings, lists, tables, landmarks, and labelled form groups. The downloadable PDFs are not tagged, so their structure is not available to screen readers. Every form has an accessible web version, and any document is available in another format on request.',
-      es: 'Las páginas web usan encabezados, listas, tablas, regiones y grupos de formulario con etiquetas reales. Los PDF descargables no están etiquetados, así que su estructura no está disponible para los lectores de pantalla. Cada formulario tiene una versión web accesible, y cualquier documento está disponible en otro formato si lo pide.',
+      en: 'Web pages use real headings, lists, tables, landmarks, and labelled form groups. The downloadable PDFs are tagged to PDF/UA-1, with headings, lists, and named form fields, and every form also has a web version.',
+      es: 'Las páginas web usan encabezados, listas, tablas, regiones y grupos de formulario con etiquetas reales. Los PDF descargables están etiquetados según PDF/UA-1, con encabezados, listas y campos con nombre, y cada formulario también tiene una versión web.',
     },
   },
   {
@@ -91,8 +91,8 @@ export const acrRows: AcrRow[] = [
     id: '2.1.1', level: 'A', status: 'supports',
     name: { en: 'Keyboard', es: 'Teclado' },
     remarks: {
-      en: 'Every link, menu, dialog, filter, carousel control, and form field works with the keyboard alone.',
-      es: 'Cada enlace, menú, cuadro de diálogo, filtro, control del carrusel y campo de formulario funciona solo con el teclado.',
+      en: 'Every link, menu, dialog, filter, chat control, and form field works with the keyboard alone.',
+      es: 'Cada enlace, menú, cuadro de diálogo, filtro, control del chat y campo de formulario funciona solo con el teclado.',
     },
   },
   {
@@ -117,8 +117,8 @@ export const acrRows: AcrRow[] = [
     id: '2.2.2', level: 'A', status: 'supports',
     name: { en: 'Pause, Stop, Hide', es: 'Poner en pausa, detener, ocultar' },
     remarks: {
-      en: 'The background video and the testimonial carousel each have a pause button, and both stay still when the device is set to reduce motion. No text rotates on its own.',
-      es: 'El video de fondo y el carrusel de testimonios tienen un botón de pausa, y ambos se quedan quietos cuando el dispositivo pide reducir el movimiento. Ningún texto rota por sí solo.',
+      en: 'Three pictures move on their own: the flag film at the top of the homepage, the ridge at night further down it, and the flag near the end of most pages. Each has a "Pause motion" button beside it that stops all of them on every page. None moves when the device is set to reduce motion.',
+      es: 'Tres imágenes se mueven por sí solas: la película de la bandera al inicio de la página principal, la montaña de noche más abajo y la bandera cerca del final de la mayoría de las páginas. Cada una tiene al lado un botón "Pausar movimiento" que detiene todas en todas las páginas. Ninguna se mueve si el dispositivo está configurado para reducir el movimiento.',
     },
   },
   {
@@ -149,7 +149,7 @@ export const acrRows: AcrRow[] = [
   {
     id: '2.5.1', level: 'A', status: 'supports',
     name: { en: 'Pointer Gestures', es: 'Gestos del puntero' },
-    remarks: { en: 'Nothing needs a multi-finger or path gesture. The map also has zoom buttons.', es: 'Nada requiere gestos con varios dedos o trazos. El mapa también tiene botones de zoom.' },
+    remarks: { en: 'Nothing needs a multi-finger or path gesture.', es: 'Nada requiere gestos con varios dedos o trazos.' },
   },
   {
     id: '2.5.2', level: 'A', status: 'supports',
@@ -301,7 +301,7 @@ export const acrRows: AcrRow[] = [
   {
     id: '2.5.7', level: 'AA', status: 'na',
     name: { en: 'Dragging Movements', es: 'Movimientos de arrastre' },
-    remarks: { en: 'Nothing needs dragging. The map can also be moved with its buttons and the keyboard.', es: 'Nada requiere arrastrar. El mapa también se puede mover con sus botones y el teclado.' },
+    remarks: { en: 'Nothing needs dragging.', es: 'Nada requiere arrastrar.' },
   },
   {
     id: '2.5.8', level: 'AA', status: 'supports',

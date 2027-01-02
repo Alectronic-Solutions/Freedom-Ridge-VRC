@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { getSiteConfig, type Locale } from '@/lib/i18n';
 import Alert from '@/components/ui/Alert';
-import { CheckCircle2, Send } from 'lucide-react';
+import ThankYou from '@/components/ui/ThankYou';
+import { Send } from 'lucide-react';
 
 type Errors = { name?: string; email?: string; message?: string };
 
@@ -14,18 +15,12 @@ const dict = {
     emailRequired: 'Please enter an email so we can reach you.',
     emailInvalid: 'Please enter a valid email address.',
     messageRequired: 'Please tell us briefly how we can help.',
-    demoTag: 'Demo site',
-    demoTitle: 'Thank you for reaching out',
-    demoBody1a: 'This is a demo site, so your message was',
-    demoBody1b: 'not',
-    demoBody1c: 'sent and nothing was saved. To talk to someone, call',
-    demoBody1d: 'or email',
-    demoBody2a: 'In a crisis, the',
-    demoBody2b: 'is real and staffed 24/7: dial',
-    demoBody2c: 'or text',
+    crisisA: 'In a crisis, the',
+    crisisB: 'is real and staffed 24/7: dial',
+    crisisC: 'or text',
     intro1: 'Fields marked "required" must be filled in.',
     intro2: 'Note:',
-    intro3: 'this is a demonstration site, so this form does not send anywhere. To reach us for real, call',
+    intro3: 'this is a demonstration site, so this form does not send anywhere. The sample phone number is',
     nameLabel: 'Full name (required)',
     emailLabel: 'Email (required)',
     phoneLabel: 'Phone (optional)',
@@ -45,18 +40,12 @@ const dict = {
     emailRequired: 'Por favor ingrese un correo electrónico para poder contactarlo.',
     emailInvalid: 'Por favor ingrese una dirección de correo electrónico válida.',
     messageRequired: 'Por favor cuéntenos brevemente cómo podemos ayudarle.',
-    demoTag: 'Sitio de demostración',
-    demoTitle: 'Gracias por comunicarse con nosotros',
-    demoBody1a: 'Este es un sitio de demostración, así que su mensaje',
-    demoBody1b: 'no',
-    demoBody1c: 'se envió y no se guardó nada. Para hablar con alguien, llame al',
-    demoBody1d: 'o escriba a',
-    demoBody2a: 'En caso de crisis, la',
-    demoBody2b: 'es real y está disponible las 24 horas: marque',
-    demoBody2c: 'o envíe un mensaje de texto al',
+    crisisA: 'En caso de crisis, la',
+    crisisB: 'es real y está disponible las 24 horas: marque',
+    crisisC: 'o envíe un mensaje de texto al',
     intro1: 'Los campos marcados "obligatorio" deben completarse.',
     intro2: 'Nota:',
-    intro3: 'este es un sitio de demostración, por lo que este formulario no se envía a ningún lugar. Para contactarnos de verdad, llame al',
+    intro3: 'este es un sitio de demostración, por lo que este formulario no se envía a ningún lugar. El teléfono de muestra es',
     nameLabel: 'Nombre completo (obligatorio)',
     emailLabel: 'Correo electrónico (obligatorio)',
     phoneLabel: 'Teléfono (opcional)',
@@ -78,7 +67,6 @@ export default function ContactForm({ locale }: { locale: Locale }) {
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
   const { crisisLine } = siteConfig;
-  const successRef = useRef<HTMLDivElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   // Bumped on every failed submit so the summary takes focus even when the
   // same set of errors comes back twice.
@@ -87,12 +75,6 @@ export default function ContactForm({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (attempt > 0) summaryRef.current?.focus();
   }, [attempt]);
-
-  // The form unmounts on success, which would drop keyboard focus to <body>.
-  // Land it on the thank-you card instead so it gets read out.
-  useEffect(() => {
-    if (submitted) successRef.current?.focus();
-  }, [submitted]);
 
   function validate(form: HTMLFormElement): Errors {
     const next: Errors = {};
@@ -117,47 +99,17 @@ export default function ContactForm({ locale }: { locale: Locale }) {
       setAttempt((n) => n + 1);
       return;
     }
-    // DEMO: this is a static export with no backend, so nothing is transmitted
-    // or stored. The success state says so plainly rather than promising a
-    // follow-up that cannot happen. Swap in a real endpoint (a Formspree action
-    // on the <form>, say) and this whole branch goes away.
+    // A static export with no backend: nothing is sent or stored, and the thank-you window says so.
+    // Swap in a real endpoint here for a live site.
+    form.reset();
     setSubmitted(true);
-  }
-
-  if (submitted) {
-    return (
-      <div
-        ref={successRef}
-        tabIndex={-1}
-        className="card"
-        role="status"
-        style={{ padding: 'clamp(22px, 5vw, 32px) clamp(20px, 5vw, 28px)', textAlign: 'center' }}
-      >
-        <CheckCircle2 size={40} aria-hidden="true" style={{ color: 'var(--accent-500)', marginBottom: 12 }} />
-        <p className="section-label">{t.demoTag}</p>
-        <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{t.demoTitle}</h3>
-        <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: '0 0 12px' }}>
-          {t.demoBody1a} <strong>{t.demoBody1b}</strong> {t.demoBody1c}{' '}
-          <a href={`tel:${siteConfig.phoneHref}`} className="prose-link">{siteConfig.phone}</a> {t.demoBody1d}{' '}
-          <a href={`mailto:${siteConfig.email}`} className="prose-link">{siteConfig.email}</a>.
-        </p>
-        <p style={{ fontSize: 15, color: 'var(--text-muted)', margin: 0 }}>
-          {t.demoBody2a} {crisisLine.label} {t.demoBody2b}{' '}
-          <span className="nowrap">
-            <a href={`tel:${crisisLine.callHref}`} className="prose-link">{crisisLine.call}</a>{' '}
-            {crisisLine.callNote},
-          </span>{' '}
-          {t.demoBody2c}{' '}
-          <a href={`sms:${crisisLine.text}`} className="prose-link">{crisisLine.text}</a>.
-        </p>
-      </div>
-    );
   }
 
   const errorList = (Object.keys(errors) as (keyof Errors)[]).filter((k) => errors[k]);
   const fieldLabel: Record<keyof Errors, string> = { name: t.nameLabel, email: t.emailLabel, message: t.messageLabel };
 
   return (
+    <>
     <form onSubmit={onSubmit} noValidate aria-describedby="form-intro">
       {errorList.length > 0 && (
         <div ref={summaryRef} tabIndex={-1} className="error-summary">
@@ -251,5 +203,16 @@ export default function ContactForm({ locale }: { locale: Locale }) {
         </button>
       </div>
     </form>
+    {/* Someone in a crisis may have just typed it here, so the real number stands in the window too. */}
+    <ThankYou open={submitted} onClose={() => setSubmitted(false)} lang={locale}>
+      <p className="thanks-note">
+        {t.crisisA} {crisisLine.label} {t.crisisB}{' '}
+        <span className="nowrap">
+          <a href={`tel:${crisisLine.callHref}`}>{crisisLine.call}</a> {crisisLine.callNote},
+        </span>{' '}
+        {t.crisisC} <a href={`sms:${crisisLine.text}`}>{crisisLine.text}</a>.
+      </p>
+    </ThankYou>
+    </>
   );
 }

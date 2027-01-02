@@ -10,7 +10,6 @@ const copy = {
   en: {
     title: 'Language Help',
     description: 'Free interpreters and translated documents at Freedom Ridge Veterans Resource Center, in Spanish, Chinese, Vietnamese, Russian, Tagalog, Hmong, Punjabi, and more.',
-    heroLabel: 'Language help',
     heroTitle: 'Free help in your language',
     heroIntro: 'You can get an interpreter or a translated document at no cost. Tell us the language you need when you call or visit.',
     home: 'Home',
@@ -34,7 +33,6 @@ const copy = {
   es: {
     title: 'Ayuda con el Idioma',
     description: 'Intérpretes y documentos traducidos gratis en Freedom Ridge Veterans Resource Center, en español, chino, vietnamita, ruso, tagalo, hmong, punyabí y más.',
-    heroLabel: 'Ayuda con el idioma',
     heroTitle: 'Ayuda gratuita en su idioma',
     heroIntro: 'Puede recibir un intérprete o un documento traducido sin costo. Díganos qué idioma necesita cuando llame o nos visite.',
     home: 'Inicio',
@@ -98,7 +96,6 @@ export default async function LanguageAssistancePage({ params }: { params: Promi
     <PageShell locale={locale} source="src/app/[locale]/language-assistance/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.title, href: `/${locale}/language-assistance/` }]}

@@ -1,20 +1,28 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/layout/PageShell';
 import PageHero from '@/components/sections/PageHero';
-import ServicesScroll from '@/components/sections/ServicesScroll';
-import { HowWeHelp, CTASection } from '@/components/sections/Sections';
+import ServicesList from '@/components/sections/ServicesList';
+import { CTASection } from '@/components/sections/Sections';
+import { responsiveImage } from '@/lib/images';
 import type { Locale } from '@/lib/i18n';
 
 type Params = { locale: string };
+
+/* One stop on the ridge trail for each service, the same four the homepage walks past. */
+const SERVICE_PHOTOS = {
+  'benefits-claims': responsiveImage('/images/trail-trailhead.webp'),
+  housing: responsiveImage('/images/trail-cabin.webp'),
+  employment: responsiveImage('/images/trail-summit.webp'),
+  'mental-health': responsiveImage('/images/trail-lanterns.webp'),
+};
 
 const copy = {
   en: {
     title: 'Services for Veterans',
     description:
       'Free help for veterans and military families: VA benefits and claims, housing and homelessness, employment and training, and mental health and wellness.',
-    heroLabel: 'Services',
-    heroTitle: 'Support for every part of the journey home',
-    heroIntro: 'From filing a VA claim to finding a home, landing a job, or finding someone to talk to, our services work together so you never face the system alone.',
+    heroTitle: 'Claims, housing, work, and counseling',
+    heroIntro: 'Four programs, all free. One navigator can set you up with more than one at the same time.',
     home: 'Home',
     services: 'Services',
   },
@@ -22,9 +30,8 @@ const copy = {
     title: 'Servicios para Veteranos',
     description:
       'Ayuda gratuita para veteranos y familias militares: beneficios y reclamos del VA, vivienda y personas sin hogar, empleo y capacitación, y salud mental y bienestar.',
-    heroLabel: 'Servicios',
-    heroTitle: 'Apoyo para cada parte del camino a casa',
-    heroIntro: 'Desde presentar un reclamo del VA hasta encontrar una vivienda, conseguir un empleo, o encontrar con quién hablar, nuestros servicios trabajan juntos para que nunca enfrente el sistema solo.',
+    heroTitle: 'Reclamos, vivienda, empleo y consejería',
+    heroIntro: 'Cuatro programas, todos gratuitos. Un mismo navegador puede inscribirle en más de uno a la vez.',
     home: 'Inicio',
     services: 'Servicios',
   },
@@ -48,14 +55,12 @@ export default async function ServicesPage({ params }: { params: Promise<Params>
     <PageShell locale={locale} source="src/app/[locale]/services/page.tsx">
       <PageHero
         locale={locale}
-        label={t.heroLabel}
         title={t.heroTitle}
         intro={t.heroIntro}
         breadcrumb={[{ label: t.home, href: `/${locale}/` }, { label: t.services, href: `/${locale}/services/` }]}
         image="/images/services-hero-road.webp"
       />
-      <ServicesScroll locale={locale} compact />
-      <HowWeHelp locale={locale} />
+      <ServicesList locale={locale} compact photos={SERVICE_PHOTOS} />
       <CTASection locale={locale} />
     </PageShell>
   );

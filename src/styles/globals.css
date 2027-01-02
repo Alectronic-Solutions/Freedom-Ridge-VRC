@@ -10,6 +10,9 @@
    Contrast verified for WCAG 2.1 AA in BOTH themes.
    ============================================================ */
 :root {
+  --rule-strong: #2b3650;
+  --line-soft: linear-gradient(90deg, var(--border-mid), var(--border-subtle) 50%, transparent);
+  --rule-soft: linear-gradient(90deg, var(--rule-strong) 48px, var(--border-mid) 48px, transparent);
   /* Horizontal page gutter. Every section reads this instead of a hardcoded
      24px, so one variable narrows the whole site on small phones. */
   --gutter: 24px;
@@ -74,7 +77,6 @@
 
   --font-heading:   var(--font-zilla-slab), Georgia, 'Times New Roman', serif;
   --font-body:      var(--font-public-sans), system-ui, sans-serif;
-  --font-stencil:   var(--font-black-ops-one), var(--font-zilla-slab), Georgia, serif; /* stencilled ID numerals */
 
   /* Elevation: soft navy-tinted drop shadows, deepen on hover/active states. */
   --shadow-sm: 0 1px 2px rgba(23,35,63,0.06), 0 4px 12px rgba(23,35,63,0.07);
@@ -83,6 +85,9 @@
 }
 
 .dark {
+  --rule-strong: #8fa0bf;
+  --line-soft: linear-gradient(90deg, var(--border-mid), var(--border-subtle) 50%, transparent);
+  --rule-soft: linear-gradient(90deg, var(--rule-strong) 48px, var(--border-mid) 48px, transparent);
   --bg-primary:     #14203A; /* navy field */
   --bg-secondary:   #1B2A48;
   --bg-tertiary:    #223357;
@@ -139,7 +144,7 @@ html { scroll-behavior: smooth; }
 /* Keep anything scrolled or tabbed into view clear of the sticky navbar
    (WCAG 2.2 SC 2.4.11 Focus Not Obscured). Covers in-page anchors, the
    "On this page" links, and sequential focus navigation. */
-html { scroll-padding-top: 92px; }
+html { scroll-padding: 92px 0 4rem; } /* the chat link is at the bottom */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Safety net so a single over-wide child never turns the whole site into a
@@ -247,32 +252,22 @@ summary:focus-visible,
 
 /* Service-ribbon rule: red bar over a thin navy bar. */
 .flag-rule {
-  height: 5px;
+  position: relative;
+  height: 6px;
   width: 100%;
-  background: linear-gradient(to bottom, var(--flag-red) 0 3px, var(--flag-navy) 3px 5px);
+  background: linear-gradient(to bottom, var(--flag-red) 0 3px, var(--flag-navy) 3px 6px);
 }
 
-/* Star row accent (SVG stars are placed in markup; this just spaces them). */
-.stars-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--flag-red);
-}
-.dark .stars-row { color: var(--accent-400); }
-
-/* Heritage section label: red chevron tick + uppercase slab. */
+/* Heritage section label: red chevron tick + slab. */
 .section-label {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   font-size: 13.5px;
   color: var(--accent-500);
-  letter-spacing: 0.18em;
   font-weight: 700;
   margin-bottom: 16px;
   font-family: var(--font-heading);
-  text-transform: uppercase;
 }
 /* Label sitting on a photo behind a navy scrim. The scrim is translucent, so
    the effective backdrop depends on the photo: the red #EA6A5C we use on flat
@@ -303,50 +298,6 @@ summary:focus-visible,
   clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%, 50% 50%);
 }
 
-/* Section edge: an engraved boundary between stacked sections.
-   A hairline that dissolves toward both page edges (so it never dead-ends at
-   the viewport) sitting on a soft tonal feather, which turns the parchment-to-
-   parchment tonal step into a fold instead of a seam. Both layers are linear
-   gradients on one pseudo-element: no radial glow, per the identity rules.
-   `.section-edge` draws both edges; `.section-edge-top` / `.section-edge-bottom`
-   draw one. Reach for a single-edge variant whenever the neighbour already draws
-   a line of its own (`.page-header` has a border-bottom, for instance) or when
-   rolling this across consecutive sections, so a shared boundary gets one
-   hairline rather than two adjacent 1px lines stacking into a 2px one. */
-.section-edge,
-.section-edge-top,
-.section-edge-bottom { position: relative; }
-
-.section-edge::before,
-.section-edge-top::before,
-.section-edge::after,
-.section-edge-bottom::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0;
-  height: 56px;
-  pointer-events: none;
-  background-repeat: no-repeat;
-  /* layer 1 = the hairline, layer 2 = the feather */
-  background-size: 100% 1px, 100% 100%;
-}
-.section-edge::before,
-.section-edge-top::before {
-  top: 0;
-  background-image:
-    linear-gradient(to right, transparent, var(--border-mid) 20%, var(--border-mid) 80%, transparent),
-    linear-gradient(to bottom, var(--edge-feather), transparent);
-  background-position: top left, top left;
-}
-.section-edge::after,
-.section-edge-bottom::after {
-  bottom: 0;
-  background-image:
-    linear-gradient(to right, transparent, var(--border-mid) 20%, var(--border-mid) 80%, transparent),
-    linear-gradient(to top, var(--edge-feather), transparent);
-  background-position: bottom left, bottom left;
-}
-
 /* Subtle diagonal service-stripe texture for navy fields (flat, intentional). */
 .field-navy {
   background-color: var(--flag-navy);
@@ -360,66 +311,78 @@ summary:focus-visible,
   color: #F4EFE3;
 }
 
-/* Hero video background: three clips crossfading behind the hero copy.
-   Sits above the .field-navy fill (z 0) and below the hero content (z 1). */
-.hero-video-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-/* Oversized inner layer that translates on scroll for the parallax effect.
-   Extends 25% above (top -25%, height 150%) so the JS can shift the clips
-   down by up to 25% of the hero height without exposing a gap at the edges. */
-.hero-video-parallax {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -25%;
-  height: 150%;
-  will-change: transform;
-}
-.hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 1.2s ease;
-  will-change: opacity;
-}
-/* Cinematic scrim: full navy wash so cream text stays readable, deepened
-   toward the left/bottom text column by an overlaid gradient. */
-.hero-video-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(23, 35, 63, 0.86) 0%,
-      rgba(23, 35, 63, 0.7) 42%,
-      rgba(23, 35, 63, 0.5) 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(23, 35, 63, 0.78) 0%,
-      rgba(23, 35, 63, 0.4) 55%,
-      rgba(23, 35, 63, 0.55) 100%
-    );
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-video { transition: none; }
-}
-
-/* Process section: faded parallax photo behind the "how we help" cards.
-   Same oversized-layer trick as .hero-video-parallax so the JS-driven
-   translate never exposes an edge; background-size: cover + center keeps
-   the crop correct at every viewport width, including narrow mobile. */
-.process-section-wrap {
+/* Homepage hero: a film of the flag over a still of its first frame. Words sit left of it
+   from 1024px. Below that the picture follows the buttons and fades in from the navy. */
+.hero {
   position: relative;
   overflow: hidden;
+  background: #030b1c;
+  color: #F4EFE3;
+  display: flex;
+  flex-direction: column;
 }
+.hero-pic { order: 1; }
+.hero-pic picture { display: contents; }
+.hero-pic img { display: block; width: 100%; height: auto; }
+.hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s; }
+.hero-film[data-on] { opacity: 1; }
+.hero-words { position: relative; width: 100%; max-width: calc(1152px + 2 * var(--gutter)); padding: 44px var(--gutter) 8px; }
+.hero-words h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); font-weight: 700; line-height: 1.05; color: #F4EFE3; margin: 0 0 20px; max-width: 12em; }
+.hero-words > p { font-size: clamp(17px, 2vw, 19px); line-height: 1.6; color: #D3DAE8; margin: 0 0 30px; max-width: 33em; }
+@media (max-width: 1023px) {
+  .hero-pic { position: relative; }
+  .hero-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #030b1c 0, rgba(3, 11, 28, 0) 34%); }
+  .hero-words { z-index: 1; }
+}
+@media (min-width: 1024px) {
+  .hero { min-height: clamp(520px, 74vh, 760px); justify-content: center; }
+  /* The flag flies right of the words, so the film keeps the right side and its sky melts into the navy. */
+  .hero-pic { position: absolute; inset: 0 0 0 auto; width: 74%; }
+  .hero-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-pic img, .hero-film { object-position: 0 40%; }
+  .hero-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #030b1c 1%, rgba(3, 11, 28, 0.8) 24%, rgba(3, 11, 28, 0.25) 46%, rgba(3, 11, 28, 0) 64%); }
+  .hero-words { padding-top: 64px; padding-bottom: 64px; }
+  .hero-words h1, .hero-words > p { max-width: min(33rem, 52%); }
+}
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .hero-words h1 { font-size: clamp(2.3rem, 4.6vw, 3rem); }
+}
+
+/* The trail: how getting help works, as a walk up the ridge at dusk. Always as dark
+   as the picture, in both themes, so its inks are fixed too. */
+.trail { background: #0b1322; color: #F4EFE3; }
+.trail-head { max-width: calc(1152px + 2 * var(--gutter)); padding: clamp(52px, 8vw, 92px) var(--gutter) clamp(28px, 4vw, 44px); }
+.trail-head h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; margin: 0 0 12px; color: inherit; max-width: 16em; }
+.trail-head p { font-size: clamp(17px, 2vw, 19px); margin: 0; max-width: 34em; color: #D3DAE8; }
+.trail-stage { display: none; }
+.trail-stops { list-style: none; margin: 0; padding: 0; }
+.trail-stop img { display: block; width: 100%; height: auto; }
+.trail-stop .section-inner { padding: 0 var(--gutter); }
+.trail-words { padding: 22px 0 44px; }
+.trail-words h3 { font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.12; margin: 0 0 10px; color: #F4EFE3; display: flex; gap: 0.5em; align-items: baseline; }
+.trail-num { color: #F2B35E; }
+.trail-words p { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; margin: 0; color: #D3DAE8; max-width: 30em; }
+@media (min-width: 600px) {
+  .trail-stop { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .trail-stop:nth-child(even) .section-inner { padding-left: max(var(--gutter), calc((100vw - 1152px) / 2)); }
+  .trail-stop:nth-child(even) img { order: 1; }
+}
+@media (min-width: 900px) {
+  .trail[data-live] .trail-walk { position: relative; }
+  .trail[data-live] .trail-stage { display: block; position: sticky; top: 76px; height: calc(100vh - 76px); overflow: hidden; }
+  .trail[data-live] .trail-stage canvas { display: block; width: 100%; height: 100%; }
+  .trail[data-live] .trail-still { display: block; position: sticky; bottom: 16px; height: 0; z-index: 2; }
+  .trail-still .still-button { position: absolute; bottom: 0; left: 50%; translate: -50% 0; }
+  /* Dusk behind the words: dark where they sit, gone before the stop. */
+  .trail[data-live] .trail-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0b1322 0, rgba(11, 19, 34, 0) 120px, rgba(11, 19, 34, 0) calc(100% - 120px), #0b1322 100%), linear-gradient(90deg, rgba(11, 19, 34, 0.9) 24%, rgba(11, 19, 34, 0.72) 38%, rgba(11, 19, 34, 0) 58%); }
+  .trail[data-live] .trail-stops { position: relative; margin-top: calc(-100vh + 76px); }
+  .trail[data-live] .trail-stop { display: flex; align-items: center; min-height: 100vh; }
+  .trail[data-live] .trail-stop:not(:last-child) { margin-bottom: 30vh; }
+  .trail[data-live] .trail-stop img { display: none; }
+  .trail[data-live] .trail-stop .section-inner { width: 100%; }
+  .trail[data-live] .trail-words { max-width: min(25rem, 36vw); padding: 0; }
+}
+
 /* ParallaxPhoto: one set of rules for every faded photo backdrop (process
    band, closing CTA, events preview, page headers). The layer is oversized by
    20% top and bottom so the JS-driven translate never exposes an edge, and the
@@ -449,10 +412,6 @@ summary:focus-visible,
 .pp-scrim {
   position: absolute;
   inset: 0;
-}
-.process-section-content {
-  position: relative;
-  z-index: 1;
 }
 
 /* ============================================================
@@ -515,363 +474,157 @@ summary:focus-visible,
    COMPONENTS
    ============================================================ */
 
-/* Cards: badge-like, with a resting shadow that lifts further and a red top
-   accent rule that deepens on hover. */
-.card {
-  position: relative;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-.card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--flag-red);
-  opacity: 0;
-  border-radius: 6px 6px 0 0;
-  transition: opacity 0.2s ease;
-}
-.card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-.card:hover::before { opacity: 1; }
+/* Entry: one item in a list. A rule on top and nothing else: no box, no fill, no
+   shadow. The rule draws in from the left as the item scrolls into view. */
+.entry { position: relative; padding: 20px 0 28px; }
+.entry::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--rule-soft); transform-origin: left; }
+a.entry { text-decoration: none; }
+a.entry:hover::before { background: linear-gradient(90deg, var(--flag-red), transparent); }
+a.entry:hover :is(h3, span:first-child) { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+/* Panel: a form, or the facts beside a story. Flat, with a square edge. */
+.panel { background: var(--bg-card); border: 1px solid var(--border-mid); border-image: linear-gradient(var(--border-mid), transparent) 1; }
 
-/* Process timeline: numbered steps connected by a chevron/arrow flow. */
-/* Phones: one column of compact rows (badge left, text beside it), which is
-   about 300px shorter than four centred cards. 600-999px: a 2x2 grid, since
-   the old flex-basis wrap left a 3 + 1 orphan on tablets. 1000px+: four across
-   with the arrow connectors between them. */
-.process-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+/* Headings for a whole band, and the line beside or under them. */
+.band-heading { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; line-height: 1.08; margin: 0; max-width: 15em; }
+.band-head { margin-bottom: clamp(28px, 4vw, 48px); }
+.band-head p { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; color: var(--text-muted); max-width: 36em; margin: 14px 0 0; }
+.band-head-row { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: baseline; }
+.more-link { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-weight: 700; font-size: 16px; color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
+.top-task-arrow { transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.top-task:hover .top-task-arrow { transform: translateX(6px); }
+
+/* The four services. */
+.svc-list { list-style: none; margin: 0; padding: 0; }
+.svc-row { scroll-margin-top: 110px; padding-bottom: clamp(36px, 5vw, 64px); }
+.svc-row h3 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); font-weight: 700; line-height: 1.12; margin: 0 0 12px; }
+.svc-row p { font-size: clamp(16px, 1.4vw, 18px); line-height: 1.6; color: var(--text-secondary); margin: 0 0 18px; max-width: 38em; }
+.svc-offers { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.svc-offers li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; color: var(--text-secondary); }
+@media (min-width: 760px) {
+  .svc-row { display: grid; grid-template-columns: 5fr 7fr; column-gap: clamp(28px, 5vw, 72px); }
 }
-.process-step {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 16px;
-  align-items: start;
-  text-align: left;
-  padding: 18px;
+
+/* On /services each one has a photograph to the right, which drifts inside its frame. */
+.svc-photo { overflow: hidden; aspect-ratio: 4 / 3; margin-top: 24px; background: var(--flag-navy); }
+.svc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; display: block; transform: scale(1.18); }
+@media (min-width: 760px) {
+  .svc-row-photo { grid-template: auto 1fr / 5fr 7fr; padding-top: clamp(28px, 4vw, 48px); }
+  .svc-row-photo > .svc-photo { grid-area: 1 / 2 / 3 / 3; margin: 0; align-self: start; }
+  .svc-row-photo h3 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
 }
-.process-step .process-badge { grid-row: span 2; margin-bottom: 0; }
-.process-step-title { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
-.process-step-body { font-size: 15px; color: var(--text-muted); margin: 0; }
-@media (min-width: 600px) {
-  .process-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .process-step {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 26px 24px;
+
+/* What to bring: a list to check off (BringList.tsx). */
+.bring-status { margin-bottom: 20px; }
+.bring-status p { margin: 10px 0 0; font-size: 16px; font-weight: 600; color: var(--text-primary); }
+.bring-track { height: 10px; background: var(--border-mid); overflow: hidden; }
+.bring-track span { display: block; height: 100%; background: var(--flag-red); transform-origin: left; transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.bring-item { padding: 0; }
+.bring-item label { display: grid; grid-template-columns: 28px 1fr; gap: 16px; padding: 20px 0 24px; cursor: pointer; }
+.bring-item input { width: 28px; height: 28px; margin: 0; accent-color: var(--flag-red); cursor: pointer; }
+.bring-item strong { display: block; font-family: var(--font-heading); font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.2; color: var(--text-primary); }
+.bring-item label span span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.55; color: var(--text-muted); }
+.bring-item label:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Our values. */
+.values-list { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; display: grid; column-gap: clamp(28px, 5vw, 64px); }
+.values-list h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; margin: 0 0 8px; }
+.values-list p { font-size: 16px; line-height: 1.6; color: var(--text-muted); margin: 0; max-width: 36em; }
+@media (min-width: 720px) { .values-list { grid-template-columns: 1fr 1fr; } }
+
+/* Questions. */
+.faq-cols { display: grid; gap: 28px; }
+.faq-item { padding: 0; }
+.faq-item h3 { margin: 0; }
+.faq-item button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 16px 0; text-align: left; background: none; border: 0; cursor: pointer; font-family: var(--font-heading); font-size: clamp(18px, 1.7vw, 21px); font-weight: 700; color: var(--text-primary); }
+.faq-item button:hover { color: var(--link); }
+.faq-item button svg { flex-shrink: 0; color: var(--accent-500); transition: transform 0.2s ease; }
+.faq-item button[aria-expanded='true'] svg { transform: rotate(180deg); }
+.faq-item p { font-size: 17px; line-height: 1.65; color: var(--text-muted); margin: 0; padding: 0 0 26px; max-width: 40em; }
+@media (min-width: 960px) {
+  .faq-cols { grid-template-columns: 4fr 8fr; gap: 64px; }
+  .faq-cols > h2 { position: sticky; top: 110px; align-self: start; }
+}
+
+/* People. */
+.people { gap: 36px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 479px) { .people { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 900px) { .people { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.ready { margin-top: clamp(36px, 5vw, 56px); }
+.ready h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; margin: 8px 0 10px; }
+.ready p { font-size: 17px; color: var(--text-muted); max-width: 36em; margin: 0 0 22px; }
+.ready .ready-note { font-size: 14px; margin: 20px 0 0; }
+
+/* The closing call. The flag waves on a canvas over its own photograph
+   (src/components/living/). Words sit in the navy to its left, under it on phones. */
+.cta { position: relative; background: var(--cta-navy); color: #F4EFE3; overflow: hidden; --cta-navy: #0e1830; }
+.cta-pic { position: relative; aspect-ratio: 16 / 10; }
+.cta-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 30%; }
+.cta-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 24, 48, 0) 60%, #0e1830 100%); }
+.cta-words { position: relative; max-width: calc(1152px + 2 * var(--gutter)); padding: 20px var(--gutter) 96px; }
+.cta-words h2 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); font-weight: 700; line-height: 1.05; margin: 0 0 16px; color: inherit; max-width: 11em; }
+.cta-words p { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; margin: 0 0 28px; color: #D3DAE8; max-width: 31em; }
+.cta-words .cta-note { font-size: 16px; margin: 20px 0 0; }
+@media (min-width: 900px) {
+  .cta { display: grid; align-items: center; min-height: min(78vh, 720px); }
+  .cta-pic { position: absolute; inset: 0; aspect-ratio: auto; }
+  .cta-pic img { object-position: 50% 40%; }
+  .cta-pic::after { background: linear-gradient(90deg, rgba(14, 24, 48, 0.97) 22%, rgba(14, 24, 48, 0.88) 47%, rgba(14, 24, 48, 0.12) 72%, rgba(14, 24, 48, 0) 100%); }
+  .cta-words { width: 100%; padding: 96px var(--gutter); }
+  .cta-words > *, .cta-words > p { max-width: min(31rem, 46%); }
+  .cta-words > h2 { max-width: min(36rem, 48%); }
+}
+
+/* A photograph redrawn on a canvas so parts of it move (src/components/living/).
+   It shows only while it is drawing; the plain photograph is always underneath. */
+canvas[data-living] { position: absolute; inset: 0; width: 100%; height: 100%; }
+canvas[data-living]:not([data-on]) { visibility: hidden; }
+.still-button { min-height: 44px; padding: 0 16px; background: #0e1830; color: #F4EFE3; border: 1px solid rgba(244, 239, 227, 0.55); border-radius: 4px; font: 600 15px/1 var(--font-body); white-space: nowrap; cursor: pointer; }
+.still-button:hover { border-color: #F4EFE3; }
+.hero-still, .cta-still { position: absolute; z-index: 2; left: max(var(--gutter), calc((100vw - 1152px) / 2)); bottom: 16px; }
+.trail-still { display: none; }
+@media (prefers-reduced-motion: reduce) { .still-button { display: none; } }
+
+/* Movement that follows the scroll, in CSS alone. Without support for it, or with
+   reduced motion, everything is simply in place. Headings march in from the left and
+   sharpen, lists step in behind them. Opacity is never used, so text is never missing,
+   and the "Need help?" block and the Crisis Line button hold still. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-pic { animation: film-out linear both; animation-timeline: scroll(); animation-range: 0 90vh; }
+    .svc-row-photo > .svc-photo, .person img { --seen: 0; }
+    .entry::before { animation: rule-in linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+    .entry .chevron-bullet { animation: chevron-in linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    main section:not(.need-help) h2:not(.sr-only) { animation: march linear both; animation-timeline: view(); animation-range: entry 0% entry 220%; }
+    main .entry > *, main section:not(.need-help) li:not(.entry, .entry *, nav *, .person) { --from: -28px; --soft: 5px; animation: march linear both; animation-timeline: view(); animation-range: entry 0% cover 18%; }
+    main .entry:focus-within > *, main li:focus-within { animation: none; }
+    .entry:nth-child(even) > * { animation-range: entry 15% cover 22%; }
+    .page-header-photo .pp-img { animation: header-drift linear both; animation-timeline: scroll(); animation-range: 0 90vh; }
+    .svc-row-photo > .svc-photo { animation: gate linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .svc-photo img { animation: svc-drift linear both; animation-timeline: view(); }
+    .person img { animation: recall linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .share-fill { transform-origin: left; animation: rule-in linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
   }
-  .process-step .process-badge { margin-bottom: 14px; }
-  .process-step-title { margin-bottom: 8px; }
 }
-@media (min-width: 1000px) {
-  .process-row { display: flex; align-items: stretch; }
-  .process-step { flex: 1 1 0; min-width: 0; }
-}
-.process-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--flag-navy);
-  color: var(--flag-cream);
-  border: 2px solid var(--accent-500);
-  font-family: var(--font-stencil);
-  font-size: 15px;
-  letter-spacing: 0.02em;
-  margin-bottom: 14px;
-}
-.dark .process-badge {
-  background: #B0142B; /* white on --flag-red was ~3.9:1 */
-  color: #FFFFFF;
-}
-.process-connector {
-  display: none;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  width: 28px;
-  color: var(--border-strong);
-}
-@media (min-width: 1000px) {
-  .process-connector { display: flex; }
-}
+@keyframes rule-in { from { transform: scaleX(0); } }
+@keyframes march { from { filter: blur(var(--soft, 12px)); translate: var(--from, -72px) 0; } }
+@keyframes header-drift { to { transform: translateY(13%) scale(1.08); } }
+@keyframes film-out { to { transform: translateY(12%) scale(1.06); } }
+@keyframes gate { from { opacity: var(--seen, 1); clip-path: inset(0 0 0 64%); } to { clip-path: inset(0); } }
+@keyframes svc-drift { from { transform: scale(1.18) translateY(-7%); } to { transform: scale(1.18) translateY(7%); } }
+@keyframes recall { from { opacity: var(--seen, 1); filter: grayscale(1) contrast(0.85); scale: 1.18; } }
+@keyframes chevron-in { from { transform: translateX(-14px); } }
 
-/* ============================================================
-   SERVICES SCROLL — sticky brief + scroll-activated card stack.
-   JS writes --svc-progress (rail fill) and data-active (state);
-   everything visual is CSS, so the global reduced-motion kill
-   switch above applies without extra work.
-   ============================================================ */
-.svc-section {
-  padding: clamp(48px, 8vw, 72px) var(--gutter);
-  background: var(--bg-primary);
-  --svc-progress: 0;
-  /* Height reserved for the sticky brief. Capped, because the taller this panel
-     is the less sticky travel is left for the four cards to scroll past it. */
-  --svc-panel: min(calc(100vh - 180px), 560px);
-}
-
-.svc-cols {
-  max-width: 1152px; margin: 0 auto;
-  display: grid; align-items: start;
-  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
-  gap: clamp(40px, 5vw, 72px);
-}
-/* The brief rides vertically centred on the viewport, not pinned under the
-   navbar. Centring the PIN POINT (top = 50vh - half the panel) rather than
-   transform: translateY(-50%) matters: a negative transform would paint the
-   panel above its layout box, so it would hang out over the hero at the start
-   of the section and past the last card at the end.
-   align-self: start is mandatory; a stretched grid item makes sticky inert.
-   The max() floor keeps it clear of the 68px navbar on short viewports. */
-.svc-sticky {
-  position: sticky;
-  top: max(96px, calc(50vh - var(--svc-panel) / 2));
-  align-self: start;
-  min-height: var(--svc-panel);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.svc-rail { position: relative; list-style: none; margin: 28px 0 0; padding: 4px 0 4px 30px; }
-/* Compact mode has no visible heading above the rail, so drop the gap. */
-.svc-cols[data-compact="true"] .svc-rail { margin-top: 0; }
-.svc-rail::before, .svc-rail::after {
-  content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px;
-}
-.svc-rail::before { background: var(--border-mid); }
-/* Scroll-linked fill. scaleY composites; animating height would relayout every frame. */
-.svc-rail::after {
-  background: var(--flag-red);
-  transform: scaleY(var(--svc-progress));
-  transform-origin: top center;
-}
-
-.svc-rail-link {
-  position: relative;
-  display: flex; align-items: center; gap: 12px;
-  min-height: 44px; padding: 10px 0;
-  text-decoration: none;
-}
-/* Active tick: the same three-stripe chevron geometry as .section-label::before. */
-.svc-rail-link::before {
-  content: '';
-  position: absolute; left: -22px; top: 50%; margin-top: -5px;
-  width: 14px; height: 10px;
-  background: var(--flag-red);
-  clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
-  opacity: 0; transform: translateX(-5px);
-  transition: opacity 0.22s ease, transform 0.22s ease;
-}
-.svc-rail-num {
-  font-family: var(--font-heading); font-size: 13px; font-weight: 800;
-  letter-spacing: 0.14em; font-variant-numeric: tabular-nums;
-  color: var(--text-faint); transition: color 0.22s ease;
-}
-.svc-rail-label {
-  font-family: var(--font-heading); font-size: 15px; font-weight: 700; line-height: 1.25;
-  color: var(--text-muted); transition: color 0.22s ease;
-}
-.svc-rail-item[data-active="true"] .svc-rail-link::before { opacity: 1; transform: translateX(0); }
-.svc-rail-item[data-active="true"] .svc-rail-num   { color: var(--accent-500); }
-.svc-rail-item[data-active="true"] .svc-rail-label { color: var(--text-primary); }
-.svc-rail-link:hover .svc-rail-num,
-.svc-rail-link:focus-visible .svc-rail-num   { color: var(--accent-500); }
-.svc-rail-link:hover .svc-rail-label,
-.svc-rail-link:focus-visible .svc-rail-label { color: var(--text-primary); }
-.svc-rail-link:focus-visible::before { opacity: 1; transform: translateX(0); }
-
-.svc-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
-
-/* Deliberately NOT .card: that class hardcodes transform: translateY(-2px) on
-   hover, which would fight the resting transform below. .svc-card is the sole
-   owner of transform and of its own red top rule. */
-.svc-card {
-  position: relative;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  box-shadow: var(--shadow-sm);
-  padding: 32px 30px;
-  /* Land a rail click above the 42vh activation line while keeping the next
-     card below it, and clear the navbar. */
-  scroll-margin-top: clamp(96px, 34vh, 340px);
-  transition: opacity 0.32s cubic-bezier(0.22,0.61,0.36,1),
-              transform 0.32s cubic-bezier(0.22,0.61,0.36,1),
-              border-color 0.24s ease, box-shadow 0.24s ease;
-}
-.svc-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--flag-red);
-  border-radius: 6px 6px 0 0;
-  opacity: 0; transition: opacity 0.2s ease;
-}
-.svc-card[data-active="true"]::before,
-.svc-card:hover::before,
-.svc-card:focus-within::before,
-[data-enhanced="false"] .svc-card::before { opacity: 1; }
-
-/* The resting state exists only once JS has taken over on a wide viewport, so
-   no-JS visitors and the static export get every card fully lit. 0.82 is a
-   contrast floor, not taste: --text-muted on --bg-card crosses 4.5:1 near 0.76.
-   Further de-emphasis must come from non-text layers, never lower opacity. */
-[data-enhanced="true"] .svc-card { opacity: 0.82; transform: translate3d(0, 8px, 0) scale(0.98); }
-[data-enhanced="true"] .svc-card[data-active="true"],
-[data-enhanced="true"] .svc-card:focus-within {
-  opacity: 1; transform: translate3d(0, 0, 0) scale(1);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
-}
-/* Hover raises legibility but never touches transform. */
-[data-enhanced="true"] .svc-card:hover { opacity: 1; border-color: var(--border-strong); box-shadow: var(--shadow-md); }
-
-/* Offerings are always laid out, so activating a card never changes its height.
-   Animating height here would reflow the stack and shift the scroll position
-   under the user. Only opacity and transform move. */
-.svc-offers { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; }
-.svc-offer  { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--text-secondary); }
-[data-enhanced="true"] .svc-offer {
-  opacity: 0; transform: translate3d(0, 6px, 0);
-  transition: opacity 0.3s cubic-bezier(0.22,0.61,0.36,1), transform 0.3s cubic-bezier(0.22,0.61,0.36,1);
-}
-[data-enhanced="true"] .svc-card[data-active="true"] .svc-offer,
-[data-enhanced="true"] .svc-card:hover .svc-offer,
-[data-enhanced="true"] .svc-card:focus-within .svc-offer { opacity: 1; transform: none; }
-[data-enhanced="true"] .svc-card[data-active="true"] .svc-offer:nth-child(1) { transition-delay: 40ms; }
-[data-enhanced="true"] .svc-card[data-active="true"] .svc-offer:nth-child(2) { transition-delay: 100ms; }
-[data-enhanced="true"] .svc-card[data-active="true"] .svc-offer:nth-child(3) { transition-delay: 160ms; }
-
-@media (max-width: 960px) {
-  .svc-cols { grid-template-columns: 1fr; gap: 32px; }
-  .svc-cols[data-compact="true"] { gap: 0; }  /* left column is sr-only text on /services */
-  /* Unpin and drop the reserved panel height, or the brief would sit in the
-     middle of a 560px void above the stack. */
-  .svc-sticky { position: static; top: auto; display: block; min-height: 0; }
-  /* Redundant once the stack is a plain sequential scroll, and a horizontal chip
-     row would fight the user's own touch panning. */
-  .svc-rail { display: none; }
-  .svc-card { padding: 26px 22px; }
-}
-/* Tablet: the rail is gone and a single full-width card column left long
-   lines and a lot of scrolling, so pair the cards up. */
-@media (min-width: 700px) and (max-width: 960px) {
-  .svc-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  /* Paired cards share a row height; keep "Learn more" on a common baseline. */
-  .svc-card { display: flex; flex-direction: column; }
-  .svc-card > a { margin-top: auto; align-self: flex-start; }
-}
-@media (max-width: 480px) { .svc-card { padding: 22px 18px; } }
-/* Short landscape window: the sticky column would outgrow the viewport. */
-@media (min-width: 961px) and (max-height: 560px) {
-  .svc-sticky { position: static; display: block; min-height: 0; }
-}
-
-/* Touch and reduced motion: no dim, no offset, nothing hidden, matching the
-   .fade-section precedent below. The active card is still marked by its border,
-   shadow, and the rail chevron. */
-@media (pointer: coarse) {
-  [data-enhanced="true"] .svc-card,
-  [data-enhanced="true"] .svc-offer { opacity: 1 !important; transform: none !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-enhanced="true"] .svc-card,
-  [data-enhanced="true"] .svc-offer { opacity: 1 !important; transform: none !important; }
-}
+/* Numbered steps in a row. */
+.process-row { display: grid; column-gap: clamp(20px, 3vw, 40px); }
+.process-badge { display: block; font-family: var(--font-heading); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; line-height: 1; color: var(--accent-500); margin: 6px 0 12px; }
+.process-step-title { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+.process-step-body { font-size: 16px; color: var(--text-muted); margin: 0; }
+@media (min-width: 600px) { .process-row { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .process-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .prose-link { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 .prose-link:hover { color: var(--link-hover); }
-
-.fade-section { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.fade-section.visible { opacity: 1; transform: translateY(0); }
-@media (pointer: coarse) { .fade-section { opacity: 1 !important; transform: none !important; } }
-@media (prefers-reduced-motion: reduce) { .fade-section { opacity: 1 !important; transform: none !important; } }
-
-/* Values timeline: a numbered rail that fills in red as you scroll past
-   each principle, with the row sliding/fading in continuously via
-   --v-progress (written per item by useValuesReveal). No icon badges: the
-   stencilled numerals carry the identity instead. */
-.values-timeline {
-  position: relative;
-  margin: 32px 0 0;
-  /* Numeral diameter and the text indent scale together, so the rail, the
-     medallion and the copy stay aligned as the viewport narrows. A fixed 66px
-     indent was eating a third of a 320px screen. */
-  --values-num-size: clamp(36px, 11vw, 44px);
-  --values-indent: clamp(50px, 15vw, 66px);
-}
-.values-list { list-style: none; margin: 0; padding: 0; }
-.values-rail-line {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: calc(var(--values-num-size) / 2 - 1px);
-  width: 2px;
-  background: var(--border-mid);
-}
-.values-rail-line::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--flag-red);
-  transform: scaleY(var(--values-progress, 0));
-  transform-origin: top;
-  transition: transform 0.1s linear;
-}
-.values-item {
-  position: relative;
-  --v-progress: 1;
-  padding: 0 0 clamp(28px, 5vw, 40px) var(--values-indent);
-}
-.values-item:last-child { padding-bottom: 0; }
-.values-num {
-  position: absolute;
-  top: -2px;
-  left: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--values-num-size);
-  height: var(--values-num-size);
-  border-radius: 50%;
-  background: var(--flag-navy);
-  color: var(--flag-cream);
-  border: 2px solid var(--accent-500);
-  font-family: var(--font-stencil);
-  font-size: 14px;
-  letter-spacing: 0.02em;
-}
-.dark .values-num { background: #B0142B; color: #FFFFFF; }
-.values-title { font-size: 18px; font-weight: 700; margin: 2px 0 8px; }
-.values-text { font-size: 15px; color: var(--text-muted); margin: 0; max-width: 56ch; }
-
-[data-enhanced="true"] .values-item {
-  opacity: calc(0.35 + var(--v-progress) * 0.65);
-  transform: translate3d(calc((1 - var(--v-progress)) * 28px), 0, 0);
-}
-
-/* useValuesReveal bails before it ever writes --values-progress on touch and
-   under reduced motion, which left the rail at scaleY(0) — a plain grey line —
-   for every phone visitor. Show it filled instead: the red rail is the point
-   of the component, and a static full rail carries the same meaning. */
-@media (pointer: coarse)                { .values-timeline { --values-progress: 1; } }
-@media (prefers-reduced-motion: reduce) { .values-timeline { --values-progress: 1; } }
 
 /* Form fields */
 .field {
@@ -899,7 +652,7 @@ summary:focus-visible,
 
 /* Back to top */
 .back-to-top {
-  position: fixed; bottom: 24px; right: 24px;
+  position: fixed; bottom: 94px; right: 24px;
   width: 46px; height: 46px; border-radius: 6px;
   background: var(--flag-navy); border: 1px solid var(--border-strong);
   color: #F4EFE3; cursor: pointer;
@@ -926,6 +679,7 @@ summary:focus-visible,
   list-style: none;
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 8px;
   padding: 0;
   margin: 0;
@@ -949,7 +703,15 @@ summary:focus-visible,
 .page-header {
   padding: clamp(36px, 7vw, 88px) var(--gutter) clamp(40px, 5vw, 52px);
   background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
+}
+
+/* The scrim only darkens the side the words sit on, so the photograph shows at
+   full strength on the other. Phones stack words over all of it. */
+:root { --header-scrim: linear-gradient(180deg, rgba(14, 24, 48, 0.78), rgba(14, 24, 48, 0.86)); }
+@media (min-width: 900px) {
+  :root { --header-scrim: linear-gradient(90deg, rgba(14, 24, 48, 0.95) 0%, rgba(14, 24, 48, 0.88) 40%, rgba(14, 24, 48, 0.2) 72%, rgba(14, 24, 48, 0.05) 100%); }
+  .page-header-photo .page-header-content > :is(h1, p) { max-width: min(36rem, 52%) !important; }
 }
 
 /* Photo variant: faded parallax photo behind a navy scrim, same oversized-
@@ -984,28 +746,44 @@ summary:focus-visible,
 
 @media (max-width: 600px) { :root { --gutter: 18px; } }
 @media (max-width: 380px) { :root { --gutter: 14px; } }
+@media (max-width: 340px) { .navbar-brand { gap: 8px !important; } .navbar-brand-name { font-size: 16px !important; } }
 
-.container-tight { max-width: 1152px; margin: 0 auto; padding: 0 var(--gutter); }
+.container-tight { max-width: calc(1152px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 
-.forms-pyramid { grid-template-columns: repeat(6, 1fr); }
-.forms-pyramid .forms-card-item:nth-child(1) { grid-column: 2 / span 2; }
-.forms-pyramid .forms-card-item:nth-child(2) { grid-column: 4 / span 2; }
-.forms-pyramid .forms-card-item:nth-child(n+3) { grid-column: span 2; }
-
-@media (max-width: 860px) {
-  .forms-pyramid { grid-template-columns: repeat(2, 1fr); }
-  .forms-pyramid .forms-card-item:nth-child(1),
-  .forms-pyramid .forms-card-item:nth-child(2),
-  .forms-pyramid .forms-card-item:nth-child(n+3) { grid-column: span 1; }
+/* A heading on the left and its content on the right, on the same two edges as the
+   page. Long lists and short closing notes both use it, so nothing floats in the middle. */
+.split { display: grid; gap: clamp(18px, 3vw, 28px); }
+.split > * { min-width: 0; }
+.split-heading { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 700; line-height: 1.1; margin: 0; max-width: 13em; text-wrap: balance; }
+@media (min-width: 960px) {
+  .split { grid-template-columns: 4fr 8fr; gap: 64px; }
+  .split > :first-child:not(:only-child) { position: sticky; top: 110px; align-self: start; }
 }
 
-@media (max-width: 520px) {
-  .forms-pyramid { grid-template-columns: 1fr; }
-  .forms-pyramid .forms-card-item:nth-child(1),
-  .forms-pyramid .forms-card-item:nth-child(2),
-  .forms-pyramid .forms-card-item:nth-child(n+3) { grid-column: span 1; }
+/* One row of a directory: what it is on the left, what it says on the right. */
+.row { display: grid; gap: 6px; padding: 18px 0 22px; color: var(--text-primary); }
+.row h3, .row-name { display: block; font-family: var(--font-heading); font-size: clamp(1.2rem, 1.9vw, 1.45rem); font-weight: 700; line-height: 1.22; color: var(--text-primary); margin: 0; }
+.row div > p, .row-note { display: block; font-size: 16px; line-height: 1.55; color: var(--text-muted); margin: 6px 0 0; }
+.row > .row-note { margin: 2px 0 0; }
+.row-side { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+a.row:hover :is(h3, .row-name) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+a.row:hover .row-side span { text-decoration: none; }
+@media (min-width: 640px) {
+  .row { grid-template-columns: 4fr 7fr; column-gap: clamp(20px, 3vw, 40px); align-items: baseline; }
+  .row-side { flex-direction: column; }
+  .row-wide { grid-template-columns: 7fr 5fr; align-items: start; }
 }
+.two-up { display: grid; column-gap: clamp(28px, 5vw, 64px); row-gap: 8px; }
+@media (min-width: 640px) { .two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* A list marked with the service chevron. */
+.mark-item { display: flex; gap: 14px; align-items: flex-start; font-size: 18px; line-height: 1.5; color: var(--text-secondary); }
+.mark-item .chevron-bullet { margin-top: 7px; }
+
+/* Who wrote a story and when. */
+.byline { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+.byline strong { flex-basis: 100%; font-weight: 600; color: var(--text-primary); }
+@media (min-width: 960px) { .byline { flex-direction: column; } }
 
 /* Navbar bar: same measure and same --gutter as every section below it, so the
    emblem lines up with the page content instead of sitting a few px off.
@@ -1035,7 +813,7 @@ summary:focus-visible,
 .navbar-brand-name { font-size: clamp(17px, 4.8vw, 19px); white-space: nowrap; }
 /* The tagline only shows where it fits at a readable 13px. On phones it had
    to shrink to 8.5px to clear the search and Menu buttons, well under the
-   13px floor for uppercase labels. The link's aria-label carries the full
+   14px floor for text people read. The link's aria-label carries the full
    name, and the hero and footer spell it out, so phones get the shield and
    wordmark alone. */
 .navbar-brand-sub { display: none; }
@@ -1043,8 +821,9 @@ summary:focus-visible,
   .navbar-brand-name { font-size: 18px; }
   .navbar-brand-sub {
     display: block;
-    font-size: 13px;
-    letter-spacing: 0.1em;
+    margin-top: 2px;
+    font-size: 14px;
+    letter-spacing: 0;
     white-space: nowrap;
   }
 }
@@ -1055,7 +834,7 @@ summary:focus-visible,
    exact space left under the bar into --nav-panel-max; this is the fallback for
    the first frame. overscroll-behavior keeps the swipe inside the panel. */
 .nav-mobile-panel {
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
   background: var(--bg-secondary);
   padding: 8px var(--gutter) 24px;
   max-height: var(--nav-panel-max, calc(100dvh - 130px));
@@ -1079,8 +858,10 @@ summary:focus-visible,
 .footer-crisis-card { max-width: 280px; }
 
 .footer-bottom {
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
   padding-top: 20px;
+  /* Room under the last line, so the floating chat and back to top buttons never sit on it. */
+  padding-bottom: 76px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -1102,110 +883,17 @@ summary:focus-visible,
   /* space-between is inert once every child is its own row, so stack on
      purpose instead of pretending to distribute. */
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .footer-bottom p { font-size: 13.5px; line-height: 1.6; }
+  .footer-bottom p { font-size: 13.5px; line-height: 1.6; padding-right: 60px; }
   .footer-credit { display: block; margin-top: 6px; }
   /* .back-to-top is fixed bottom-right and lands on the copyright once it
      appears; reserve a lane for it. */
   .footer-inner { padding-bottom: 78px; }
-  .back-to-top { bottom: 16px; right: 16px; }
+  .back-to-top { bottom: 82px; right: 17px; }
 }
 
 /* min(280px, 100%) so a single card never exceeds a narrow phone viewport
    (a bare minmax(280px,...) overflows once the column is < 280px wide). */
 .auto-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
-
-/* Hero stat row: red vertical ticks between stats. Reflows 4-up -> 2-up
-   without leaving an orphan tick/indent on the first stat of a wrapped row. */
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  max-width: 820px;
-  margin: 0;
-  border-top: 1px solid rgba(244, 239, 227, 0.18);
-  padding-top: 26px;
-}
-.hero-stats > div { padding-left: 20px; border-left: 2px solid #EA6A5C; }
-.hero-stats > div:nth-child(2n + 1) { padding-left: 0; border-left: none; } /* first of 2-up rows */
-@media (min-width: 700px) {
-  .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .hero-stats > div:nth-child(2n + 1) { padding-left: 20px; border-left: 2px solid #EA6A5C; } /* restore */
-  .hero-stats > div:nth-child(4n + 1) { padding-left: 0; border-left: none; } /* first of 4-up row */
-}
-
-/* Hero video pause control. Bottom-right of the hero, above the scrim, cream
-   on a translucent navy chip so it reads over any frame of the footage. */
-.hero-video-toggle {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 16px;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(244, 239, 227, 0.45);
-  background: rgba(14, 24, 48, 0.55);
-  color: #F4EFE3;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-.hero-video-toggle:hover {
-  background: rgba(14, 24, 48, 0.85);
-  border-color: #F4EFE3;
-}
-
-/* Testimonial carousel. Slides share one grid cell, so the container is sized
-   by the tallest quote and never resizes mid-fade. */
-.tc { max-width: 640px; margin: 0 auto; }
-.tc-stack { display: grid; }
-.tc-slide {
-  grid-area: 1 / 1;
-  margin: 0;
-  padding: clamp(20px, 5vw, 32px) clamp(18px, 5vw, 30px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.9s ease;
-}
-.tc-slide[data-active='true'] { opacity: 1; pointer-events: auto; }
-/* The stacked slides overlap, so the resting card lift would fire for whichever
-   one happens to be on top rather than the visible one. */
-.tc-slide:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--border-subtle); }
-.tc-slide:hover::before { opacity: 0; }
-
-.tc-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin-top: 8px;
-}
-/* 10px dot, 44px target: the visual stays discreet while the hit area clears
-   WCAG 2.5.8 and the practical touch minimum. */
-.tc-dot {
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.tc-dot > span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1px solid var(--accent-500);
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-.tc-dot[aria-current='true'] > span { background: var(--accent-500); transform: scale(1.2); }
-.tc-dot:hover > span { background: var(--accent-500); }
-.tc-play { width: 36px; height: 36px; margin-left: 6px; }
 
 /* Service page sidebar. Sticky only while the two-column layout is live: once
    .service-cols collapses, the card is full width and pinning it would cover
@@ -1235,74 +923,31 @@ summary:focus-visible,
 }
 
 /* ============================================================
-   Events filter chips
+   Events filter
    ============================================================ */
-.event-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
-}
-.event-chip {
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: var(--bg-card);
-  border: 1px solid var(--border-mid);
-  border-radius: 999px;
-  /* 10px vertical keeps the chip over the 24px WCAG 2.5.8 target height. */
-  padding: 10px 16px;
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-.event-chip:hover { border-color: var(--border-strong); }
+.event-filter { display: flex; flex-wrap: wrap; gap: 0 26px; margin-bottom: 14px; }
+.event-chip { min-height: 44px; padding: 8px 0; font: 600 16px/1.2 var(--font-body); color: var(--text-muted); background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; cursor: pointer; transition: color 0.18s ease, border-color 0.18s ease; }
+.event-chip:hover { color: var(--text-primary); border-color: var(--border-strong); }
 /* aria-pressed is the state, so the selected style keys off it directly and
    the visual can never drift from what a screen reader is told. */
-.event-chip[aria-pressed='true'] {
-  background: var(--cta);
-  border-color: var(--cta);
-  color: var(--cta-text);
-}
+.event-chip[aria-pressed='true'] { color: var(--text-primary); border-color: var(--flag-red); }
 
-/* Event cards (/events/ list and the homepage preview). A date tile beside
-   the body on wider screens; on a phone the tile becomes an inline chip above
-   the body, so the title and details get the card's full width instead of
-   what is left beside a 64-76px column. */
-.event-card { display: flex; gap: clamp(14px, 4vw, 22px); padding: clamp(18px, 4.5vw, 26px); }
+/* Events: a large date, then the words. */
+.event-card { display: flex; gap: clamp(18px, 4vw, 48px); padding: 24px 0 32px; }
 .event-card-body { flex: 1 1 auto; min-width: 0; }
-.event-date {
-  flex-shrink: 0;
-  width: 76px;
-  height: fit-content;
-  padding: 12px 6px;
-  text-align: center;
-  border: 1px solid var(--border-mid);
-  border-radius: 12px;
-}
-.event-date-month { font-size: 13px; font-weight: 700; color: var(--accent-500); letter-spacing: 0.08em; }
-.event-date-day { font-family: var(--font-heading); font-size: 30px; font-weight: 800; line-height: 1.3; color: var(--text-primary); }
-.event-card-sm { gap: 16px; padding: 22px; }
-.event-card-sm .event-date { width: 56px; padding: 8px 4px; border-radius: 10px; }
-.event-card-sm .event-date-day { font-size: 22px; }
-@media (max-width: 480px) {
-  .event-card, .event-card-sm { flex-direction: column; gap: 10px; padding: 18px; }
-  .event-date, .event-card-sm .event-date {
-    width: auto;
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-    padding: 4px 12px;
-    border-radius: 8px;
-  }
-  .event-date-day, .event-card-sm .event-date-day { font-size: 20px; }
-}
+.event-card .event-date { flex: 0 0 clamp(64px, 10vw, 104px); }
+.event-date { font-family: var(--font-heading); font-weight: 700; color: var(--text-primary); }
+.event-date-day { font-size: clamp(2.6rem, 5vw, 3.8rem); line-height: 0.95; font-variant-numeric: lining-nums; }
+.event-date-month { font-size: 18px; color: var(--accent-500); }
+.event-card .event-date-month { display: block; margin-top: 4px; }
 
 /* Homepage events preview: explicit columns, not auto-fit, which left a
    2 + 1 orphan on tablets. In the 2-column range an odd last card takes the
    full row. */
-.events-preview { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.events-preview { list-style: none; margin: 0; padding: 0; display: grid; column-gap: clamp(20px, 3vw, 40px); grid-template-columns: minmax(0, 1fr); }
+.events-preview h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.18; margin: 14px 0 10px; }
+.events-preview p { display: flex; gap: 9px; font-size: 16px; line-height: 1.5; color: var(--text-muted); margin: 0 0 4px; }
+.events-preview svg { flex-shrink: 0; margin-top: 4px; color: var(--accent-500); }
 @media (min-width: 700px) {
   .events-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .events-preview > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -1327,8 +972,6 @@ summary:focus-visible,
 .news-cat {
   font-weight: 700;
   color: var(--accent-500);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   font-size: 13px;
 }
 .news-lead {
@@ -1336,7 +979,6 @@ summary:focus-visible,
   grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   padding: 0;
-  margin-top: 8px;
 }
 /* No min-height here: combined with aspect-ratio it forces the WIDTH up to
    min-height * 16/9 (355px), which overflowed a 290px column on a 320px phone. */
@@ -1345,7 +987,8 @@ summary:focus-visible,
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
-.news-lead-body { padding: clamp(20px, 4vw, 32px); }
+.news-lead-body { padding: clamp(20px, 4vw, 40px) 0; }
+@media (min-width: 820px) { .news-lead-body { padding-left: clamp(28px, 4vw, 56px); } }
 @media (min-width: 820px) {
   .news-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   /* The photo has to fill the row height rather than keep its own ratio once
@@ -1360,31 +1003,20 @@ summary:focus-visible,
   flex-shrink: 0;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--accent-500);
   border: 1px solid var(--border-mid);
   border-radius: 4px;
   padding: 3px 7px;
   white-space: nowrap;
 }
-.partner-roster {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-}
+.partner-roster { list-style: none; padding: 0; margin: 0; display: grid; column-gap: clamp(28px, 5vw, 64px); }
+@media (min-width: 480px) { .partner-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .partner-roster li {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text-secondary);
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--flag-red);
-  border-radius: 6px;
-  padding: 12px 14px;
+  border-top: 1px solid var(--border-strong); border-image: var(--line-soft) 1;
+  padding: 12px 0;
 }
 
 /* ============================================================
@@ -1410,7 +1042,6 @@ summary:focus-visible,
 }
 .share-track {
   height: 10px;
-  border-radius: 999px;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
@@ -1418,7 +1049,6 @@ summary:focus-visible,
 .share-fill {
   height: 100%;
   background: var(--flag-red);
-  border-radius: 999px;
 }
 
 /* ============================================================
@@ -1478,6 +1108,8 @@ summary:focus-visible,
   align-items: center;
   gap: 6px;
   min-height: 32px;
+  min-width: 24px;
+  justify-content: center;
   font-size: 14px;
   font-weight: 600;
   color: #F4EFE3;
@@ -1580,7 +1212,7 @@ summary:focus-visible,
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -1684,7 +1316,7 @@ summary:focus-visible,
   gap: 8px;
   padding: 14px 8px;
   border: 0;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
   background: transparent;
   font-family: var(--font-body);
   font-size: 17px;
@@ -1694,7 +1326,7 @@ summary:focus-visible,
   cursor: pointer;
 }
 .nav-mobile-group-btn[data-current='true'] { box-shadow: inset 3px 0 0 var(--flag-red); }
-.nav-mobile-links { list-style: none; margin: 0; padding: 4px 0 8px 12px; border-bottom: 1px solid var(--border-subtle); }
+.nav-mobile-links { list-style: none; margin: 0; padding: 4px 0 8px 12px; border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; }
 .nav-mobile-links[hidden] { display: none; }
 .nav-mobile-link {
   display: block;
@@ -1720,12 +1352,10 @@ summary:focus-visible,
 .nav-mobile-group-label {
   display: block;
   padding: 12px 8px 8px;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
   font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--accent-500);
 }
 .nav-mobile-group-label[data-current='true'] { box-shadow: inset 3px 0 0 var(--flag-red); padding-left: 12px; }
@@ -1781,7 +1411,7 @@ summary:focus-visible,
 .alert-success { --alert-bg: var(--success-bg); --alert-border: var(--success-border); --alert-icon: var(--success-icon); }
 .alert-emergency { --alert-bg: var(--emergency-bg); --alert-border: #5C0E17; --alert-icon: #FFFFFF; color: #FFFFFF; }
 .alert-emergency .alert-heading, .alert-emergency .alert-text a { color: #FFFFFF; }
-.site-alert-wrap { padding: 12px var(--gutter); background: var(--bg-primary); border-bottom: 1px solid var(--border-subtle); }
+.site-alert-wrap { padding: 12px var(--gutter); background: var(--bg-primary); border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; }
 
 /* ============================================================
    Step list (USWDS process list)
@@ -1829,12 +1459,10 @@ summary:focus-visible,
 /* ============================================================
    On this page / Need help / page feedback / last updated
    ============================================================ */
-.on-this-page { border-left: 4px solid var(--flag-red); padding: 4px 0 4px 18px; margin: 0 0 32px; }
+.on-this-page { padding: 0; margin: 0 0 32px; }
 .on-this-page-heading {
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   margin: 0 0 8px;
   color: var(--text-primary);
 }
@@ -1849,7 +1477,7 @@ summary:focus-visible,
 }
 .on-this-page a:hover { color: var(--link-hover); }
 
-.need-help { padding: clamp(36px, 6vw, 52px) var(--gutter); background: var(--bg-primary); border-top: 1px solid var(--border-subtle); }
+.need-help { padding: clamp(36px, 6vw, 52px) var(--gutter); background: var(--bg-primary); border-top: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; }
 .need-help-heading { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; margin: 0 0 22px; }
 .need-help-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .need-help-item { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
@@ -1868,7 +1496,7 @@ summary:focus-visible,
   justify-content: space-between;
   gap: 12px 24px;
   padding-top: 20px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle); border-image: var(--line-soft) 1;
 }
 .page-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .page-feedback-q { font-family: var(--font-heading); font-size: 17px; font-weight: 700; color: var(--text-primary); }
@@ -1887,12 +1515,10 @@ summary:focus-visible,
 .footer-heading {
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--accent-500);
   margin-bottom: 14px;
 }
-.footer-legal { border-top: 1px solid var(--border-subtle); padding: 18px 0 8px; }
+.footer-legal { border-top: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; padding: 18px 0 8px; }
 .footer-legal ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 22px; }
 .footer-legal a {
   display: inline-block;
@@ -1908,46 +1534,22 @@ summary:focus-visible,
 /* ============================================================
    Top tasks (homepage)
    ============================================================ */
-.top-tasks { background: var(--bg-primary); border-bottom: 1px solid var(--border-subtle); }
-.top-tasks-heading { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin: 0 0 22px; }
-.top-tasks-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-}
-.top-task {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 100%;
-  padding: 18px 18px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-mid);
-  border-left: 5px solid var(--flag-red);
-  border-radius: 6px;
-  box-shadow: var(--shadow-sm);
-  text-decoration: none;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-.top-task:hover { border-color: var(--border-strong); border-left-color: var(--flag-red); box-shadow: var(--shadow-md); }
-.top-task:hover .top-task-title { text-decoration: underline; text-underline-offset: 3px; }
-.top-task-icon { flex-shrink: 0; color: var(--accent-500); }
-.top-task-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.top-task-title { font-family: var(--font-heading); font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--text-primary); }
-.top-task-body { font-size: 15px; line-height: 1.45; color: var(--text-muted); }
-.top-task-arrow { flex-shrink: 0; color: var(--text-muted); }
+.top-tasks { background: var(--bg-primary); }
+.top-tasks-cols { display: grid; gap: 28px; }
+.top-tasks-list { list-style: none; margin: 0; padding: 0; display: grid; column-gap: clamp(28px, 4vw, 56px); }
+.top-tasks-list .entry { padding: 0; }
+.top-task { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 100%; padding: 20px 0 24px; text-decoration: none; }
+.top-task-title { display: block; font-family: var(--font-heading); font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.18; color: var(--text-primary); }
+.top-task-body { display: block; margin-top: 5px; font-size: 16px; line-height: 1.45; color: var(--text-muted); }
+.top-task-arrow { flex-shrink: 0; margin: 0; }
+.top-task:hover .top-task-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+@media (min-width: 640px) { .top-tasks-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { .top-tasks-cols { grid-template-columns: 3fr 9fr; gap: 56px; } }
 
 /* ============================================================
    Forms library cards and the web version of each form
    ============================================================ */
-.forms-card { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: clamp(20px, 4vw, 24px); }
-.forms-card:hover { transform: none; }
-.forms-card-title { font-size: 19px; font-weight: 700; line-height: 1.3; margin: 0; }
-.forms-card-desc { font-size: 15px; line-height: 1.55; color: var(--text-muted); margin: 0; flex: 1; }
-.forms-card-links { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.forms-card-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .forms-card-link { display: inline-flex; align-items: flex-start; gap: 8px; padding: 4px 0; font-size: 15px; font-weight: 600; }
 .forms-card-link svg { flex-shrink: 0; margin-top: 3px; }
 .forms-card-meta { font-weight: 400; }
@@ -1999,7 +1601,7 @@ textarea.field { resize: vertical; }
 .site-search-status p { font-size: 16px; }
 .site-search-count { font-size: 1.3rem; font-weight: 700; margin: 0 0 16px; }
 .site-search-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
-.site-search-results li { padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle); }
+.site-search-results li { padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; }
 .site-search-title { font-family: var(--font-heading); font-size: 19px; font-weight: 700; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .site-search-title:hover { color: var(--link-hover); }
 .site-search-excerpt { margin: 6px 0 0; font-size: 15px; color: var(--text-muted); }
@@ -2024,7 +1626,7 @@ textarea.field { resize: vertical; }
 }
 .table-scroll { overflow-x: auto; margin: 0 0 32px; border: 1px solid var(--border-mid); border-radius: 6px; }
 .acr-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; }
-.acr-table th, .acr-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-subtle); }
+.acr-table th, .acr-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-subtle); border-image: var(--line-soft) 1; }
 .acr-table thead th { background: var(--bg-secondary); font-family: var(--font-heading); color: var(--text-primary); }
 .acr-table tbody th { font-weight: 700; color: var(--text-primary); width: 32%; }
 .acr-table tbody tr:last-child > * { border-bottom: 0; }
@@ -2069,7 +1671,6 @@ textarea.field { resize: vertical; }
   .flag-rule,
   .nav-mobile-panel,
   .event-filter,
-  .tc-controls,
   .newsletter-form,
   .back-to-top,
   .skip-link,
@@ -2087,28 +1688,12 @@ textarea.field { resize: vertical; }
     color: #000000 !important;
   }
 
-  .card {
-    border: 1px solid #BBBBBB !important;
-    box-shadow: none !important;
-    break-inside: avoid;
-  }
-
-  /* Scroll and reveal effects leave content at opacity 0 without JS running. */
-  .fade-section,
-  .svc-card,
-  .values-timeline {
-    opacity: 1 !important;
-    transform: none !important;
+  .cta-pic, .still-button, canvas { display: none !important; }
+  .cta, .cta * { background: #FFFFFF !important; color: #000000 !important; }
+  .entry { border-top: 1px solid #BBBBBB; break-inside: avoid;
   }
 
   /* A carousel prints as one slide unless every slide is shown. */
-  .tc-stack { display: block !important; }
-  .tc-slide {
-    position: static !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    margin-bottom: 12px;
-  }
 
   /* Spell out where a link actually goes. Internal hrefs are relative and
      would print as noise, so only absolute URLs are expanded. */
@@ -2139,17 +1724,11 @@ textarea.field { resize: vertical; }
   .flag-rule,
   .section-label::before,
   .chevron-bullet,
-  .svc-rail-link::before {
+  .entry::before {
     forced-color-adjust: none;
     background: CanvasText;
   }
-  .svc-rail::after,
-  .values-rail-line::after,
   .share-fill,
-  .tc-dot[aria-current='true'] > span {
-    forced-color-adjust: none;
-    background: Highlight;
-  }
   .btn-primary,
   .btn-secondary,
   .btn-danger,
@@ -2167,8 +1746,6 @@ textarea.field { resize: vertical; }
     background: Highlight;
     color: HighlightText;
   }
-  .card::before,
-  .svc-card::before { forced-color-adjust: none; background: CanvasText; }
   .alert { border-left-color: CanvasText; }
   a:focus-visible,
   button:focus-visible,
@@ -2177,6 +1754,62 @@ textarea.field { resize: vertical; }
   textarea:focus-visible,
   summary:focus-visible,
   [tabindex]:focus-visible { outline-color: Highlight; }
-  .hero-video-scrim,
   .pp-scrim { display: none; }
 }
+
+/* scroll bar: start (made by scroll-bar/bar.py) */
+:root { --sb-track: #ddd3bb; --sb-thumb: #17233f; --sb-over: #b22234; --sb-inner: #5b6784; }
+.dark { --sb-track: #0e1830; --sb-thumb: #c9a24a; --sb-over: #e3c476; --sb-inner: #8a99b6; }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(html, body)::-webkit-scrollbar { width: 14px; height: 14px; }
+  :is(html, body)::-webkit-scrollbar-track { background: var(--sb-track); }
+  :is(html, body)::-webkit-scrollbar-thumb { min-height: 64px; border: 3px solid transparent; border-radius: 2px; background: var(--sb-thumb) padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:hover { border-width: 2px; background: var(--sb-over) padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:active { border-width: 1px; background: var(--sb-over) padding-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 2px; background: var(--sb-inner) padding-box; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  /* Firefox has its own two settings. Chrome would let them win over the rules above, so they stay out of its way. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--sb-thumb) var(--sb-track); }
+    body * { scrollbar-color: var(--sb-inner) transparent; scrollbar-width: thin; }
+  }
+}
+@keyframes read-line { from { transform: scaleX(0); } }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: scroll(root)) {
+    .site-header > .flag-rule::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #c9a24a; transform-origin: 0 50%; pointer-events: none; animation: read-line linear both; animation-timeline: scroll(root); }
+  }
+}
+/* scroll bar: end */
+
+/* Thank-you window. It opens when a form on this sample site has been filled in (ThankYou). */
+.thanks{--ty-paper:#fff;--ty-ink:#111;--ty-main:#111;--ty-on:#fff;--ty-edge:currentColor;--ty-font:system-ui,sans-serif;--ty-head:system-ui,sans-serif;--ty-weight:700;--ty-radius:0px}
+.thanks{box-sizing:border-box;position:fixed;inset:0;width:min(33rem,calc(100vw - 2rem));max-width:none;height:fit-content;max-height:calc(100dvh - 2rem);margin:auto;padding:0;overflow:auto;border:0;border-top:5px solid var(--ty-edge);border-radius:var(--ty-radius);background:var(--ty-paper);color:var(--ty-ink);font:400 1.0625rem/1.55 var(--ty-font);letter-spacing:normal;text-align:left;text-transform:none}
+.thanks:not([open]){display:none}
+.thanks::backdrop{background:rgb(0 0 0/.62)}
+.thanks-in{padding:clamp(1.25rem,5vw,2.25rem)}
+.thanks-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.thanks h2{margin:0;color:inherit;font:var(--ty-weight) clamp(2.1rem,8vw,3rem)/1.05 var(--ty-head);letter-spacing:-.01em;text-transform:none}
+.thanks h2:focus{outline:none}
+.thanks p{max-width:none;margin:0;color:inherit}
+.thanks .thanks-lead{margin-top:1.1rem;font-size:1.3rem;line-height:1.4}
+.thanks .thanks-note{margin-top:.6rem}
+.thanks-close{flex:none;min-width:44px;min-height:44px;margin:-.35rem -.5rem 0 0;padding:0 .5rem;border:0;background:none;color:inherit;font:600 1rem/1 var(--ty-font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.thanks .thanks-acts{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;margin-top:1.6rem}
+.thanks-acts a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.thanks-acts a.thanks-main{min-height:54px;padding:.5rem 1.35rem;border-radius:var(--ty-radius);background:var(--ty-main);color:var(--ty-on);text-decoration:none}
+.thanks-acts a.thanks-main:hover{text-decoration:underline}
+.thanks-close:hover,.thanks-acts a:hover{text-decoration-thickness:2px}
+.thanks :is(a,button):focus-visible{outline:3px solid var(--ty-ink);outline-offset:3px}
+@media (max-width:480px){.thanks-acts a.thanks-main{align-self:stretch;justify-content:center;padding-inline:.75rem;text-align:center}}
+@media (prefers-reduced-motion:no-preference){.thanks[open]{animation:thanks-in .32s cubic-bezier(.2,.8,.2,1)}@keyframes thanks-in{from{transform:translateY(1.25rem)}}}
+@media (forced-colors:active){.thanks{border:2px solid CanvasText}.thanks-acts a.thanks-main{border:2px solid LinkText}}
+@media print{.thanks{display:none}}
+.thanks{--ty-paper:#F4EFE3;--ty-ink:#1B2A48;--ty-main:#9E1B2A;--ty-on:#FFFFFF;--ty-edge:#9E1B2A;--ty-font:var(--font-body),Arial,sans-serif;--ty-head:var(--font-heading),Georgia,serif;--ty-weight:800;--ty-radius:4px}
+
+/* The chat link in the footer's row of links. */
+.footer-legal li:empty{display:none}
+.footer-chat{padding:5px 0;border:0;background:none;color:var(--text-secondary);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.footer-chat:hover{color:var(--link-hover)}

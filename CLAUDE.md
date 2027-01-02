@@ -32,17 +32,40 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Heading font: Zilla Slab (slab serif). Body font: Public Sans. Loaded via Google Fonts in layout.tsx.
 - Use `fontFamily: 'var(--font-heading)'` / `'var(--font-body)'` — never hardcode font names inline.
 - No em dashes anywhere in copy. Use "and", commas, or periods instead.
-- The homepage hero is `.field-navy on-navy` with the full-bleed crossfading video
-  (`HeroVideoBackground.tsx`) behind the copy; the video's own navy scrim keeps cream text readable
-  over any frame of the footage. The headline is a plain, static statement. It used to end in a
-  rotating phrase with no pause control (a WCAG 2.2.2 failure); do not bring that back. The
-  video only loads when motion is allowed and the connection is not slow or on Data Saver.
+- The homepage hero is a silent film of the US flag at full staff, on the right (Alec asked for video
+  back on 2027-01-01; Pexels 7704860) behind a dark fade on the left. The page paints with a still of its
+  first frame, and `HeroVideo.tsx` fetches the film (`public/videos/hero*`) after load, never under reduced
+  motion or data saver. The headline is a plain, static statement. Do not bring back rotating text or
+  invented numbers. Never use a clip where the flag hangs below the top of the pole: that means mourning.
+- Movement (Alec asked for it on 2026-12-31, so this replaces the older "nothing moves" rules):
+  `src/components/living/` redraws two photographs on a canvas laid over them. `ridge` (the
+  trail) makes the lanterns flicker and the valley cloud drift; `flag` (the closing call) waves the flag.
+  It starts 2.4 seconds after load (4 on phones), runs only on screen, never under reduced motion, and
+  "Pause motion" (`StillButton`, beside each one) stops it on every page. Everything else
+  follows the scroll in CSS alone (end of globals.css): rules draw in, headings and photographs slide and
+  sharpen into place. Alec asked for these reveals on 2026-12-31. Words use position, blur and clipping,
+  never opacity (service photos and portraits do fade up), whatever has keyboard focus is in place, and the "Need help?" block never moves.
+- `src/components/trail/` is the site's one big scroll moment: a walk up a ridge at dusk, along a
+  lantern-lit path past a cabin to the top. It is one very large picture (made with an AI image
+  tool, not a photo of a real place). On wide screens a camera moves across it as you scroll and a
+  sharp close-up fades in at each of the four steps. Below 900px, with reduced motion, or without
+  JavaScript, it is four still crops beside the same text. Pictures live in `public/images/trail/`
+  and `assets/images/trail-*.webp`, so no 3D library ships. The section is dark in both themes: it
+  is the one allowed exception to the two-navy-blocks rule below.
+- `SampleBar.tsx` is the thin bar above the utility bar. Visitors can close it, so it never
+  replaces the "Sample website" line or the footer notice.
+- The AI chat (`src/components/chat/`) loads after the page. It reads `public/chat-profile.json`,
+  which has to be rebuilt after hours, services or phones change. Messages about suicide or
+  self-harm get a fixed Veterans Crisis Line reply from the server, never one written by the AI.
+- No testimonials, outcome totals or social accounts: a made-up organization cannot have real ones.
 - Directly under the hero, `TopTasks.tsx` lists what people come to do (VA.gov pattern). Keep the
   homepage task-first.
-- Inner-page `PageHero` photos do not move (`factor={0}`). Parallax is kept for a few homepage
-  bands only. Government task pages stay still. The closing CTA banner is the other deliberately-heavy full navy
-  block on a page. Do not add a THIRD full-bleed navy/video section on the same page without a
-  specific reason.
+- Inner-page `PageHero` photos drift a little with the scroll in CSS (`.page-header-photo .pp-img`); the
+  script version stays off (`factor={0}`). `/services/` shows a photograph beside each program
+  (`ServicesList` `photos`), and `/eligibility/` has `BringList`, a checklist people can tick off. It
+  saves nothing. The closing flag call (`CTASection`; home, services,
+  eligibility, about, events and resources only) is the other
+  deliberately-heavy full navy block on a page. Do not add a THIRD full-bleed navy section on the same page.
 
 ## Theme
 - Light (parchment) is the DEFAULT. `:root` = light; the `.dark` class repaints to a navy field.
@@ -50,11 +73,10 @@ This folder IS the project root. Do not create subdirectories named after the pr
   always light (we do not follow OS dark preference), so the brand's parchment look lands first.
 
 ## Motifs (defined in globals.css, keep them intentional, never AI-generic)
-- `.flag-rule` — red-over-navy service ribbon; used under the navbar and atop the footer/CTA.
+- `.flag-rule` — red-over-navy service ribbon; used under the navbar and atop the footer.
 - `.field-navy` + `.on-navy` — navy block with faint diagonal service-stripe texture; cream text and
-  cream-outline secondary buttons. Used for the hero (behind the crossfading video) and the closing
-  CTA banner.
-- `.section-label` — uppercase slab label with a red service-chevron tick (no gold pill).
+  cream-outline secondary buttons. Used for the hero (over the film) and the closing call.
+- `.section-label` — slab label with a red service-chevron tick. Never above a heading, never uppercase.
 - `.chevron-bullet` / `.stars-row` — rank-chevron list markers and star accents.
 - Emblem: `Logo.tsx` shield + three service stripes + star. Do not swap for a generic mark.
 - Avoid radial "glow" gradients; prefer flat fields with stripe/star motifs.
@@ -72,6 +94,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
   without a push. Removing that cron silently re-freezes every date on the site.
 - Notice titles carry `{q}`, `{y}`, and `{month}` placeholders filled from the resolved date,
   so a quarterly agenda names its own quarter and Spanish can order the words its own way.
+- `quietDays()` in `content.ts` keeps events off holidays the office is closed.
 - Do NOT add a literal `date: '2026-08-12'` back to siteConfig. That is exactly the bug this
   replaced: the homepage kept advertising a job fair that had already happened.
 
@@ -91,7 +114,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
   `ClosureAlert.tsx` only hides it client-side once the date has passed; it never computes a
   date to show.
 - Form fields live in `src/lib/formDefinitions.json` (en + es). Both the web form pages and
-  `scripts/generate-placeholder-pdfs.mjs` read it, so a PDF and its web version cannot drift.
+  `src/lib/documents.ts` read it, so a PDF and its web version cannot drift.
 
 ## Bilingual (English / Spanish)
 - Static export (`output: 'export'`) has no built-in i18n routing, so this is hand-rolled: every
@@ -137,10 +160,11 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - `@media (forced-colors: active)` at the end of globals.css keeps buttons, the focus ring, the
   current menu item and the flag motifs visible in Windows High Contrast. New filled shapes
   that carry meaning need a rule there.
-- Minimum text size is 14px for anything people read (13px only for uppercase eyebrow labels).
+- Minimum text size is 14px for anything people read.
 - Every download link says the file type and size (`documentInfo()` in `src/lib/documentInfo.ts`).
-- The PDFs are hand-drawn and untagged. Every form has a web version; do not add a PDF without
-  one, or list it under Known limitations.
+- The PDFs are tagged and accessible (PDF/UA-1, checked with veraPDF). `src/lib/pdf/pdf.ts` writes them at build time from
+  `src/lib/documents.ts` and `noticeText.ts`, in both languages, with no package. Every form also has a web version; do not add a PDF without
+  one.
 - No accessibility overlay widgets. Fix the site itself.
 - Decorative icons `aria-hidden`; meaningful images have `alt`.
 
@@ -176,13 +200,20 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Step list: `<StepList steps={[...]}/>`, the USWDS numbered process list, a real `<ol>`.
 - Primary button: `className="btn-primary"` (solid Old Glory red, white text, ~5.9:1 AA)
 - Secondary button: `className="btn-secondary"` (navy outline; add `.on-navy` wrapper on navy fields)
-- Section label: `className="section-label"` (red chevron tick + uppercase slab)
-- Card: `className="card"` (red top-accent rule on hover)
-- Section fade-in: `className="fade-section"` + `useFadeIn()` hook (mount `<FadeInit />`)
-- Scroll-activated card stack: `.svc-*` classes + `useServicesScroll()` (see `ServicesScroll.tsx`).
-  JS writes only `--svc-progress` and `data-active`; every transition lives in CSS. Cards
-  deliberately do NOT use `.card`, whose `:hover` transform would fight the resting transform.
-- Event category filter: `.event-filter` + `.event-chip`. Selected state keys off
+- Section label: `className="section-label"` (red chevron tick, sentence case, never above a heading)
+- No card boxes. List item: `className="entry"`, a rule on top that draws in, nothing else. Form or fact
+  panel: `className="panel"`, flat with a square edge that fades toward the bottom. Band heading: `.band-heading` in a `.band-head`.
+- Divider lines start firm for 48px and then fade out (`--rule-soft`, `--line-soft`; Alec asked for softer lines
+  on 2027-01-01). Buttons and form fields keep a full border.
+- Inner page layout: `.split` (heading left, content right from 900px), `.row` (name, note, a side line) inside it,
+  `.two-up` for two lists side by side, `.mark-item` for a chevron and a line of text, `.byline` for who and when.
+- Scroll bar (Alec asked on 2027-01-01): navy on parchment at the right, and a red and brass line along the
+  header's flag rule that fills as you read. CSS only, in the "scroll bar" block at the end of globals.css, both themes.
+- The phone menu takes the focus on its panel, never on its search box: that brings up the keyboard over the menu.
+- Copy is plain and short. No slogans ("you served, now let us serve you"), no promises about feelings. Say what
+  happens, who does it and what it costs. Both languages change together.
+- The four services are `.svc-row` rows (`ServicesList.tsx`), name left, details right.
+- Event category filter: `.event-filter` + `.event-chip`, plain words with a red underline on the chosen one. Selected state keys off
   `[aria-pressed='true']` so the visual can never drift from what a screen reader is told.
 - News: `.news-lead` / `.news-lead-media` / `.news-lead-body`, `.news-meta`, `.news-cat`.
 - Proportion bars (transparency): `.share-row` and friends. The percentage is printed as text
@@ -190,8 +221,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - `--branch-ink` is the BranchBadge medallion ink. NOT `--flag-navy`: on dark that is #0E1830
   on a #1B2A48 card, about 1.3:1, and the emblems disappeared.
 - `@media print` at the end of globals.css repaints to white, drops chrome and parallax layers,
-  un-hides the fade/scroll-reveal sections (they sit at opacity 0 without JS), expands every
-  slide of the carousel, and prints absolute link targets. People print the eligibility
+  expands every stop of the trail, and prints absolute link targets. People print the eligibility
   checklist and our hours to take to an appointment.
 
 ## Build scripts
@@ -222,7 +252,7 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - `@playwright/test` and `@axe-core/playwright` are devDependencies for `tests/`, the
   automated WCAG 2.2 AA check that gates every deploy. Test-only, never shipped.
 - Scroll animation is hand-rolled (rAF + CSS custom properties) to keep the client bundle
-  small on the static export. See `useServicesScroll.ts` and `HeroVideoBackground.tsx`.
+  small on the static export. See `trailScroll.ts` and `src/components/living/living.ts`.
 - Do NOT add packages without updating this file first.
 
 ## Responsive rules
@@ -266,3 +296,13 @@ This folder IS the project root. Do not create subdirectories named after the pr
 - Any hand-written asset path (`<img src>`, `<video src>`, favicon) MUST go through
   `asset()` from `src/lib/asset.ts`. Next only rewrites basePath for next/link, next/image
   and `_next/*`; everything else 404s on the project site.
+
+## Forms, chat and security (Alec, 2027-01-01)
+- Every form is for trying out. It checks the answers, then opens one window ("Thank you. If you like this demo, contact Alec."
+  with the text and email links). It also says nothing was sent or saved, because nothing is. `ThankYou.tsx` is the window; the same one is on every demo.
+- The chat opens from a plain "Ask a question" link that sits flat on the bottom edge, and from the same link in the footer
+  (`data-chat-slot`). No bubble, icon or shadow. The link hides while the footer one is on screen.
+- The build ends with `scripts/secure.mjs`. It writes a security policy into every page (only this site's own scripts run, each named by its
+  hash, and no form can post anywhere) and into `out/_headers`. A new outside address has to be added there or the browser blocks it.
+- Before publishing: `npm audit` shows 0, axe finds nothing on any page, and the keyboard focus is never under the header or the chat link.
+  In Windows high contrast a filled button keeps an edge and a chosen one keeps its own colour (end of `globals.css`).

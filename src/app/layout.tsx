@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
-import { Zilla_Slab, Public_Sans, Black_Ops_One } from 'next/font/google';
+import { Zilla_Slab, Public_Sans } from 'next/font/google';
 import '../styles/globals.css';
+import '@/styles/sample-bar.css';
 import { siteConfig } from '@/lib/siteConfig';
 
 // Icon hrefs are emitted verbatim, so they need the project-site prefix themselves.
@@ -8,22 +9,13 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const zillaSlab = Zilla_Slab({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+  weight: ['600', '700'],
   variable: '--font-zilla-slab',
   display: 'swap',
 });
 const publicSans = Public_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
   variable: '--font-public-sans',
-  display: 'swap',
-});
-const blackOpsOne = Black_Ops_One({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-black-ops-one',
   display: 'swap',
 });
 
@@ -59,23 +51,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${zillaSlab.variable} ${publicSans.variable} ${blackOpsOne.variable}`}
+      className={`${zillaSlab.variable} ${publicSans.variable}`}
     >
       <head>
-        {/* Content Security Policy. GitHub Pages cannot send response headers,
-            so this is the meta-tag form (which cannot carry frame-ancestors).
-            'unsafe-inline' scripts are required by Next's inline RSC payload
-            and the pre-paint theme script below; 'wasm-unsafe-eval' is for
-            the Pagefind search index. The only third party is the
-            OpenStreetMap embed on the contact page. No analytics, no trackers.
-            A real .gov deploy should send this as a header instead, plus HSTS. */}
-        {/* Production only: the dev server needs eval and a websocket for hot reload. */}
-        {process.env.NODE_ENV === 'production' && (
-          <meta
-            httpEquiv="Content-Security-Policy"
-            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'"
-          />
-        )}
+        {/* The security policy for each page is written in at the end of the build: scripts/secure.mjs. */}
         {/* Set theme before paint to avoid a flash. Parchment (light) is the
             brand default; only opt into dark when the visitor stored it. This
             script is locale-agnostic, so it stays in the true root layout

@@ -9,16 +9,6 @@
       1920
     ]
   },
-  "/images/benefits-claims-hero-paperwork.webp": {
-    "width": 1920,
-    "height": 1280,
-    "widths": [
-      640,
-      1024,
-      1600,
-      1920
-    ]
-  },
   "/images/contact-hero-radio.webp": {
     "width": 1920,
     "height": 1280,
@@ -42,16 +32,6 @@
   "/images/eligibility-writing.webp": {
     "width": 1920,
     "height": 1280,
-    "widths": [
-      640,
-      1024,
-      1600,
-      1920
-    ]
-  },
-  "/images/employment-hero-training.webp": {
-    "width": 1920,
-    "height": 1282,
     "widths": [
       640,
       1024,
@@ -99,9 +79,17 @@
       1920
     ]
   },
-  "/images/housing-hero-tents.webp": {
+  "/images/hero-film-phone.webp": {
+    "width": 720,
+    "height": 836,
+    "widths": [
+      640,
+      720
+    ]
+  },
+  "/images/hero-film.webp": {
     "width": 1920,
-    "height": 1277,
+    "height": 1080,
     "widths": [
       640,
       1024,
@@ -119,29 +107,9 @@
       1920
     ]
   },
-  "/images/mental-health-hero-therapy.webp": {
-    "width": 1920,
-    "height": 1280,
-    "widths": [
-      640,
-      1024,
-      1600,
-      1920
-    ]
-  },
   "/images/notices-hero-watch.jpg": {
     "width": 6000,
     "height": 4000,
-    "widths": [
-      640,
-      1024,
-      1600,
-      1920
-    ]
-  },
-  "/images/process-fistbump.webp": {
-    "width": 1920,
-    "height": 1280,
     "widths": [
       640,
       1024,
@@ -162,6 +130,96 @@
   "/images/services-hero-road.webp": {
     "width": 1920,
     "height": 1280,
+    "widths": [
+      640,
+      1024,
+      1600,
+      1920
+    ]
+  },
+  "/images/trail-1.webp": {
+    "width": 800,
+    "height": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/trail-2.webp": {
+    "width": 800,
+    "height": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/trail-3.webp": {
+    "width": 800,
+    "height": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/trail-4.webp": {
+    "width": 800,
+    "height": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/trail-cabin.webp": {
+    "width": 1920,
+    "height": 861,
+    "widths": [
+      640,
+      1024,
+      1600,
+      1920
+    ]
+  },
+  "/images/trail-lanterns.webp": {
+    "width": 1920,
+    "height": 860,
+    "widths": [
+      640,
+      1024,
+      1600,
+      1920
+    ]
+  },
+  "/images/trail-night-phone.webp": {
+    "width": 900,
+    "height": 760,
+    "widths": [
+      640,
+      900
+    ]
+  },
+  "/images/trail-night.webp": {
+    "width": 1920,
+    "height": 1079,
+    "widths": [
+      640,
+      1024,
+      1600,
+      1920
+    ]
+  },
+  "/images/trail-summit.webp": {
+    "width": 1920,
+    "height": 1000,
+    "widths": [
+      640,
+      1024,
+      1600,
+      1920
+    ]
+  },
+  "/images/trail-trailhead.webp": {
+    "width": 1920,
+    "height": 860,
     "widths": [
       640,
       1024,

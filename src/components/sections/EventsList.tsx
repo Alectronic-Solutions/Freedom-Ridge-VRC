@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Clock, MapPin, Ticket, DoorOpen } from 'lucide-react';
+import { Clock, MapPin } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 import type { ResolvedEvent } from '@/lib/content';
 import { formatEventDate, eventDateParts } from '@/lib/format';
@@ -76,21 +76,19 @@ export default function EventsList({ events, locale }: { events: ResolvedEvent[]
       {shown.length === 0 ? (
         <p style={{ fontSize: 15, color: 'var(--text-muted)' }}>{t.empty}</p>
       ) : (
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column' }}>
           {shown.map((e) => {
             const { month, day } = eventDateParts(e.date, locale);
             return (
               <li key={`${e.id}-${e.date}`}>
-                <article className="card fade-section event-card">
+                <article className="entry event-card">
                   <div aria-hidden="true" className="event-date">
-                    <div className="event-date-month">{month}</div>
-                    <div className="event-date-day">{day}</div>
+                    <span className="event-date-day">{day}</span> <span className="event-date-month">{month}</span>
                   </div>
                   <div className="event-card-body">
-                    <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-500)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{e.category}</span>
-                    <h3 style={{ fontSize: 'clamp(18px, 4vw, 21px)', fontWeight: 800, margin: '4px 0 10px' }}>{e.title}</h3>
-                    <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 14 }}>{e.description}</p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 20px', fontSize: 14, color: 'var(--text-secondary)' }}>
+                    <h3 style={{ fontSize: 'clamp(1.25rem, 2vw, 1.55rem)', fontWeight: 700, lineHeight: 1.18, margin: '4px 0 8px' }}>{e.title}</h3>
+                    <p style={{ fontSize: 16, color: 'var(--text-muted)', marginBottom: 12 }}>{e.description}</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 20px', fontSize: 15, color: 'var(--text-secondary)' }}>
                       <span style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
                         <Clock size={15} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0, marginTop: 5 }} />
                         <span className="sr-only">{t.dateTimeSr}</span>
@@ -101,14 +99,8 @@ export default function EventsList({ events, locale }: { events: ResolvedEvent[]
                         <span className="sr-only">{t.locationSr}</span>
                         {e.location}
                       </span>
-                      <span style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-                        {e.registration === 'rsvp' ? (
-                          <Ticket size={15} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0, marginTop: 5 }} />
-                        ) : (
-                          <DoorOpen size={15} aria-hidden="true" style={{ color: 'var(--accent-500)', flexShrink: 0, marginTop: 5 }} />
-                        )}
-                        {e.registration === 'rsvp' ? t.rsvp : t.walkIn}
-                      </span>
+                      <span>{e.registration === 'rsvp' ? t.rsvp : t.walkIn}</span>
+                      <span>{e.category}</span>
                     </div>
                   </div>
                 </article>

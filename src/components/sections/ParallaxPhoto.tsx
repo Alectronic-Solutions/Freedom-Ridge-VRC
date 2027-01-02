@@ -135,7 +135,8 @@ export default function ParallaxPhoto({
           className="pp-img"
           src={src}
           srcSet={srcSet || undefined}
-          sizes="100vw"
+          // The trail close-ups are wide, and a phone shows only the middle of one.
+          sizes={src.includes('/trail-') ? '(max-width: 767px) 170vw, 100vw' : '100vw'}
           width={width || undefined}
           height={height || undefined}
           alt=""
